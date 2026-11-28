@@ -1265,7 +1265,8 @@ figure.profile-figure
         padding-right: 10%;
     }
 
-    nav:has(.language-link) + article
+    nav:has(.language-link) + article,
+    nav:has(.language-link) + main > article
     {
         /* Add article clearance for the taller mobile language switcher. */
         --mobile-nav-offset: 1rem;

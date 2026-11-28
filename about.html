@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8"/>
-    <title>About</title>
+    <title>About | stephc.net</title>
     <meta name="author" content="Stephane Cocquereaumont">
     <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/SofiaSansExtraCondensed-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,8 +18,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="alternate" hreflang="en" href="about.html">
-    <link rel="alternate" hreflang="fr" href="about-fr.html">
+    <link rel="alternate" hreflang="en" href="https://stephc.net/about.html">
+    <link rel="alternate" hreflang="fr" href="https://stephc.net/about-fr.html">
     <link rel="stylesheet" href="blog-title-easter-egg.css">
     <script src="blog-title-easter-egg.js" defer></script>
   </head>
@@ -33,7 +33,7 @@
                 <li><a href="posts.html">/posts</a></li>
                 <li><a href="rants.html">/rants</a></li>
                 <li><a href="in-memoriam.html">/in-memoriam</a></li>
-                <li><a href="about.html">/about</a></li>
+                <li><a href="about.html" aria-current="page">/about</a></li>
             </ul>
 
             <a class="language-link" href="about-fr.html#top" lang="fr" hreflang="fr"><span class="language-link-label"><img class="language-link-arrow" src="images/language-arrow.svg" width="12" height="12" alt=""> Fran&ccedil;ais</span></a>
@@ -41,13 +41,13 @@
         <hr>
     </nav>
 
+    <main>
     <article class="page-top-spacing">
-       <!-- <h1 id="title">About</h1> 
-      <p class="subtitle">A placeholder profile page for testing hierarchy, portrait placement, and page rhythm</p>
--->
+       <h1 id="title" class="archive-title">About</h1>
       
       <figure class="profile-figure fullwidth">
-        <img id="about-portrait" class="profile-portrait" src="images/portrait1.jpg" width="1087" height="1447" loading="lazy" alt="Portrait of Stephane Cocquereaumont"/>
+        <img id="about-portrait" class="profile-portrait" width="1087" height="1447" alt="Portrait of Stephane Cocquereaumont"/>
+        <noscript><style>#about-portrait{display:none}</style><img class="profile-portrait" src="images/portrait1.jpg" width="1087" height="1447" alt="Portrait of Stephane Cocquereaumont"/></noscript>
         <figcaption id="about-portrait-caption">
           <span id="about-portrait-date">April 2026</span>
           <span id="about-portrait-separator-1" class="portrait-meta-separator">&middot;</span>
@@ -210,13 +210,14 @@
 
       <div class="finis-mark">&#8258;</div>
     </article>
+    </main>
 
-    <div class="site-footer">
+    <footer class="site-footer">
       <ul>
-        <li>Copyright&nbsp2026 Stephane&nbspCocquereaumont.</li>
+        <li>Copyright&nbsp;2026 Stephane&nbsp;Cocquereaumont.</li>
         <li>Made with <a href="https://github.com/stephc-int13/carnet">Carnet</a>&nbsp;&#10010;&nbsp;<a href="https://crayfish.dev">Crayfish</a></li>
       </ul>
-    </div>
+    </footer>
   </body>
 </html>
 
