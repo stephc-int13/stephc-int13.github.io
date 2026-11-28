@@ -291,8 +291,8 @@ nav ul li a:active,
     content: "";
     position: absolute;
     top: 0;
-    left: max(0px, calc(12.5vw - 3rem));
-    right: 0;
+    left: max(1.5rem, calc(12.5vw - 2.5rem));
+    right: clamp(2.25rem, 3.2vw, 3rem);
     height: 1px;
     background-color: color-mix(in srgb, var(--text-color) 15%, transparent);
 }
@@ -395,9 +395,8 @@ nav ul li a:active,
 {
     .nav-row > a.language-link
     {
-        /* Extra right inset on desktop. Increase 5vw to move it inward faster,
-           or increase 6rem to raise the cap on wide windows. */
-        margin-inline-end: min(3vw, 4rem);
+        /* Keep the switcher inset so the header hairline always has a clean right margin. */
+        margin-inline-end: clamp(4.5rem, 6vw, 5.5rem);
     }
 }
 
