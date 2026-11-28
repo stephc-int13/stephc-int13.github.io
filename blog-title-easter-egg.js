@@ -1,5 +1,5 @@
 (() => {
-    const link = document.querySelector("nav .blog-title");
+    const link = document.querySelector(":is(nav, .site-header) .blog-title");
     if (!link) return;
 
     const label = link.textContent.trim();
@@ -1397,11 +1397,11 @@
             clickCount = 0;
             play();
         } else if (!atHome) {
-            // A short delay gives a second tap a chance to start the Easter egg gesture.
+            // A brief delay gives a second tap a chance to start the Easter egg gesture.
             homeNavigation = window.setTimeout(() => {
                 clickCount = 0;
                 window.location.assign(home.href);
-            }, clickCount === 1 ? 350 : 1000);
+            }, clickCount === 1 ? 220 : 1000);
         }
     });
 })();

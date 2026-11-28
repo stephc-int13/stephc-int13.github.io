@@ -244,9 +244,8 @@ nav .language-link-label
 
 nav ul li a[aria-current="page"]
 {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-    text-decoration-thickness: 0.1em;
+    color: var(--background-color);
+    background-color: color-mix(in srgb, var(--text-color) 62%, var(--background-color));
 }
 
 nav ul li a:hover,
@@ -274,16 +273,28 @@ nav ul li a:active,
 }
 
 
-/* Full-bleed hairline along the bottom edge of the fixed header. */
+/* Hairline slightly wider than the header content rail rather than full-bleed. */
 :is(nav, :where(.site-header)) hr
 {
+    position: relative;
     display: block;
     height: 1px;
-    width: 100%;
+    width: 87.5%;
+    max-width: 1000px;
+    padding-left: 12.5%;
     border: 0;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
+    margin: 0 auto;
+}
+
+:is(nav, :where(.site-header)) hr::after
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: max(0px, calc(12.5vw - 3rem));
+    right: 0;
+    height: 1px;
+    background-color: color-mix(in srgb, var(--text-color) 15%, transparent);
 }
 
 
@@ -296,6 +307,20 @@ nav ul li a:active,
         max-width: none;
         padding-left: 10%;
         padding-right: 10%;
+    }
+
+    :is(nav, :where(.site-header)) hr
+    {
+        width: 80%;
+        max-width: none;
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
+    :is(nav, :where(.site-header)) hr::after
+    {
+        left: 5%;
+        right: 5%;
     }
 
     :is(nav, :where(.site-header)) .blog-title
@@ -1179,13 +1204,10 @@ label.margin-toggle:not(.sidenote-number)
     text-decoration: none;
 }
 
-.entry-list a:hover .entry-title,
-.entry-list a:focus-visible .entry-title
+.entry-list a:hover,
+.entry-list a:active
 {
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--text-color) 35%, transparent);
-    text-decoration-thickness: 0.08em;
-    text-underline-offset: 0.1em;
+    color: inherit;
 }
 
 .entry-title
