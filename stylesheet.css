@@ -260,19 +260,6 @@ nav ul li a:active,
 
 
 
-/* Label sizing for the grouped language switch in the Carnet template. */
-.language-switch > a,
-.language-switch > span[aria-current="page"] {
-    display: inline-block;
-    width: 4.5em;
-    padding: 0;
-    margin: 0;
-    text-align: center;
-    line-height: inherit;
-    vertical-align: baseline;
-}
-
-
 /* Hairline slightly wider than the header content rail rather than full-bleed. */
 :is(nav, :where(.site-header)) hr
 {
@@ -340,38 +327,6 @@ nav ul li a:active,
     {
         font-size: 0.75rem;
     }
-}
-
-.language-switch
-{
-    margin: 0;
-    justify-self: end;
-    align-self: start;
-    padding: 0.32rem 0.6rem 0.42rem;
-    /* A more negative value pulls the grouped switch closer to the top. */
-    margin-top: -0.8rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.01em;
-    text-align: right;
-    text-transform: none;
-    color: color-mix(in srgb, var(--text-color) 72%, var(--background-color));
-    background-color: color-mix(in srgb, var(--background-color) 90%, var(--text-color));
-    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-    border-top: 0;
-    border-bottom-left-radius: 0.55rem;
-    border-bottom-right-radius: 0.55rem;
-    box-shadow: 0 0.08rem 0.22rem color-mix(in srgb, var(--text-color) 5%, transparent);
-    white-space: nowrap;
-}
-
-.language-switch a
-{
-    color: inherit;
-}
-
-.language-switch [aria-current="page"]
-{
-    color: var(--text-color);
 }
 
 /* The single language link used in the published header. */
