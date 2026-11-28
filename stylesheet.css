@@ -78,14 +78,14 @@
   --code-bg: #f2e5bc;
   --code-border: #bdae93;
   --code-text: #3c3836;
-  --code-dim: #928374;
-  --code-red: #cc241d;
-  --code-green: #98971a;
-  --code-yellow: #d79921;
-  --code-blue: #458588;
-  --code-purple: #b16286;
-  --code-aqua: #689d6a;
-  --code-orange: #d65d0e;
+  --code-dim: #7c6f64;
+  --code-red: #9d0006;
+  --code-green: #79740e;
+  --code-yellow: #9c620c;
+  --code-blue: #076678;
+  --code-purple: #8f3f71;
+  --code-aqua: #427b58;
+  --code-orange: #af3a03;
   --code-lang-c: #d79921;
   --code-lang-cpp: #458588;
   --code-lang-asm: #98971a;
@@ -100,8 +100,7 @@ html
 body
 {
     width: 87.5%;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto;
     padding-left: 12.5%;
     max-width: 1000px;
 
@@ -122,14 +121,12 @@ body
     text-underline-offset: 0.1em;
 }
 
-
-
 @media (prefers-color-scheme: dark) 
 {
     :root 
     {
         --text-color: #ddddd4; 
-        --background-color: #181818;;
+        --background-color: #181818;
         --highlight-color:#000018;   
         --link-color:#fff;
         --code-bg: #282828;
@@ -147,6 +144,12 @@ body
         --code-lang-cpp: #83a598;
         --code-lang-asm: #b8bb26;
     }
+
+    .figure-invert img,
+    img.figure-invert
+    {
+        filter: invert(0.9) hue-rotate(180deg);
+    }
 }
 
 
@@ -156,9 +159,10 @@ body
     font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
     position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
     width: 100%;
-    max-width: 1150px;
     padding: 0;
     isolation: isolate;
 }
@@ -167,10 +171,7 @@ body
 {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -1rem;
-    right: 0;
+    inset: 0;
     background-color: color-mix(in srgb, var(--background-color) 85%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -185,9 +186,11 @@ body
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: baseline;
     column-gap: 1.25rem;
-    width: 84%;
+    width: 87.5%;
+    max-width: 1000px;
+    padding-left: 12.5%;
     /* Space above the row and between the row and the hairline. */
-    margin: 12px 0 6px;
+    margin: 12px auto 6px;
 }
 
 :is(nav, :where(.site-header)) .blog-title
@@ -239,6 +242,13 @@ nav .language-link-label
     margin: 0;
 }
 
+nav ul li a[aria-current="page"]
+{
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 0.1em;
+}
+
 nav ul li a:hover,
 nav ul li a:active,
 .nav-row > a.language-link:hover > .language-link-label,
@@ -246,6 +256,7 @@ nav ul li a:active,
 {
     color: var(--highlight-color);
     background-color: var(--text-color);
+    text-decoration: none;
 }
 
 
@@ -263,17 +274,15 @@ nav ul li a:active,
 }
 
 
-/* Keep this width in sync with .nav-row to align their right edges. */
+/* Full-bleed hairline along the bottom edge of the fixed header. */
 :is(nav, :where(.site-header)) hr
 {
     display: block;
     height: 1px;
-    width: 84%;
+    width: 100%;
     border: 0;
     margin: 0;
     padding: 0;
-    margin-left: -5%;
-    padding-left: 5%;
     border-bottom: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
 }
 
@@ -281,6 +290,14 @@ nav ul li a:active,
 
 @media (max-width: 768px) 
 {
+    :is(nav, :where(.site-header)) .nav-row
+    {
+        width: 80%;
+        max-width: none;
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
     :is(nav, :where(.site-header)) .blog-title
     {
         grid-column: 1;
@@ -505,7 +522,7 @@ nav ul li a:active,
     font-size: 1.2rem;
     font-weight: 400;
     margin-top: 6rem;
-    margin-bottom: 6rem;;
+    margin-bottom: 6rem;
     text-align: center;
     color: color-mix(in srgb, var(--text-color) 40%, transparent); 
 }
@@ -516,7 +533,7 @@ nav ul li a:active,
     font-size: 1.2rem;
     font-weight: 400;
     margin-top: 2rem;
-    margin-bottom: 2rem;;
+    margin-bottom: 2rem;
     text-align: center;
     color: color-mix(in srgb, var(--text-color) 40%, transparent); 
 }
@@ -527,7 +544,7 @@ nav ul li a:active,
     font-size: 1.2rem;
     font-weight: 400;
     margin-top: 0;
-    margin-bottom: 0;;
+    margin-bottom: 0;
     text-align: center;
     color: color-mix(in srgb, var(--text-color) 40%, transparent);    
 }
@@ -535,23 +552,23 @@ nav ul li a:active,
 
 h1 
 {
-    font-family:  LastikRegular, Georgia, serif; 
+    font-family: LastikRegular, Georgia, serif; 
     font-weight: 400;
     margin-top: 1rem;
     margin-bottom: 1rem;
-    margin-right:5rem;
-    font-size: 7.2rem;
+    margin-right: min(5rem, 8%);
+    font-size: clamp(3.4rem, 6.8vw + 0.7rem, 7.2rem);
     line-height: 1.0;
     letter-spacing: -0.025em;
 }
 
 h2 
 {
-    font-family:  LastikRegular, Georgia, serif; 
+    font-family: LastikRegular, Georgia, serif; 
     font-weight: 400;
     margin-top: 2.1rem;
     margin-bottom: 1.4rem;
-    font-size: 2.7rem;
+    font-size: clamp(2.1rem, 1.5vw + 1.4rem, 2.7rem);
     line-height: 1;
     letter-spacing: -0.025em;
 
@@ -560,6 +577,12 @@ h2
     text-decoration-thickness: 0.1em;
     text-underline-offset: 0.1em;
     text-decoration-inset: -4px;
+}
+
+h2[id],
+h3[id]
+{
+    scroll-margin-top: 5rem;
 }
 
 @supports not (text-decoration-inset: -4px)
@@ -608,7 +631,7 @@ p.subtitle
     font-weight: 200;
     margin-top: 1rem;
     margin-bottom: 4rem;
-    font-size: 2.7rem;
+    font-size: clamp(2.0rem, 1.8vw + 1.0rem, 2.7rem);
     display: block;
     line-height: 1;
     /* Desktop subtitle width. The mobile rule below uses the full column. */
@@ -694,19 +717,24 @@ div.epigraph > blockquote > footer > cite
 
 blockquote 
 {
-    font-size: 1.4rem;
+    box-sizing: border-box;
+    width: 55%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 1.75rem;
+    font-size: 1.35rem;
 }
 
 blockquote p 
 {
-    width: 55%;
-    margin-right: 40px;
+    width: auto;
+    margin-right: 0;
 }
 
 blockquote footer 
 {
-    width: 55%;
-    font-size: 1.1rem;
+    width: auto;
+    font-size: 1.05rem;
     text-align: right;
 }
 
@@ -734,6 +762,7 @@ li:not(:first-child)
 
 figure 
 {
+    display: flow-root;
     padding: 0;
     border: 0;
     font-size: 100%;
@@ -747,20 +776,18 @@ figure
 
 figcaption 
 {
-    float: right;
-    clear: right;
-    margin-top: 0;
+    margin-top: 0.6rem;
     margin-bottom: 0;
-    font-size: 1.1rem;
-    line-height: 1.6;
-    vertical-align: baseline;
-    position: relative;
-    max-width: 40%;
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--text-color) 72%, transparent);
+    max-width: 100%;
 }
 
 figure.fullwidth figcaption 
 {
-    margin-right: 24%;
+    max-width: 55%;
 }
 
 a:link,
@@ -776,6 +803,12 @@ a:active
 {
     color: var(--link-color);       
     text-decoration-thickness: 0.10em;
+}
+
+a:focus-visible
+{
+    outline: 2px solid var(--text-color);
+    outline-offset: 2px;
 }
 
 
@@ -845,7 +878,7 @@ blockquote .marginnote
 
 code, pre > code 
 {
-    font-family: Jetbrains Mono;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
     font-size: 1.0rem;
     line-height: 1.42;
     -webkit-text-size-adjust: 100%; /* Prevent adjustments of font size after orientation changes in iOS. See https://github.com/edwardtufte/tufte-css/issues/81#issuecomment-261953409 */
@@ -893,7 +926,7 @@ pre.code-block
     width: 55%;
     margin: 2rem 0;
     padding: 0;
-    background-color: color-mix(in srgb, var(--code-bg) 20%, transparent);
+    background-color: color-mix(in srgb, var(--code-bg) 42%, transparent);
     border-left: 0.4rem solid var(--code-border);
     overflow: hidden;
     transition: background-color 160ms ease;
@@ -1004,7 +1037,18 @@ span.newthought
 
 input.margin-toggle 
 {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+}
+
+label.margin-toggle:has(+ input.margin-toggle:focus-visible)
+{
+    outline: 2px solid var(--text-color);
+    outline-offset: 2px;
 }
 
 label.sidenote-number 
@@ -1099,9 +1143,29 @@ label.margin-toggle:not(.sidenote-number)
 
 .entry-list li
 {
+    position: relative;
     margin: 0;
     padding: 1.25rem 0;
     border-top: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent);
+}
+
+.entry-list li::before
+{
+    content: "";
+    position: absolute;
+    left: -0.9rem;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 2px;
+    background-color: var(--text-color);
+    opacity: 0;
+    transition: opacity 140ms ease;
+}
+
+.entry-list li:has(> a:hover)::before,
+.entry-list li:has(> a:focus-visible)::before
+{
+    opacity: 0.45;
 }
 
 .entry-list li:last-child
@@ -1113,6 +1177,15 @@ label.margin-toggle:not(.sidenote-number)
 {
     display: block;
     text-decoration: none;
+}
+
+.entry-list a:hover .entry-title,
+.entry-list a:focus-visible .entry-title
+{
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--text-color) 35%, transparent);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.1em;
 }
 
 .entry-title
@@ -1164,37 +1237,13 @@ figure.profile-figure
     object-position: left top;
 }
 
-.portrait-variant-1
-{
-    filter: none;
-}
-
-.portrait-variant-2
-{
-    filter: contrast(1.04) brightness(0.98) saturate(0.9);
-}
-
-.portrait-variant-3
-{
-    filter: sepia(0.16) saturate(0.9) contrast(1.02);
-}
-
-.portrait-variant-4
-{
-    filter: grayscale(1) contrast(1.08) brightness(0.96);
-}
-
-.portrait-variant-5
-{
-    filter: hue-rotate(-8deg) saturate(0.88) brightness(1.01);
-}
-
 .profile-figure figcaption
 {
     float: none;
     max-width: 100%;
     margin-top: 0.5rem;
     font-size: 0.75rem;
+    font-style: normal;
     color: color-mix(in srgb, var(--text-color) 72%, transparent);
     line-height: 1.45;
 }
@@ -1229,8 +1278,13 @@ figure.profile-figure
 
     h1
     {
-        font-size: 4rem;
         margin-right: 0;
+    }
+
+    h2[id],
+    h3[id]
+    {
+        scroll-margin-top: 6.75rem;
     }
 
     hr,
@@ -1307,14 +1361,16 @@ figure.profile-figure
 
     blockquote 
     {
-        margin-left: 1.5em;
-        margin-right: 0em;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 1.25rem;
     }
 
     blockquote p,
     blockquote footer 
     {
-        width: 100%;
+        width: auto;
     }
 
     label.margin-toggle:not(.sidenote-number) 
@@ -1386,7 +1442,6 @@ figure.profile-figure
 
     p.subtitle 
     {
-        font-size: 2.5rem;
         max-width: 100%;
     }
 
@@ -1407,35 +1462,17 @@ figure.profile-figure
 
 }
 
-
-@media only screen
-  and (min-device-width: 320px)
-  and (max-device-width: 480px)
-  and (-webkit-device-pixel-ratio: 2) 
-  {
-  
-    h1 
+@media (max-width: 480px)
+{
+    :is(nav, :where(.site-header)) .blog-title 
     {
-        font-size: 5.2rem;
-    }
-
-    :is(nav, :where(.site-header))
-    {
-        background-color: var(--background-color);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-
-    .blog-title 
-    {
-        font-size: 1.0rem;
+        font-size: 1.05rem;
         padding-right: 0.5rem;
     }
 
     .cartouche li,
     .cartouche-reading-time
     {
-        font-size: 0.8rem;
+        font-size: 0.85rem;
     }
-
 }
