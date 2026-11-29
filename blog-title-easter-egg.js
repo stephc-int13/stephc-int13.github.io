@@ -1228,12 +1228,37 @@
         [650, label]
     );
 
+    const burstStorageKey = "stephc:title-easter-egg:burst";
+    const HOLD_DURATION_MS = 550;
+    const HOLD_MOVE_TOLERANCE_PX = 10;
+    const CROSS_PAGE_BURST_MS = 2500;
+    const AMBIENT_INITIAL_MIN_MS = 45_000;
+    const AMBIENT_INITIAL_MAX_MS = 90_000;
+    const AMBIENT_REPEAT_MIN_MS = 180_000;
+    const AMBIENT_REPEAT_MAX_MS = 300_000;
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     let congratulationsSeen = false;
     let previousEffect;
     let playing = false;
+    let playingMode = null;
+    let cancelPlayback = null;
     let clickCount = 0;
     let lastClick = -Infinity;
-    let homeNavigation;
+    let holdTimer;
+    let activePointerId = null;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let suppressNextClick = false;
+    let suppressClearTimer;
+    let ambientTimer;
+    let ambientStartedAt = 0;
+    let ambientRemainingMs = 0;
+
+    function randomBetween(minMs, maxMs) {
+        return Math.floor(minMs + Math.random() * (maxMs - minMs));
+    }
 
     function readProgress() {
         try {
@@ -1255,12 +1280,90 @@
         }
     }
 
+    function readCrossPageBurst() {
+        try {
+            const raw = window.sessionStorage.getItem(burstStorageKey);
+            window.sessionStorage.removeItem(burstStorageKey);
+            if (!raw) return 0;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.count === "number" && typeof parsed.at === "number" &&
+                Date.now() - parsed.at <= CROSS_PAGE_BURST_MS) {
+                return parsed.count;
+            }
+        } catch {
+            // Ignore unavailable session storage.
+        }
+        return 0;
+    }
+
+    function saveCrossPageBurst(count) {
+        try {
+            window.sessionStorage.setItem(burstStorageKey, JSON.stringify({ count, at: Date.now() }));
+        } catch {
+            // Ignore unavailable session storage.
+        }
+    }
+
+    function clearCrossPageBurst() {
+        try {
+            window.sessionStorage.removeItem(burstStorageKey);
+        } catch {
+            // Ignore unavailable session storage.
+        }
+    }
+
     function activeLayerIndex() {
         return layers.findIndex((layer) => layer.some(({ id }) => !seen.has(id)));
     }
 
-    function play() {
+    function pauseAmbient() {
+        if (ambientTimer === undefined) return;
+        window.clearTimeout(ambientTimer);
+        ambientTimer = undefined;
+        const elapsed = performance.now() - ambientStartedAt;
+        ambientRemainingMs = Math.max(1000, ambientRemainingMs - elapsed);
+    }
+
+    function resumeAmbient() {
+        if (ambientTimer !== undefined || playing || document.hidden ||
+            reducedMotionQuery.matches || ambientRemainingMs <= 0) {
+            return;
+        }
+        ambientStartedAt = performance.now();
+        ambientTimer = window.setTimeout(() => {
+            ambientTimer = undefined;
+            ambientRemainingMs = 0;
+            if (document.hidden || playing || reducedMotionQuery.matches) {
+                scheduleAmbient(randomBetween(AMBIENT_REPEAT_MIN_MS, AMBIENT_REPEAT_MAX_MS));
+                return;
+            }
+            play({ mode: "ambient" });
+        }, ambientRemainingMs);
+    }
+
+    function scheduleAmbient(delayMs) {
+        if (ambientTimer !== undefined) {
+            window.clearTimeout(ambientTimer);
+            ambientTimer = undefined;
+        }
+        ambientRemainingMs = delayMs;
+        resumeAmbient();
+    }
+
+    function play({ mode = "manual" } = {}) {
+        const isAmbient = mode === "ambient";
+        if (isAmbient && (playing || document.hidden || reducedMotionQuery.matches)) return;
+        if (playing) {
+            if (playingMode === "ambient" && cancelPlayback) {
+                cancelPlayback();
+            } else {
+                return;
+            }
+        }
+
+        pauseAmbient();
         playing = true;
+        playingMode = mode;
 
         const original = [...link.childNodes];
         const accessibleLabel = link.getAttribute("aria-label");
@@ -1279,11 +1382,30 @@
         stage.append(sizer, animation);
         link.replaceChildren(stage);
 
-        function restore() {
+        let activeRaf;
+        let activeTimeout;
+        let activeVisibilityListener;
+        let finished = false;
+
+        function cleanup(reschedule = true) {
+            if (finished) return;
+            finished = true;
+            if (activeRaf !== undefined) window.cancelAnimationFrame(activeRaf);
+            if (activeTimeout !== undefined) window.clearTimeout(activeTimeout);
+            if (activeVisibilityListener) {
+                document.removeEventListener("visibilitychange", activeVisibilityListener);
+            }
             link.replaceChildren(...original);
             if (accessibleLabel === null) link.removeAttribute("aria-label");
             playing = false;
+            playingMode = null;
+            cancelPlayback = null;
+            if (reschedule) {
+                scheduleAmbient(randomBetween(AMBIENT_REPEAT_MIN_MS, AMBIENT_REPEAT_MAX_MS));
+            }
         }
+
+        cancelPlayback = () => cleanup(false);
 
         function paint(text) {
             const characters = Array.from(text);
@@ -1293,18 +1415,27 @@
             });
         }
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (reducedMotionQuery.matches) {
             paint("[hello!]");
-            window.setTimeout(restore, 1200);
+            activeTimeout = window.setTimeout(() => cleanup(true), 1200);
             return;
         }
 
-        readProgress();
-        const layerIndex = activeLayerIndex();
-        const choices = layerIndex === -1
-            ? effects.filter((effect) => effect !== previousEffect)
-            : layers[layerIndex].filter(({ id }) => !seen.has(id));
-        const effect = choices[Math.floor(Math.random() * choices.length)];
+        let layerIndex = 0;
+        let effect;
+        if (isAmbient) {
+            const teaserPool = titleEffects.length > 1
+                ? titleEffects.filter((candidate) => candidate !== previousEffect)
+                : titleEffects;
+            effect = teaserPool[Math.floor(Math.random() * teaserPool.length)];
+        } else {
+            readProgress();
+            layerIndex = activeLayerIndex();
+            const choices = layerIndex === -1
+                ? effects.filter((candidate) => candidate !== previousEffect)
+                : layers[layerIndex].filter(({ id }) => !seen.has(id));
+            effect = choices[Math.floor(Math.random() * choices.length)];
+        }
         previousEffect = effect;
 
         function animate(scene, onComplete) {
@@ -1317,8 +1448,9 @@
             }
 
             function frame(timestamp) {
+                if (finished) return;
                 if (document.hidden) {
-                    window.requestAnimationFrame(frame);
+                    activeRaf = window.requestAnimationFrame(frame);
                     return;
                 }
 
@@ -1326,6 +1458,7 @@
                 previousTime = timestamp;
                 if (elapsed >= scene.duration) {
                     document.removeEventListener("visibilitychange", resetClock);
+                    activeVisibilityListener = null;
                     onComplete();
                     return;
                 }
@@ -1334,15 +1467,21 @@
                     paint(scene.render(elapsed));
                     lastPaint = elapsed;
                 }
-                window.requestAnimationFrame(frame);
+                activeRaf = window.requestAnimationFrame(frame);
             }
 
+            activeVisibilityListener = resetClock;
             document.addEventListener("visibilitychange", resetClock);
             paint(scene.render(0));
-            window.requestAnimationFrame(frame);
+            activeRaf = window.requestAnimationFrame(frame);
         }
 
         animate(effect, () => {
+            if (isAmbient) {
+                cleanup(true);
+                return;
+            }
+
             if (!seen.has(effect.id)) {
                 seen.add(effect.id);
                 saveProgress(seenKeyPrefix + effect.id, "1");
@@ -1354,7 +1493,7 @@
                 animate(congratulations, () => {
                     congratulationsSeen = true;
                     saveProgress(completionKey, collection);
-                    restore();
+                    cleanup(true);
                 });
                 return;
             }
@@ -1364,44 +1503,125 @@
                 animate(sequence("layer-unlocked",
                     [1000, "L" + (layerIndex + 1) + " " + total + "/" + total],
                     [1250, "LAYER " + (nextLayerIndex + 1) + " OPEN"]
-                ), restore);
+                ), () => cleanup(true));
                 return;
             }
 
-            restore();
+            cleanup(true);
         });
     }
 
+    function cancelHold() {
+        if (holdTimer !== undefined) {
+            window.clearTimeout(holdTimer);
+            holdTimer = undefined;
+        }
+        activePointerId = null;
+    }
+
+    function isAtHome() {
+        const current = new URL(window.location.href);
+        if (current.origin !== home.origin) return false;
+        return (!current.hash || current.hash === "#top") &&
+            (current.pathname === home.pathname ||
+                (home.pathname.endsWith("/index.html") && current.pathname === directory.pathname));
+    }
+
     link.classList.add("blog-title-easter-egg");
+
+    // Press-and-hold (~550ms) works on every page without delaying normal clicks.
+    link.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.pointerType !== "touch" && event.button !== 0) return;
+
+        cancelHold();
+        activePointerId = event.pointerId;
+        pointerStartX = event.clientX;
+        pointerStartY = event.clientY;
+        holdTimer = window.setTimeout(() => {
+            holdTimer = undefined;
+            activePointerId = null;
+            suppressNextClick = true;
+            window.clearTimeout(suppressClearTimer);
+            suppressClearTimer = window.setTimeout(() => {
+                suppressNextClick = false;
+            }, 1000);
+            clickCount = 0;
+            clearCrossPageBurst();
+            play({ mode: "manual" });
+        }, HOLD_DURATION_MS);
+    });
+
+    link.addEventListener("pointermove", (event) => {
+        if (activePointerId === null || event.pointerId !== activePointerId) return;
+        if (Math.hypot(event.clientX - pointerStartX, event.clientY - pointerStartY) > HOLD_MOVE_TOLERANCE_PX) {
+            cancelHold();
+        }
+    });
+
+    link.addEventListener("pointerup", cancelHold);
+    link.addEventListener("pointercancel", cancelHold);
+    link.addEventListener("pointerleave", cancelHold);
+
+    link.addEventListener("contextmenu", (event) => {
+        if (suppressNextClick) event.preventDefault();
+    });
+
+    // Normal subpage clicks navigate immediately (0ms delay); triple-click still works on home
+    // and carries a rapid click burst across a subpage -> home jump via sessionStorage.
     link.addEventListener("click", (event) => {
+        if (suppressNextClick) {
+            suppressNextClick = false;
+            window.clearTimeout(suppressClearTimer);
+            event.preventDefault();
+            return;
+        }
+
         if (event.defaultPrevented || event.button !== 0 || event.detail === 0 ||
             event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
         const current = new URL(window.location.href);
         if (current.origin !== home.origin) return;
-        const atHome = (!current.hash || current.hash === "#top") &&
-            (current.pathname === home.pathname ||
-                (home.pathname.endsWith("/index.html") && current.pathname === directory.pathname));
-        const now = performance.now();
-        const inBurst = now - lastClick <= 1000;
-        if (playing && !atHome && !inBurst) return;
+        const atHome = isAtHome();
+
+        if (!atHome) {
+            saveCrossPageBurst(1);
+            return;
+        }
 
         event.preventDefault();
-        if (atHome && (window.scrollX || window.scrollY)) window.scrollTo(0, 0);
-        lastClick = now;
-        if (playing) return;
+        if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
 
-        clickCount = inBurst ? clickCount + 1 : 1;
-        window.clearTimeout(homeNavigation);
+        const now = performance.now();
+        const inBurst = now - lastClick <= 1000;
+        const carried = !inBurst ? readCrossPageBurst() : 0;
+        lastClick = now;
+
+        clickCount = inBurst ? clickCount + 1 : carried + 1;
         if (clickCount >= 3) {
             clickCount = 0;
-            play();
-        } else if (!atHome) {
-            // A brief delay gives a second tap a chance to start the Easter egg gesture.
-            homeNavigation = window.setTimeout(() => {
-                clickCount = 0;
-                window.location.assign(home.href);
-            }, clickCount === 1 ? 220 : 1000);
+            clearCrossPageBurst();
+            play({ mode: "manual" });
         }
     });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            pauseAmbient();
+        } else {
+            resumeAmbient();
+        }
+    });
+
+    if (typeof reducedMotionQuery.addEventListener === "function") {
+        reducedMotionQuery.addEventListener("change", () => {
+            if (reducedMotionQuery.matches) {
+                pauseAmbient();
+            } else {
+                resumeAmbient();
+            }
+        });
+    }
+
+    scheduleAmbient(randomBetween(AMBIENT_INITIAL_MIN_MS, AMBIENT_INITIAL_MAX_MS));
 })();
