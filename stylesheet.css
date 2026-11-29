@@ -93,6 +93,7 @@
 html 
 {
     font-size: 15px;
+    scrollbar-gutter: stable;
 }
 
 /* Desktop content width and left gutter. The mobile gutters are set below. */
