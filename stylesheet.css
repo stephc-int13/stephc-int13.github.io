@@ -1201,6 +1201,22 @@ label.margin-toggle:not(.sidenote-number)
     overflow-wrap: anywhere;
 }
 
+figure.archive-banner
+{
+    margin-top: 0;
+    margin-bottom: 2.25rem;
+}
+
+.archive-banner-image
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1376 / 768;
+    object-fit: cover;
+    background-color: color-mix(in srgb, var(--text-color) 6%, transparent);
+}
+
 figure.profile-figure
 {
     margin-top: 0;

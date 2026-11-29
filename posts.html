@@ -42,8 +42,66 @@
     </nav>
 
     <main>
-    <article>
+    <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Posts</h1>
+      <figure class="archive-banner fullwidth">
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Close-up photograph of a crab"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/crabs/crab-01.jpg" width="1376" height="768" alt="Brown land crab raising its claws on asphalt"/></noscript>
+      </figure>
+
+      <script>
+        (function () {
+          const banner = document.getElementById("archive-banner");
+          if (!banner) return;
+
+          const variants = [
+            { src: "images/crabs/crab-01.jpg", alt: "Brown land crab raising its claws on asphalt" },
+            { src: "images/crabs/crab-02.jpg", alt: "Golden horned ghost crab standing on a sandy beach" },
+            { src: "images/crabs/crab-03.jpg", alt: "Sand-dusted horned ghost crab facing the camera" },
+            { src: "images/crabs/crab-04.jpg", alt: "Sally Lightfoot crab on dark volcanic rock" },
+            { src: "images/crabs/crab-05.jpg", alt: "Halloween moon crab with claws raised over reflective wet sand" },
+            { src: "images/crabs/crab-06.jpg", alt: "Halloween moon crab raising purple-and-white claws on coastal rock" },
+            { src: "images/crabs/crab-07.jpg", alt: "Fiddler crab with a large yellow-orange claw on wet sand" },
+            { src: "images/crabs/crab-08.jpg", alt: "Horned ghost crab with white claws on black volcanic sand" },
+            { src: "images/crabs/crab-09.jpg", alt: "Close-up of a wet stone crab with black-tipped claws on the shore" },
+            { src: "images/crabs/crab-10.jpg", alt: "Backlit ghost crab glowing in golden-hour light on dark sand" },
+            { src: "images/crabs/crab-11.jpg", alt: "Beach crab raising a claw under a cloudy tropical sky" },
+            { src: "images/crabs/crab-12.jpg", alt: "Purple-and-orange freshwater crab on mossy wet river stone" }
+          ];
+
+          const storageKey = "posts-last-banner";
+          let currentSrc;
+
+          function showBanner() {
+            let lastSrc = currentSrc;
+            try {
+              lastSrc = localStorage.getItem(storageKey) ?? lastSrc;
+            } catch {
+              // Banner selection still works when browser storage is unavailable.
+            }
+
+            const remaining = variants.filter((variant) => variant.src !== lastSrc);
+            const choices = remaining.length ? remaining : variants;
+            const choice = choices[Math.floor(Math.random() * choices.length)];
+            currentSrc = choice.src;
+            banner.src = choice.src;
+            banner.alt = choice.alt;
+            banner.loading = "eager";
+
+            try {
+              localStorage.setItem(storageKey, choice.src);
+            } catch {
+              // The selected banner can still be displayed.
+            }
+          }
+
+          showBanner();
+          window.addEventListener("pageshow", (event) => {
+            if (event.persisted) showBanner();
+          });
+        })();
+      </script>
+
       <p class="subtitle">Longer pieces on code, photography, and other things I’m curious about.</p>
 
       <ul class="entry-list">

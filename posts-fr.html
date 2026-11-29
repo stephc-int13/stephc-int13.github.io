@@ -42,8 +42,66 @@
     </nav>
 
     <main>
-    <article>
+    <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Billets</h1>
+      <figure class="archive-banner fullwidth">
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Photographie en gros plan d'un crabe"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/crabs/crab-01.jpg" width="1376" height="768" alt="Crabe terrestre brun levant ses pinces sur l'asphalte"/></noscript>
+      </figure>
+
+      <script>
+        (function () {
+          const banner = document.getElementById("archive-banner");
+          if (!banner) return;
+
+          const variants = [
+            { src: "images/crabs/crab-01.jpg", alt: "Crabe terrestre brun levant ses pinces sur l'asphalte" },
+            { src: "images/crabs/crab-02.jpg", alt: "Crabe fantôme doré sur une plage de sable" },
+            { src: "images/crabs/crab-03.jpg", alt: "Crabe fantôme couvert de sable face à l'objectif" },
+            { src: "images/crabs/crab-04.jpg", alt: "Crabe Sally Lightfoot sur de la roche volcanique noire" },
+            { src: "images/crabs/crab-05.jpg", alt: "Crabe Halloween levant ses pinces sur du sable humide réfléchissant" },
+            { src: "images/crabs/crab-06.jpg", alt: "Crabe Halloween levant ses pinces violettes et blanches sur des rochers côtiers" },
+            { src: "images/crabs/crab-07.jpg", alt: "Crabe violoniste avec une grande pince jaune-orangée sur le sable" },
+            { src: "images/crabs/crab-08.jpg", alt: "Crabe fantôme aux pinces blanches sur du sable volcanique noir" },
+            { src: "images/crabs/crab-09.jpg", alt: "Gros plan d'un tourteau mouillé aux pinces noires sur le rivage" },
+            { src: "images/crabs/crab-10.jpg", alt: "Crabe fantôme rétroéclairé à l'heure dorée sur du sable sombre" },
+            { src: "images/crabs/crab-11.jpg", alt: "Crabe de plage levant une pince sous un ciel tropical nuageux" },
+            { src: "images/crabs/crab-12.jpg", alt: "Crabe d'eau douce violet et orange sur une pierre couverte de mousse" }
+          ];
+
+          const storageKey = "posts-last-banner";
+          let currentSrc;
+
+          function showBanner() {
+            let lastSrc = currentSrc;
+            try {
+              lastSrc = localStorage.getItem(storageKey) ?? lastSrc;
+            } catch {
+              // Banner selection still works when browser storage is unavailable.
+            }
+
+            const remaining = variants.filter((variant) => variant.src !== lastSrc);
+            const choices = remaining.length ? remaining : variants;
+            const choice = choices[Math.floor(Math.random() * choices.length)];
+            currentSrc = choice.src;
+            banner.src = choice.src;
+            banner.alt = choice.alt;
+            banner.loading = "eager";
+
+            try {
+              localStorage.setItem(storageKey, choice.src);
+            } catch {
+              // The selected banner can still be displayed.
+            }
+          }
+
+          showBanner();
+          window.addEventListener("pageshow", (event) => {
+            if (event.persisted) showBanner();
+          });
+        })();
+      </script>
+
       <p class="subtitle">Des textes de fond sur le code, la photo et tout ce qui m’intrigue.</p>
 
       <ul class="entry-list">
