@@ -862,7 +862,7 @@ blockquote .marginnote
 code, pre > code 
 {
     font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     -webkit-text-size-adjust: 100%; /* Prevent adjustments of font size after orientation changes in iOS. See https://github.com/edwardtufte/tufte-css/issues/81#issuecomment-261953409 */
 }
@@ -872,13 +872,13 @@ li > code,
 figcaption > code,
 blockquote code
 {
-    padding: 0.06rem 0.28rem;
+    padding: 0.05rem 0.26rem;
     background-color: color-mix(in srgb, var(--text-color) 5%, transparent);
 }
 
 .sans > code 
 {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 h1 > code,
@@ -891,14 +891,14 @@ h3 > code
 .marginnote > code,
 .sidenote > code 
 {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
 }
 
 pre > code 
 {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
     line-height: 1.55;
-    width: 68%;
+    width: 55%;
     margin-left: 0;
     overflow-x: auto;
     display: block;
@@ -909,7 +909,7 @@ pre.code-block
     position: relative;
     box-sizing: border-box;
     clear: right;
-    width: 70%;
+    width: 55%;
     margin: 2rem 0;
     padding: 0;
     background-color: color-mix(in srgb, var(--text-color) 3%, transparent);
@@ -924,7 +924,7 @@ pre.code-block::before
     top: 0.45rem;
     right: 0.75rem;
     font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     letter-spacing: 0.04em;
     line-height: 1;
     color: color-mix(in srgb, var(--text-color) 46%, transparent);
@@ -951,7 +951,7 @@ pre.code-block > code
 {
     width: auto;
     margin: 0;
-    padding: 1.55rem 1.2rem 1.05rem 1.1rem;
+    padding: 1.45rem 1.05rem 0.95rem 1rem;
     overflow-x: auto;
     tab-size: 4;
     color: var(--code-text);
