@@ -41,8 +41,83 @@
     </nav>
 
     <main>
-    <article>
+    <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Rants</h1>
+      <figure class="archive-banner fullwidth">
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Painting banner"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/paintings/painting-01.jpg" width="1376" height="768" alt="John Martin, The Great Day of His Wrath — collapsing mountains illuminated by crimson fire and lightning"/></noscript>
+        <figcaption id="archive-banner-caption">
+          <span id="archive-banner-label">The Great Day of His Wrath</span>
+          <span class="banner-meta-separator">&middot;</span>
+          <span id="archive-banner-location">John Martin, 1853</span>
+        </figcaption>
+      </figure>
+
+      <script>
+        (function () {
+          const banner = document.getElementById("archive-banner");
+          const bannerLabel = document.getElementById("archive-banner-label");
+          const bannerLocation = document.getElementById("archive-banner-location");
+          if (!banner || !bannerLabel || !bannerLocation) return;
+
+          const variants = [
+            { src: "images/paintings/painting-01.jpg", alt: "John Martin, The Great Day of His Wrath — collapsing mountains illuminated by crimson fire and lightning", label: "The Great Day of His Wrath", location: "John Martin, 1853" },
+            { src: "images/paintings/painting-02.jpg", alt: "René Magritte, The Treachery of Images — a painted tobacco pipe above the words Ceci n'est pas une pipe", label: "The Treachery of Images", location: "René Magritte, 1929" },
+            { src: "images/paintings/painting-03.jpg", alt: "René Magritte, Golconda — rows of identical men in bowler hats and dark overcoats suspended over rooftops", label: "Golconda", location: "René Magritte, 1953" },
+            { src: "images/paintings/painting-04.jpg", alt: "René Magritte, The Listening Room — an enormous green apple filling an entire room from floor to ceiling", label: "The Listening Room", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-05.jpg", alt: "René Magritte, The Threatened Assassin — surrealist interior with bowler-hatted onlookers and a gramophone", label: "The Threatened Assassin", location: "René Magritte, 1927" },
+            { src: "images/paintings/painting-06.jpg", alt: "René Magritte, Personal Values — oversized comb, wine glass, soap, and shaving brush in a cloud-walled bedroom", label: "Personal Values", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-07.jpg", alt: "René Magritte, The Lovers II — two figures kissing with their faces veiled in white cloth", label: "The Lovers II", location: "René Magritte, 1928" },
+            { src: "images/paintings/painting-08.jpg", alt: "Pieter Bruegel the Elder, The Tower of Babel — a colossal spiral tower rising into the clouds above a coastal city", label: "The Tower of Babel", location: "Pieter Bruegel the Elder, 1563" },
+            { src: "images/paintings/painting-09.jpg", alt: "Francisco Goya, Fight with Cudgels — two men knee-deep in mud striking at each other with heavy clubs", label: "Fight with Cudgels", location: "Francisco Goya, 1823" },
+            { src: "images/paintings/painting-10.jpg", alt: "Théodore Géricault, The Raft of the Medusa — shipwrecked survivors straining upward toward the horizon on a wooden raft", label: "The Raft of the Medusa", location: "Théodore Géricault, 1819" },
+            { src: "images/paintings/painting-11.jpg", alt: "Ivan Aivazovsky, The Ninth Wave — an immense emerald wave cresting beneath a blazing orange sunrise", label: "The Ninth Wave", location: "Ivan Aivazovsky, 1850" },
+            { src: "images/paintings/painting-12.jpg", alt: "J. M. W. Turner, Snow Storm: Hannibal and his Army Crossing the Alps — a towering dark vortex of storm clouds above tiny figures", label: "Snow Storm: Hannibal and his Army Crossing the Alps", location: "J. M. W. Turner, 1812" },
+            { src: "images/paintings/painting-13.jpg", alt: "Caspar David Friedrich, The Sea of Ice — jagged slabs of Arctic pack ice crushing a wooden ship", label: "The Sea of Ice", location: "Caspar David Friedrich, 1824" },
+            { src: "images/paintings/painting-14.jpg", alt: "Karl Bryullov, The Last Day of Pompeii — fleeing crowds under a glowing crimson volcanic sky and falling statues", label: "The Last Day of Pompeii", location: "Karl Bryullov, 1833" },
+            { src: "images/paintings/painting-15.jpg", alt: "Ilya Repin, Reply of the Zaporozhian Cossacks — a crowd of Cossacks laughing uproariously around a scribe writing a letter", label: "Reply of the Zaporozhian Cossacks", location: "Ilya Repin, 1891" },
+            { src: "images/paintings/painting-16.jpg", alt: "Gustave Courbet, The Desperate Man — wide-eyed self-portrait clutching his hair in frantic disbelief", label: "The Desperate Man", location: "Gustave Courbet, 1845" },
+            { src: "images/paintings/painting-17.jpg", alt: "Pieter Bruegel the Elder, Netherlandish Proverbs — a crowded Flemish village enacting dozens of absurd proverbs", label: "Netherlandish Proverbs", location: "Pieter Bruegel the Elder, 1559" },
+            { src: "images/paintings/painting-18.jpg", alt: "Arnold Böcklin, Isle of the Dead — a small boat approaching a silent rocky island of tall dark cypresses", label: "Isle of the Dead", location: "Arnold Böcklin, 1883" },
+            { src: "images/paintings/painting-19.jpg", alt: "Utagawa Kuniyoshi, Takiyasha the Witch and the Skeleton Spectre — a giant skeleton bursting through a palace screen", label: "Takiyasha the Witch and the Skeleton Spectre", location: "Utagawa Kuniyoshi, c. 1844" },
+            { src: "images/paintings/painting-20.jpg", alt: "Edward Hopper, Nighthawks — four solitary figures inside a brightly lit corner diner on a dark city street", label: "Nighthawks", location: "Edward Hopper, 1942" }
+          ];
+
+          const storageKey = "rants-last-banner";
+          let currentSrc;
+
+          function showBanner() {
+            let lastSrc = currentSrc;
+            try {
+              lastSrc = localStorage.getItem(storageKey) ?? lastSrc;
+            } catch {
+              // Banner selection still works when browser storage is unavailable.
+            }
+
+            const remaining = variants.filter((variant) => variant.src !== lastSrc);
+            const choices = remaining.length ? remaining : variants;
+            const choice = choices[Math.floor(Math.random() * choices.length)];
+            currentSrc = choice.src;
+            banner.src = choice.src;
+            banner.alt = choice.alt;
+            banner.loading = "eager";
+            bannerLabel.textContent = choice.label;
+            bannerLocation.textContent = choice.location;
+
+            try {
+              localStorage.setItem(storageKey, choice.src);
+            } catch {
+              // The selected banner can still be displayed.
+            }
+          }
+
+          showBanner();
+          window.addEventListener("pageshow", (event) => {
+            if (event.persisted) showBanner();
+          });
+        })();
+      </script>
+
       <div class="disclaimer-box">
         <p><strong>Disclaimer</strong></p>
         <p>Short, opinionated notes. The exasperation is sometimes part of the act.</p>

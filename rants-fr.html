@@ -41,8 +41,83 @@
     </nav>
 
     <main>
-    <article>
+    <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Humeurs</h1>
+      <figure class="archive-banner fullwidth">
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Bannière picturale"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/paintings/painting-01.jpg" width="1376" height="768" alt="John Martin, Le Grand Jour de sa colère — montagnes qui s'effondrent sous des éclairs et un ciel de feu cramoisi"/></noscript>
+        <figcaption id="archive-banner-caption">
+          <span id="archive-banner-label">Le Grand Jour de sa colère</span>
+          <span class="banner-meta-separator">&middot;</span>
+          <span id="archive-banner-location">John Martin, 1853</span>
+        </figcaption>
+      </figure>
+
+      <script>
+        (function () {
+          const banner = document.getElementById("archive-banner");
+          const bannerLabel = document.getElementById("archive-banner-label");
+          const bannerLocation = document.getElementById("archive-banner-location");
+          if (!banner || !bannerLabel || !bannerLocation) return;
+
+          const variants = [
+            { src: "images/paintings/painting-01.jpg", alt: "John Martin, Le Grand Jour de sa colère — montagnes qui s'effondrent sous des éclairs et un ciel de feu cramoisi", label: "Le Grand Jour de sa colère", location: "John Martin, 1853" },
+            { src: "images/paintings/painting-02.jpg", alt: "René Magritte, La Trahison des images — une pipe peinte au-dessus de l'inscription Ceci n'est pas une pipe", label: "La Trahison des images", location: "René Magritte, 1929" },
+            { src: "images/paintings/painting-03.jpg", alt: "René Magritte, Golconde — rangées d'hommes identiques en chapeau melon et pardessus sombre flottant au-dessus des toits", label: "Golconde", location: "René Magritte, 1953" },
+            { src: "images/paintings/painting-04.jpg", alt: "René Magritte, La Chambre d'écoute — une immense pomme verte remplissant toute une pièce du sol au plafond", label: "La Chambre d'écoute", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-05.jpg", alt: "René Magritte, L'Assassin menacé — intérieur surréaliste avec guetteurs en chapeau melon et gramophone", label: "L'Assassin menacé", location: "René Magritte, 1927" },
+            { src: "images/paintings/painting-06.jpg", alt: "René Magritte, Les Valeurs personnelles — peigne, verre, savon et blaireau géants dans une chambre aux murs de nuages", label: "Les Valeurs personnelles", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-07.jpg", alt: "René Magritte, Les Amants — deux personnages s'embrassant le visage enveloppé d'un voile blanc", label: "Les Amants", location: "René Magritte, 1928" },
+            { src: "images/paintings/painting-08.jpg", alt: "Pieter Brueghel l'Ancien, La Tour de Babel — tour monumentale s'élevant jusque dans les nuages au-dessus d'un port", label: "La Tour de Babel", location: "Pieter Brueghel l'Ancien, 1563" },
+            { src: "images/paintings/painting-09.jpg", alt: "Francisco Goya, Duel au gourdin — deux hommes enlisés jusqu'aux genoux se battant à coups de bâton", label: "Duel au gourdin", location: "Francisco Goya, 1823" },
+            { src: "images/paintings/painting-10.jpg", alt: "Théodore Géricault, Le Radeau de la Méduse — naufragés tendant les bras vers l'horizon sur un radeau de fortune", label: "Le Radeau de la Méduse", location: "Théodore Géricault, 1819" },
+            { src: "images/paintings/painting-11.jpg", alt: "Ivan Aïvazovski, La Neuvième Vague — immense vague émeraude se dressant sous un lever de soleil flamboyant", label: "La Neuvième Vague", location: "Ivan Aïvazovski, 1850" },
+            { src: "images/paintings/painting-12.jpg", alt: "William Turner, Tempête de neige : Hannibal et son armée traversant les Alpes — tourbillon sombre de nuages au-dessus de soldats", label: "Tempête de neige : Hannibal et son armée traversant les Alpes", location: "William Turner, 1812" },
+            { src: "images/paintings/painting-13.jpg", alt: "Caspar David Friedrich, La Mer de glace — blocs de banquise acérés broyant la coque d'un navire", label: "La Mer de glace", location: "Caspar David Friedrich, 1824" },
+            { src: "images/paintings/painting-14.jpg", alt: "Karl Brioullov, Le Dernier Jour de Pompéi — foule en fuite sous un ciel volcanique rougeoyant et des statues qui s'écroulent", label: "Le Dernier Jour de Pompéi", location: "Karl Brioullov, 1833" },
+            { src: "images/paintings/painting-15.jpg", alt: "Ilia Répine, Les Cosaques zaporogues écrivant une lettre au sultan de Turquie — assemblée hilare dictant une missive provocante", label: "Les Cosaques zaporogues écrivant une lettre au sultan de Turquie", location: "Ilia Répine, 1891" },
+            { src: "images/paintings/painting-16.jpg", alt: "Gustave Courbet, Le Désespéré — autoportrait les yeux écarquillés, les mains agrippées dans les cheveux", label: "Le Désespéré", location: "Gustave Courbet, 1845" },
+            { src: "images/paintings/painting-17.jpg", alt: "Pieter Brueghel l'Ancien, Les Proverbes flamands — village animé mettant en scène une foule de proverbes absurdes", label: "Les Proverbes flamands", location: "Pieter Brueghel l'Ancien, 1559" },
+            { src: "images/paintings/painting-18.jpg", alt: "Arnold Böcklin, L'Île des morts — petite barque s'approchant d'une île rocheuse silencieuse plantée de cyprès sombres", label: "L'Île des morts", location: "Arnold Böcklin, 1883" },
+            { src: "images/paintings/painting-19.jpg", alt: "Utagawa Kuniyoshi, La Sorcière Takiyasha et le spectre du squelette — squelette géant surgissant à travers un paravent", label: "La Sorcière Takiyasha et le spectre du squelette", location: "Utagawa Kuniyoshi, v. 1844" },
+            { src: "images/paintings/painting-20.jpg", alt: "Edward Hopper, Nighthawks — quatre figures solitaires dans un diner éclairé au coin d'une rue nocturne déserte", label: "Nighthawks", location: "Edward Hopper, 1942" }
+          ];
+
+          const storageKey = "rants-last-banner";
+          let currentSrc;
+
+          function showBanner() {
+            let lastSrc = currentSrc;
+            try {
+              lastSrc = localStorage.getItem(storageKey) ?? lastSrc;
+            } catch {
+              // Banner selection still works when browser storage is unavailable.
+            }
+
+            const remaining = variants.filter((variant) => variant.src !== lastSrc);
+            const choices = remaining.length ? remaining : variants;
+            const choice = choices[Math.floor(Math.random() * choices.length)];
+            currentSrc = choice.src;
+            banner.src = choice.src;
+            banner.alt = choice.alt;
+            banner.loading = "eager";
+            bannerLabel.textContent = choice.label;
+            bannerLocation.textContent = choice.location;
+
+            try {
+              localStorage.setItem(storageKey, choice.src);
+            } catch {
+              // The selected banner can still be displayed.
+            }
+          }
+
+          showBanner();
+          window.addEventListener("pageshow", (event) => {
+            if (event.persisted) showBanner();
+          });
+        })();
+      </script>
+
       <div class="disclaimer-box">
         <p><strong>Avertissement</strong></p>
         <p>Des textes courts et tranchés, où l’agacement fait parfois partie du jeu.</p>
