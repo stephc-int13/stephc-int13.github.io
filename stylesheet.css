@@ -862,8 +862,8 @@ blockquote .marginnote
 code, pre > code 
 {
     font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-    font-size: 1.0rem;
-    line-height: 1.42;
+    font-size: 0.8rem;
+    line-height: 1.5;
     -webkit-text-size-adjust: 100%; /* Prevent adjustments of font size after orientation changes in iOS. See https://github.com/edwardtufte/tufte-css/issues/81#issuecomment-261953409 */
 }
 
@@ -872,14 +872,13 @@ li > code,
 figcaption > code,
 blockquote code
 {
-    padding: 0.08rem 0.3rem;
-    border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-    background-color: color-mix(in srgb, var(--text-color) 4%, transparent);
+    padding: 0.06rem 0.28rem;
+    background-color: color-mix(in srgb, var(--text-color) 5%, transparent);
 }
 
 .sans > code 
 {
-    font-size: 1.2rem;
+    font-size: 0.95rem;
 }
 
 h1 > code,
@@ -892,57 +891,73 @@ h3 > code
 .marginnote > code,
 .sidenote > code 
 {
-    font-size: 1rem;
+    font-size: 0.78rem;
 }
 
 pre > code 
 {
-    font-size: 0.9rem;
-    width: 52.5%;
-    margin-left: 2.5%;
+    font-size: 0.72rem;
+    line-height: 1.55;
+    width: 68%;
+    margin-left: 0;
     overflow-x: auto;
     display: block;
 }
 
 pre.code-block
 {
-    width: 55%;
+    position: relative;
+    box-sizing: border-box;
+    clear: right;
+    width: 70%;
     margin: 2rem 0;
     padding: 0;
-    background-color: color-mix(in srgb, var(--code-bg) 42%, transparent);
-    border-left: 0.4rem solid var(--code-border);
+    background-color: color-mix(in srgb, var(--text-color) 3%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--text-color) 28%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 28%, transparent);
     overflow: hidden;
-    transition: background-color 160ms ease;
 }
 
-pre.code-block.language-c
+pre.code-block::before
 {
-    border-left-color: var(--code-lang-c);
+    position: absolute;
+    top: 0.45rem;
+    right: 0.75rem;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: color-mix(in srgb, var(--text-color) 46%, transparent);
+    pointer-events: none;
+    user-select: none;
 }
 
-pre.code-block.language-cpp
+pre.code-block.language-c::before
 {
-    border-left-color: var(--code-lang-cpp);
+    content: "[c]";
 }
 
-pre.code-block.language-asm
+pre.code-block.language-cpp::before
 {
-    border-left-color: var(--code-lang-asm);
+    content: "[c++]";
+}
+
+pre.code-block.language-asm::before
+{
+    content: "[asm]";
 }
 
 pre.code-block > code
 {
     width: auto;
     margin: 0;
-    padding: 1.15rem 1.35rem 1.15rem 1.1rem;
+    padding: 1.55rem 1.2rem 1.05rem 1.1rem;
     overflow-x: auto;
+    tab-size: 4;
     color: var(--code-text);
     background-color: transparent;
-}
-
-pre.code-block:hover
-{
-    background-color: var(--code-bg);
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text-color) 24%, transparent) transparent;
 }
 
 .code-block code .tok-comment,
@@ -1308,12 +1323,17 @@ figure.profile-figure
 
     pre > code 
     {
-        width: 97%;
+        width: 100%;
     }
 
     pre.code-block
     {
         width: 100%;
+    }
+
+    pre.code-block > code
+    {
+        padding: 1.45rem 0.9rem 0.95rem 0.9rem;
     }
 
     section > dl,

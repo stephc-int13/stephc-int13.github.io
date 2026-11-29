@@ -67,18 +67,58 @@
       </section>
       <section>
         <h2 id="technical-detour">Technical Detour</h2>
-        <p>Even reflective essays sometimes need a small technical aside, whether that means a command line fragment, a tiny excerpt of code, or a layout recipe that would look silly if explained entirely in prose.</p>
-        <pre class="code-block language-cpp"><code><span class="tok-keyword">template</span><span class="tok-symbol">&lt;</span><span class="tok-type">typename</span> <span class="tok-type">It</span><span class="tok-symbol">&gt;</span>
-<span class="tok-type">std::uint64_t</span> <span class="tok-func">accumulate_visible_cost</span><span class="tok-symbol">(</span><span class="tok-type">It</span> <span class="tok-symbol">first,</span> <span class="tok-type">It</span> <span class="tok-symbol">last)</span>
+        <p>Even reflective essays sometimes need a longer technical aside—whether that means discussing <code>alignas(64)</code> cache lines, a <code>std::span</code> hot loop, or a profiling helper that would look silly if explained entirely in prose.</p>
+        <pre class="code-block language-cpp"><code><span class="tok-directive">#include</span> <span class="tok-string">&lt;cstdint&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;span&gt;</span>
+
+<span class="tok-keyword">namespace</span> <span class="tok-symbol">perf</span>
 <span class="tok-symbol">{</span>
-    <span class="tok-type">std::uint64_t</span> <span class="tok-symbol">total =</span> <span class="tok-number">0</span><span class="tok-symbol">;</span>
 
-    <span class="tok-keyword">for</span> <span class="tok-symbol">(;</span> <span class="tok-symbol">first != last; ++first)</span>
-        <span class="tok-symbol">total +=</span> <span class="tok-keyword">static_cast</span><span class="tok-symbol">&lt;</span><span class="tok-type">std::uint64_t</span><span class="tok-symbol">&gt;(first-&gt;cycles);</span>
+<span class="tok-keyword">struct</span> <span class="tok-type">DrawProxy</span>
+<span class="tok-symbol">{</span>
+    <span class="tok-type">float</span>         <span class="tok-symbol">center_x, center_y, center_z;</span>
+    <span class="tok-type">float</span>         <span class="tok-symbol">radius;</span>
+    <span class="tok-type">std::uint32_t</span> <span class="tok-symbol">estimated_cycles;</span>
+    <span class="tok-type">std::uint32_t</span> <span class="tok-symbol">flags;</span>
+<span class="tok-symbol">};</span>
 
-    <span class="tok-keyword">return</span> <span class="tok-symbol">total;</span>
-<span class="tok-symbol">}</span></code></pre>
-        <p>The exact content of the snippet matters less than its shape: multiple lines, indentation, a bit of punctuation, and enough width to see whether wrapping or overflow becomes awkward.</p>
+<span class="tok-keyword">struct</span> <span class="tok-keyword">alignas</span><span class="tok-symbol">(</span><span class="tok-number">64</span><span class="tok-symbol">)</span> <span class="tok-type">FrameBudget</span>
+<span class="tok-symbol">{</span>
+    <span class="tok-type">std::uint64_t</span> <span class="tok-symbol">visible_cycles</span> <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-symbol">;</span>
+    <span class="tok-type">std::uint32_t</span> <span class="tok-symbol">visible_count</span>  <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-symbol">;</span>
+    <span class="tok-type">std::uint32_t</span> <span class="tok-symbol">culled_count</span>   <span class="tok-operator">=</span> <span class="tok-number">0</span><span class="tok-symbol">;</span>
+<span class="tok-symbol">};</span>
+
+<span class="tok-keyword">template</span><span class="tok-symbol">&lt;</span><span class="tok-type">typename</span> <span class="tok-type">FrustumPred</span><span class="tok-symbol">&gt;</span>
+<span class="tok-meta">[[nodiscard]]</span> <span class="tok-keyword">constexpr</span> <span class="tok-type">FrameBudget</span>
+<span class="tok-func">accumulate_visible_cost</span><span class="tok-symbol">(</span><span class="tok-type">std::span</span><span class="tok-symbol">&lt;</span><span class="tok-keyword">const</span> <span class="tok-type">DrawProxy</span><span class="tok-symbol">&gt; proxies,</span>
+                        <span class="tok-type">FrustumPred</span><span class="tok-operator">&amp;&amp;</span> <span class="tok-symbol">is_inside,</span>
+                        <span class="tok-type">std::uint64_t</span> <span class="tok-symbol">cycle_cap)</span> <span class="tok-keyword">noexcept</span>
+<span class="tok-symbol">{</span>
+    <span class="tok-type">FrameBudget</span> <span class="tok-symbol">stats{};</span>
+
+    <span class="tok-keyword">for</span> <span class="tok-symbol">(</span><span class="tok-keyword">const</span> <span class="tok-type">DrawProxy</span><span class="tok-operator">&amp;</span> <span class="tok-symbol">item : proxies)</span>
+    <span class="tok-symbol">{</span>
+        <span class="tok-comment">// Skip disabled or frustum-culled proxies before touching budget.</span>
+        <span class="tok-keyword">if</span> <span class="tok-symbol">((item.flags</span> <span class="tok-operator">&amp;</span> <span class="tok-number">0x1u</span><span class="tok-symbol">)</span> <span class="tok-operator">==</span> <span class="tok-number">0u</span> <span class="tok-operator">||</span> <span class="tok-operator">!</span><span class="tok-func">is_inside</span><span class="tok-symbol">(item))</span>
+        <span class="tok-symbol">{</span>
+            <span class="tok-operator">++</span><span class="tok-symbol">stats.culled_count;</span>
+            <span class="tok-keyword">continue</span><span class="tok-symbol">;</span>
+        <span class="tok-symbol">}</span>
+
+        <span class="tok-keyword">const</span> <span class="tok-keyword">auto</span> <span class="tok-symbol">cost</span> <span class="tok-operator">=</span> <span class="tok-keyword">static_cast</span><span class="tok-symbol">&lt;</span><span class="tok-type">std::uint64_t</span><span class="tok-symbol">&gt;(item.estimated_cycles);</span>
+        <span class="tok-keyword">if</span> <span class="tok-symbol">(stats.visible_cycles</span> <span class="tok-operator">+</span> <span class="tok-symbol">cost</span> <span class="tok-operator">&gt;</span> <span class="tok-symbol">cycle_cap)</span>
+            <span class="tok-keyword">break</span><span class="tok-symbol">;</span>
+
+        <span class="tok-symbol">stats.visible_cycles</span> <span class="tok-operator">+=</span> <span class="tok-symbol">cost;</span>
+        <span class="tok-operator">++</span><span class="tok-symbol">stats.visible_count;</span>
+    <span class="tok-symbol">}</span>
+
+    <span class="tok-keyword">return</span> <span class="tok-symbol">stats;</span>
+<span class="tok-symbol">}</span>
+
+<span class="tok-symbol">}</span> <span class="tok-comment">// namespace perf</span></code></pre>
+        <p>Passing <code>std::span&lt;const DrawProxy&gt;</code> keeps the loop layout-friendly, and a fuller block like <code>accumulate_visible_cost()</code> gives enough width, nesting, and punctuation to judge whether the widened column breathes cleanly.</p>
         <figure>
           <img src="images/table-example-be-page-159.png" alt="A secondary in-column figure used to test composition"/>
           <figcaption>A second figure further down the page, useful for seeing whether image-heavy posts still feel orderly after the opener.</figcaption>
