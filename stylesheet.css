@@ -1233,7 +1233,8 @@ figure.profile-figure
     object-position: left top;
 }
 
-.profile-figure figcaption
+.profile-figure figcaption,
+.archive-banner figcaption
 {
     float: none;
     max-width: 100%;
@@ -1244,7 +1245,8 @@ figure.profile-figure
     line-height: 1.45;
 }
 
-.portrait-meta-separator
+.portrait-meta-separator,
+.banner-meta-separator
 {
     color: color-mix(in srgb, var(--text-color) 42%, transparent);
     padding: 0 0.3rem;
@@ -1326,7 +1328,8 @@ figure.profile-figure
         max-height: none;
     }
 
-    .profile-figure figcaption
+    .profile-figure figcaption,
+    .archive-banner figcaption
     {
         font-size: 0.65rem;
     }
