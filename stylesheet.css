@@ -9,7 +9,6 @@
     font-display: swap;
 }
   
-
 @font-face
 {
     font-family: "Sofia Sans Extra Condensed";
@@ -536,7 +535,11 @@ h1
     margin-top: 1rem;
     margin-bottom: 1rem;
     margin-right: min(5rem, 8%);
-    font-size: clamp(3.4rem, 6.8vw + 0.7rem, 7.2rem);
+    
+    /* font-size: clamp(3.4rem, 6.8vw + 0.7rem, 7.2rem); */
+    
+    font-size: clamp(3.4rem, 6.8vw + 2.5rem, 10.2rem);
+
     line-height: 1.0;
     letter-spacing: -0.025em;
 }
