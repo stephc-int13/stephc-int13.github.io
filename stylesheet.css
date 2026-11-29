@@ -243,8 +243,8 @@ nav .language-link-label
 
 nav ul li a[aria-current="page"]
 {
-    color: var(--background-color);
-    background-color: color-mix(in srgb, var(--text-color) 62%, var(--background-color));
+    color: var(--text-color);
+    background-color: color-mix(in srgb, var(--text-color) 12%, var(--background-color));
 }
 
 nav ul li a:hover,
