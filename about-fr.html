@@ -46,8 +46,8 @@
      
      <h1 id="title" class="archive-title">&Agrave; propos</h1>
       <figure class="profile-figure fullwidth">
-        <img id="about-portrait" class="profile-portrait" width="1087" height="1447" alt="Portrait de Stephane Cocquereaumont"/>
-        <noscript><style>#about-portrait{display:none}</style><img class="profile-portrait" src="images/portrait1.jpg" width="1087" height="1447" alt="Portrait de Stephane Cocquereaumont"/></noscript>
+        <img id="about-portrait" class="profile-portrait" width="1087" height="1447" alt="Portrait de Stephane Cocquereaumont" fetchpriority="high" decoding="async"/>
+        <noscript><style>#about-portrait{display:none}</style><img class="profile-portrait" src="images/portrait1.jpg" width="1087" height="1447" alt="Portrait de Stephane Cocquereaumont" fetchpriority="high" decoding="async" style="background-image:url('data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABQBgCdASogACsAPtVmq1GoJSOipWgBABqJaQAA3d/1mtxlqLBWL3xypjPcz5huKTKZ5xFllFEI9wf4AAD+9H+j58XezwXoOpvrPI0zzdPg8QnG+xpzAiRycOLRDUysByWhAG7GW53oz6IyqleEuVZVHkPdbfhYKMnTd2ljzgbVnhTmck8WMyBjf4EKCt5R8P5VSjAhuD9dp4/3zVzXftE0qRXvaT+T2jDWb8lMjCjIT0P6wUcjvCLS/GIHoPdpneuaonUBxy3oA2Sm6Erju6ZyVLqUYAAA')"/></noscript>
         <figcaption id="about-portrait-caption">
           <span id="about-portrait-date">Avril 2026</span>
           <span id="about-portrait-separator-1" class="portrait-meta-separator">&middot;</span>
@@ -70,6 +70,7 @@
           const variants = [
             {
               src: "images/portrait1.jpg",
+              lqip: "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABQBgCdASogACsAPtVmq1GoJSOipWgBABqJaQAA3d/1mtxlqLBWL3xypjPcz5huKTKZ5xFllFEI9wf4AAD+9H+j58XezwXoOpvrPI0zzdPg8QnG+xpzAiRycOLRDUysByWhAG7GW53oz6IyqleEuVZVHkPdbfhYKMnTd2ljzgbVnhTmck8WMyBjf4EKCt5R8P5VSjAhuD9dp4/3zVzXftE0qRXvaT+T2jDWb8lMjCjIT0P6wUcjvCLS/GIHoPdpneuaonUBxy3oA2Sm6Erju6ZyVLqUYAAA",
               width: 1087,
               height: 1447,
               className: "portrait-variant-1",
@@ -79,6 +80,7 @@
             },
             {
               src: "images/portrait2.jpg",
+              lqip: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBQCdASogACIAPrlOoUwnJKOiNUwA4BcJaQAAY9m0YooCCQ4Mlu5VT/SJN72orpr0dxPKsAD+8RJxexrlmf7RgPzNnfhgwTN8dUC7pR7mXceMMUJTJkIy433sXvbauK3CdiVbqLDb5CZGdBxqegPV1Vhj9a9/c4rXSwtP6LHgJ28SLHkbzgbhzuJ/He3RG+x6OPfAPbIb5lOqNZVqrClDs/0K5mufzczsAA==",
               width: 1216,
               height: 1294,
               className: "portrait-variant-2",
@@ -88,6 +90,7 @@
             },
             {
               src: "images/portrait3.jpg",
+              lqip: "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACQBQCdASogABgAPtViqVAoJSOiqAgBABqJaQAM8sUwZIdDnhpDszqbjx6C5q9kdEvRUNfpwAD+7R035bI5NjPinLdqmXZQsMiLOLpQXWLOeLvAR8BObNT85Iz8R2EWYhWtuvNLTHt3nWQVdVubX9G4zzWh7C2u+AOqP6TX2OnPE3n2N2+yTpdtAxvl7rX42Vw3/3P1gKEMEAMTr2V9Dh0YCo9vFkF1RySWaGlL9DzyXnqPt3+kU55lDHTWqsApWmLxX3WuPE1iQXKLX/AgQAAA",
               width: 1448,
               height: 1086,
               className: "portrait-variant-3",
@@ -97,6 +100,7 @@
             },
             {
               src: "images/portrait4.jpg",
+              lqip: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASogACoAPr1QnEwnJSKiNUwA4BeJaQAAWqwduCsypgGM5w2TwXyi2POi7Cx4AP7xbXqy9QeCzwmn9dvE/ajaOS017LUKWeqKy6J21LMr5xrMG2OpxhYdQCs7swAs+G90K2bQPHX9AkQu+qSq9ns+/su1uRMYedTh3mT++pCkXL8A/q4ZaVOQB1beAEeF7qFAadR1BtzjFOwVEEbB7Dr8k4JiwoAAAA==",
               width: 1099,
               height: 1431,
               className: "portrait-variant-4",
@@ -106,6 +110,7 @@
             },
             {
               src: "images/portrait5.jpg",
+              lqip: "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACwBgCdASogACsAPtVkp1CoJaMipWsxABqJaQABHute0Tkg056vm9C2xWnl+BNPTXExoKBKhvc0vn7IQIrYAAD++2gOdbh2fnLFTWmbW0e7M0fvKpZDpOcqzZ+OjWiAThcfGS37wfCnql0edgjEb8zESDMxMC4XNxq9J6CXJRmSTZmaQ31htDxCZgMl5f5eqG+MU6HrOe9lKE4EyzjIs40swUQ2SR3OY4hpELEZ6bRNP7IkVgfot9Y6WB9EMAAA",
               width: 1438,
               height: 1918,
               className: "portrait-variant-5",
@@ -115,6 +120,7 @@
             },
             {
               src: "images/portrait6.jpg",
+              lqip: "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASogABgAPslSokwnpKMiMAwA8BkJaQAARojMz0BIyI9kz7bWA5oL7pUR+vE0AAD+9DK+eo+mM+3zF9P9UIti7bOIhfr9dXBCKbpYvD97vgXJvY9QSw4KV/fsZIR+ELMLVFgNRe2umTustoNuavz5IOBNu7v78rOzPTBFwMDcDHxzL3fwkfBitQ4F5wwDuE9AAAA=",
               width: 1448,
               height: 1086,
               className: "portrait-variant-6",
@@ -142,6 +148,12 @@
             caption.classList.toggle("portrait-credit-inline", fits);
           }
 
+          function clearPreview() {
+            if (portrait.complete && portrait.naturalWidth > 0) {
+              portrait.style.backgroundImage = "";
+            }
+          }
+
           function showPortrait() {
             let lastSrc = currentPortrait?.src;
             try {
@@ -157,8 +169,12 @@
             currentPortrait = choice;
             portrait.width = choice.width;
             portrait.height = choice.height;
+            portrait.style.backgroundImage = choice.lqip ? `url("${choice.lqip}")` : "";
+            portrait.fetchPriority = "high";
+            portrait.decoding = "async";
             portrait.src = choice.src;
             portrait.loading = "eager";
+            clearPreview();
             portrait.classList.add(choice.className);
             portraitDate.textContent = choice.date;
             portraitLocation.textContent = choice.location;
@@ -180,6 +196,7 @@
             }
           }
 
+          portrait.addEventListener("load", clearPreview);
           showPortrait();
           new ResizeObserver(positionCredit).observe(caption);
           document.fonts.ready.then(positionCredit);

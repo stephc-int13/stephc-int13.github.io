@@ -45,8 +45,8 @@
     <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Billets</h1>
       <figure class="archive-banner fullwidth">
-        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Photographie en gros plan d'un crabe"/>
-        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/crabs/crab-01.jpg" width="1376" height="768" alt="Crabe terrestre brun levant ses pinces sur l'asphalte"/></noscript>
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Photographie en gros plan d'un crabe" fetchpriority="high" decoding="async"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/crabs/crab-01.jpg" width="1376" height="768" alt="Crabe terrestre brun levant ses pinces sur l'asphalte" fetchpriority="high" decoding="async" style="background-image:url('data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASogABIAPtVYpUwoJSOiMAgBABqJQAAEpWsvHueHS2NARzAAAP6UuTHuHNI7nnnULy02wlqz0V+GZyIQb41Es3YlHcB7jHzU2BhJ7Z4u+9n/XFnWJPLTCAHXB0rQgK9L1krM/Y4UTwLTQ44om9b7gwyYaZ/SZOn9zQfTLpbPgDYeTuc6PVfaAyApOvRxY0LQCd2LAAAA')"/></noscript>
         <figcaption id="archive-banner-caption">
           <span id="archive-banner-label">Crabe terrestre des mangroves</span>
           <span class="banner-meta-separator">&middot;</span>
@@ -62,29 +62,35 @@
           if (!banner || !bannerLabel || !bannerLocation) return;
 
           const variants = [
-            { src: "images/crabs/crab-01.jpg", alt: "Crabe terrestre brun levant ses pinces sur l'asphalte", label: "Crabe terrestre des mangroves", location: "Indo-Pacifique" },
-            { src: "images/crabs/crab-02.jpg", alt: "Crabe fantôme doré sur une plage de sable", label: "Crabe fantôme cornu", location: "Indo-Pacifique" },
-            { src: "images/crabs/crab-03.jpg", alt: "Crabe fantôme couvert de sable face à l'objectif", label: "Crabe fantôme cornu", location: "Océan Indien" },
-            { src: "images/crabs/crab-04.jpg", alt: "Crabe Sally Lightfoot sur de la roche volcanique noire", label: "Crabe Sally Lightfoot", location: "Îles Galápagos" },
-            { src: "images/crabs/crab-05.jpg", alt: "Crabe Halloween levant ses pinces sur du sable humide réfléchissant", label: "Crabe Halloween", location: "Côte pacifique, Costa Rica" },
-            { src: "images/crabs/crab-06.jpg", alt: "Crabe Halloween levant ses pinces violettes et blanches sur des rochers côtiers", label: "Crabe Halloween", location: "Amérique centrale" },
-            { src: "images/crabs/crab-07.jpg", alt: "Crabe violoniste avec une grande pince jaune-orangée sur le sable", label: "Crabe violoniste", location: "Nord de l'Australie" },
-            { src: "images/crabs/crab-08.jpg", alt: "Crabe fantôme aux pinces blanches sur du sable volcanique noir", label: "Crabe fantôme cornu", location: "Îles d'Hawaï" },
-            { src: "images/crabs/crab-09.jpg", alt: "Gros plan d'un tourteau mouillé aux pinces noires sur le rivage", label: "Crabe rouge de roche", location: "Côte pacifique nord-américaine" },
-            { src: "images/crabs/crab-10.jpg", alt: "Crabe fantôme rétroéclairé à l'heure dorée sur du sable sombre", label: "Crabe fantôme de l'Atlantique", location: "Atlantique Ouest" },
-            { src: "images/crabs/crab-11.jpg", alt: "Crabe de plage levant une pince sous un ciel tropical nuageux", label: "Crabe terrestre brun", location: "Atolls indo-pacifiques" },
-            { src: "images/crabs/crab-12.jpg", alt: "Crabe d'eau douce violet et orange sur une pierre couverte de mousse", label: "Crabe violet de Palawan", location: "Palawan, Philippines" },
-            { src: "images/crabs/crab-13.jpg", alt: "Tourteau aux pinces noires repliées devant un fond bleu ardoise", label: "Tourteau", location: "Manche" },
-            { src: "images/crabs/crab-14.jpg", alt: "Étrilles aux yeux rouges posées sur des balanes roses dans les eaux émeraude de l'Atlantique", label: "Étrille", location: "Bretagne, France" },
-            { src: "images/crabs/crab-15.jpg", alt: "Homard bleu européen sortant de son abri rocheux, antennes rouges et grandes pinces en avant", label: "Homard bleu", location: "Normandie & Bretagne" },
-            { src: "images/crabs/crab-16.jpg", alt: "Crabe de cocotier sur du sable corallien blanc devant du bois flotté et des noix de coco", label: "Crabe de cocotier", location: "Îles indo-pacifiques" },
-            { src: "images/crabs/crab-17.jpg", alt: "Araignée de mer rouge posée sur un récif couvert de moules noires", label: "Araignée de mer", location: "Côte atlantique, France" },
-            { src: "images/crabs/crab-18.jpg", alt: "Crabe dormeur du Pacifique de face aux pinces blanches à côté d'une anémone rose", label: "Crabe dormeur du Pacifique", location: "Côte pacifique, Amérique du Nord" },
-            { src: "images/crabs/crab-19.jpg", alt: "Crabe caillou de Floride brillant aux pinces noires posé sur du sable humide", label: "Crabe caillou de Floride", location: "Floride, États-Unis" }
+            { src: "images/crabs/crab-01.jpg", lqip: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASogABIAPtVYpUwoJSOiMAgBABqJQAAEpWsvHueHS2NARzAAAP6UuTHuHNI7nnnULy02wlqz0V+GZyIQb41Es3YlHcB7jHzU2BhJ7Z4u+9n/XFnWJPLTCAHXB0rQgK9L1krM/Y4UTwLTQ44om9b7gwyYaZ/SZOn9zQfTLpbPgDYeTuc6PVfaAyApOvRxY0LQCd2LAAAA", alt: "Crabe terrestre brun levant ses pinces sur l'asphalte", label: "Crabe terrestre des mangroves", location: "Indo-Pacifique" },
+            { src: "images/crabs/crab-02.jpg", lqip: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQBACdASogABIAPtVepk0oJSOiMBgIAQAaiWMAvkg0b7Ge602SoTn5/R8IlC61AAD+6sdn0BAdA5zyhGoznV9K/uwwcPGLOOMCyoWoXVWivH2q0kt1GXIAAAAAAA==", alt: "Crabe fantôme doré sur une plage de sable", label: "Crabe fantôme cornu", location: "Indo-Pacifique" },
+            { src: "images/crabs/crab-03.jpg", lqip: "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASogABIAPtVYpUwoJSOiMAgBABqJYwCw7CHekzeA866VzCr6yx2AAP7nYZ5cmJeix0WOQjBHmiWi8vs5Lbxi7ustPgmJagkwTs3m9UupedToEatVLRXh05KCNT/+HevJr7lD1bpAt2RViySxNeIStrAA", alt: "Crabe fantôme couvert de sable face à l'objectif", label: "Crabe fantôme cornu", location: "Océan Indien" },
+            { src: "images/crabs/crab-04.jpg", lqip: "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBQCdASogABIAPtVapEwoJSOiMAgBABqJYgC7M0934CzXuTS7TiwHtW9iu9E2uwqkAAD+2+hCcCKjZtqf5v3fhVIU/v3a0T03CkD0MVRilcIrwY9k/DpivOE7F2OHL05LhcXOvAxv/LbmKlOXK9y2NMl7ElwdBLev19bOnfu6vHLiKbFQTTbJwysMbWPwO8Of77wd8BSLt4UX8803MyBoFAAAAA==", alt: "Crabe Sally Lightfoot sur de la roche volcanique noire", label: "Crabe Sally Lightfoot", location: "Îles Galápagos" },
+            { src: "images/crabs/crab-05.jpg", lqip: "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASogABIAPtFYpEwoJSOiMBgMAQAaCWQAnTKDOgBx0XApBeDFTdsyHVbY2KzvAAD+5zVQG4Fv7uHPAJnIg8kkL2KFEY7ZnlG6d/Ng4KjaV0eJauJvkvWHH+tybtipk7fIRvPIp+9s9ywJK/LDS8XIocgtun3gvy52aJScRJTpphzSDMhZUW863P4Mz0BsHv2/AAA=", alt: "Crabe Halloween levant ses pinces sur du sable humide réfléchissant", label: "Crabe Halloween", location: "Côte pacifique, Costa Rica" },
+            { src: "images/crabs/crab-06.jpg", lqip: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASogABIAPtVgpU0oJaOiMBgIAQAaiWQAsR+OwZvZgmc5+RZCFdMpTHR0xjdHoAD+eP9pQkm25sfWfC/eBsCgVgppbJfPbijQUxyJIA7PA8xDulg5BltHP1XY+dBpb+9BpFtJIoZPSkBLssXO6X61LHJV86RKF0F1g9koBhMIr5XVdpA5do8/AAAA", alt: "Crabe Halloween levant ses pinces violettes et blanches sur des rochers côtiers", label: "Crabe Halloween", location: "Amérique centrale" },
+            { src: "images/crabs/crab-07.jpg", lqip: "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASogABIAPtVapU2oJKMiMBgIAQAaiWIAeP4F38OiFVskukJw6nDuyCS4iFBZ8aQA/lRmcqjJKaAMbPbcOssT2sqYRWROrig0Lhwf+jkEyjzMNpmJxfVlxZ+ZB8CkTaiEF+WWO5Iyq7ACiG3nSbFp7z3sXY40KepOmGAHjHnPNe3+ciU8zSxvFWKf7Z8LeOfKc9xjZXGezf3JAAAA", alt: "Crabe violoniste avec une grande pince jaune-orangée sur le sable", label: "Crabe violoniste", location: "Nord de l'Australie" },
+            { src: "images/crabs/crab-08.jpg", lqip: "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASogABIAPtVepk0oJSOiMBgIAQAaiWcAygA0bSqp18gnXeI+Dn/dYAAA/urx32gHd7NUbH1q30NBB3bs1+GOD764mm5+FGkPUWOW2ozO54cruh3JB/iZjx4Q/6eHuSXRb4RYfL5Hw/tWmUBeZoxk1wMn959TwgAA", alt: "Crabe fantôme aux pinces blanches sur du sable volcanique noir", label: "Crabe fantôme cornu", location: "Îles d'Hawaï" },
+            { src: "images/crabs/crab-09.jpg", lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASogABIAPtVWo0woJKMiMAgBABqJYwCsACFTI32WtDMKJrVtMF3WCy4YAAD+7VjR8Up9/GNzHe60g41bC9/WguUujlppk9pXt4OVKpzO40pIKU6OCjDBPkPTE3K4GHgEyczOGETzrmM8pZ5VeUA3S1B+hQnSRK6xaqgbcGlbg0mgiDlwRv68i/EcjWTG0KSNrAAAAA==", alt: "Gros plan d'un tourteau mouillé aux pinces noires sur le rivage", label: "Crabe rouge de roche", location: "Côte pacifique nord-américaine" },
+            { src: "images/crabs/crab-10.jpg", lqip: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASogABIAPtVUokwoJKMiMAgBABqJZACxHyGBZ+XfLlUMxhomPDkGkB/FLJUwAPel4UGoKZj3IgRo4hDtECkx7/4ikapPCMpYvspYU4VwTxNmPFROSc8bxKUDBLGfPXefR49DH9icmi6laYVZXR7QUPs/mJivDmVGwuzqy094XgAAAA==", alt: "Crabe fantôme rétroéclairé à l'heure dorée sur du sable sombre", label: "Crabe fantôme de l'Atlantique", location: "Atlantique Ouest" },
+            { src: "images/crabs/crab-11.jpg", lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBQCdASogABIAPtVYpEwoJSOiMAgBABqJZACxJUDf5w2OSobMiSmt9Ao2u7jZeTxgp6bQAPpm167mt84FCSq+ZqR9kP9BCrZ9r3ieTb6e03s5Zfc9gsGULNmWoiX6m/OBAhSDCFcM3eB7NVmfaqhdP9+OIGFaLZNCwFfiPuJ27fre0OOphfoUDsPWCAc8lYAAAA==", alt: "Crabe de plage levant une pince sous un ciel tropical nuageux", label: "Crabe terrestre brun", location: "Atolls indo-pacifiques" },
+            { src: "images/crabs/crab-12.jpg", lqip: "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPtVcpUwoJSOiMAgBABqJQBOmZfheyo2k8nzeRBx4yKqpxtkqwKGQgAD+7xi5/HJ8dDvqW1gZosC+a+K0MGE6buAg8qVTBJylYFcP5vvGq203n4IpHmdhLSYkKkCwA+UOCf5n87ATereeJP55zJHLGX/GPRxjM4x58FRMGVq65u5Ptm5ryAPNYJ+aGLpmcmiQRdL0KEOmYAA=", alt: "Crabe d'eau douce violet et orange sur une pierre couverte de mousse", label: "Crabe violet de Palawan", location: "Palawan, Philippines" },
+            { src: "images/crabs/crab-13.jpg", lqip: "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQBACdASogABIAPtVaokwoJaMiMBgMAQAaiWoAtOgPOyg6Nj9pkLxiRvsxUNq7eAD8Wlr9BeGsfGR5jbtGJBCByRryvo/EbYbS8TyMD4/EhaQYjuHgg3b3/UEofAmpMwSOCgImHkI0uBr3IoQjnsGTEcQW2r8jsjEOKwJXy03HEBKpgCBxpKqls2AAAA==", alt: "Tourteau aux pinces noires repliées devant un fond bleu ardoise", label: "Tourteau", location: "Manche" },
+            { src: "images/crabs/crab-14.jpg", lqip: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASogABIAPtVYpk2oJKOiMBgIAQAaiWwAnTKEfhBgACSKqWQOhQ3PTi45WojGy3pXux/DoAD2n1R5BSsopH5dGxdbc5E5ct/Bxfn2UBj5FklOg31s7iKfTIuGehAPLL3fmxa1sGansLSZhQ2nXqtZUjJ4iQYsJR0i65cti96o3dEsvLyPxt/GEj/n01X/MTfl6J1aADGzyXnhi77G4C4pxNEiaBQAAA==", alt: "Étrilles aux yeux rouges posées sur des balanes roses dans les eaux émeraude de l'Atlantique", label: "Étrille", location: "Bretagne, France" },
+            { src: "images/crabs/crab-15.jpg", lqip: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASogABIAPtVeqk6oJSQiKAqpABqJQBjegewodhavi8iWg/t1+gp7WohAgAD+40pd1jq8zLKI0ZANS/qHniXcZP1eU35mupddMMg7RhHcAA7LfT2kn8fP5MxKo2eO67a1ZbP1wBrA9bfX0fZoVFp2z8sb1cUCocpkH+UOJ1CLHAAAAA==", alt: "Homard bleu européen sortant de son abri rocheux, antennes rouges et grandes pinces en avant", label: "Homard bleu", location: "Normandie & Bretagne" },
+            { src: "images/crabs/crab-16.jpg", lqip: "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASogABIAPtVapUwoJSOiMAgBABqJZQDHJ2QBrMeGE2srMF7bXu4M/5zOAAD+QOhQ9m4UycqKnMf4LuC71+V1z08I5dso+kZSXSQmi9TQKe1qVSD96hU6AocKQlzWAMJUWpuSpyJuaShvlD+bppcGllQ87tsH2K3CrL9O8wlxFM+uwM2skEVMU11DjyTj4jXLPgw3gKCtRNazrIAA", alt: "Crabe de cocotier sur du sable corallien blanc devant du bois flotté et des noix de coco", label: "Crabe de cocotier", location: "Îles indo-pacifiques" },
+            { src: "images/crabs/crab-17.jpg", lqip: "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABIAPtVeqk6oJSQiKAqpABqJQBYj7IAsWxRcsDS/Ok8kJt4jetckrsXAAP7pGBo/isRIeJnMqd9SrYUUi5VnJLzQMjO7dqFvq1J6WVCKt3W1/zqLJfKM5DhMi4DSgBWFmaThYDzpsy/6wBwgYKQ/F4zqjU99kXhIM8zfDqUVndILvbHNzVLabj4swAAA", alt: "Araignée de mer rouge posée sur un récif couvert de moules noires", label: "Araignée de mer", location: "Côte atlantique, France" },
+            { src: "images/crabs/crab-18.jpg", lqip: "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASogABIAPtVapEwoJSOiMAgBABqJZQDIn3ygUs5B75xGIsV9MveoMIVlVoXgAP7vnTBJ+206r3yVViV2lJN0vABt4qGwGbqJQju6y7VTAD7PasxWWCGK1pySSLWkMZ7nJK31A5W1UIQxL0rErgjYLEwOAPckSILlRSvvI3rJKfz4MMY1SAGZoAQG/cLp3z752e+wiQ6++AAAAA==", alt: "Crabe dormeur du Pacifique de face aux pinces blanches à côté d'une anémone rose", label: "Crabe dormeur du Pacifique", location: "Côte pacifique, Amérique du Nord" },
+            { src: "images/crabs/crab-19.jpg", lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASogABIAPs1SokwnpKMiMAwA8BmJZgCdMhWwRw9Xbf2tNHCEG2cwUfyYmzu8ubOsAP7LIhLP19u0kfn6l+YxZBF8vHFp5h2dK6gMA/epW27N6HQcXj/IGTXiphTUMiKLjQq5oeQw2PuAMcdb9VpFdWlwPfbajNO8ODBwHNiXV/XAF5TYIwJOZZ03PX4LfZ19XeoAAA==", alt: "Crabe caillou de Floride brillant aux pinces noires posé sur du sable humide", label: "Crabe caillou de Floride", location: "Floride, États-Unis" }
           ];
 
           const storageKey = "posts-last-banner";
           let currentSrc;
+
+          function clearPreview() {
+            if (banner.complete && banner.naturalWidth > 0) {
+              banner.style.backgroundImage = "";
+            }
+          }
 
           function showBanner() {
             let lastSrc = currentSrc;
@@ -98,9 +104,13 @@
             const choices = remaining.length ? remaining : variants;
             const choice = choices[Math.floor(Math.random() * choices.length)];
             currentSrc = choice.src;
+            banner.style.backgroundImage = choice.lqip ? `url("${choice.lqip}")` : "";
+            banner.fetchPriority = "high";
+            banner.decoding = "async";
             banner.src = choice.src;
             banner.alt = choice.alt;
             banner.loading = "eager";
+            clearPreview();
             bannerLabel.textContent = choice.label;
             bannerLocation.textContent = choice.location;
 
@@ -111,6 +121,7 @@
             }
           }
 
+          banner.addEventListener("load", clearPreview);
           showBanner();
           window.addEventListener("pageshow", (event) => {
             if (event.persisted) showBanner();

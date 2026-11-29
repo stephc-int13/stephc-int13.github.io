@@ -45,8 +45,8 @@
     <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Posts</h1>
       <figure class="archive-banner fullwidth">
-        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Close-up photograph of a crab"/>
-        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/crabs/crab-01.jpg" width="1376" height="768" alt="Brown land crab raising its claws on asphalt"/></noscript>
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Close-up photograph of a crab" fetchpriority="high" decoding="async"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/crabs/crab-01.jpg" width="1376" height="768" alt="Brown land crab raising its claws on asphalt" fetchpriority="high" decoding="async" style="background-image:url('data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASogABIAPtVYpUwoJSOiMAgBABqJQAAEpWsvHueHS2NARzAAAP6UuTHuHNI7nnnULy02wlqz0V+GZyIQb41Es3YlHcB7jHzU2BhJ7Z4u+9n/XFnWJPLTCAHXB0rQgK9L1krM/Y4UTwLTQ44om9b7gwyYaZ/SZOn9zQfTLpbPgDYeTuc6PVfaAyApOvRxY0LQCd2LAAAA')"/></noscript>
         <figcaption id="archive-banner-caption">
           <span id="archive-banner-label">Mangrove Land Crab</span>
           <span class="banner-meta-separator">&middot;</span>
@@ -62,29 +62,35 @@
           if (!banner || !bannerLabel || !bannerLocation) return;
 
           const variants = [
-            { src: "images/crabs/crab-01.jpg", alt: "Brown land crab raising its claws on asphalt", label: "Mangrove Land Crab", location: "Indo-Pacific" },
-            { src: "images/crabs/crab-02.jpg", alt: "Golden horned ghost crab standing on a sandy beach", label: "Horned Ghost Crab", location: "Indo-Pacific" },
-            { src: "images/crabs/crab-03.jpg", alt: "Sand-dusted horned ghost crab facing the camera", label: "Horned Ghost Crab", location: "Indian Ocean" },
-            { src: "images/crabs/crab-04.jpg", alt: "Sally Lightfoot crab on dark volcanic rock", label: "Sally Lightfoot Crab", location: "Galápagos Islands" },
-            { src: "images/crabs/crab-05.jpg", alt: "Halloween moon crab with claws raised over reflective wet sand", label: "Halloween Moon Crab", location: "Pacific Coast, Costa Rica" },
-            { src: "images/crabs/crab-06.jpg", alt: "Halloween moon crab raising purple-and-white claws on coastal rock", label: "Halloween Moon Crab", location: "Central America" },
-            { src: "images/crabs/crab-07.jpg", alt: "Fiddler crab with a large yellow-orange claw on wet sand", label: "Banana Fiddler Crab", location: "Northern Australia" },
-            { src: "images/crabs/crab-08.jpg", alt: "Horned ghost crab with white claws on black volcanic sand", label: "Horned Ghost Crab", location: "Hawaiian Islands" },
-            { src: "images/crabs/crab-09.jpg", alt: "Close-up of a wet stone crab with black-tipped claws on the shore", label: "Red Rock Crab", location: "Pacific Northwest" },
-            { src: "images/crabs/crab-10.jpg", alt: "Backlit ghost crab glowing in golden-hour light on dark sand", label: "Atlantic Ghost Crab", location: "Western Atlantic" },
-            { src: "images/crabs/crab-11.jpg", alt: "Beach crab raising a claw under a cloudy tropical sky", label: "Brown Land Crab", location: "Indo-Pacific Atolls" },
-            { src: "images/crabs/crab-12.jpg", alt: "Purple-and-orange freshwater crab on mossy wet river stone", label: "Palawan Purple Crab", location: "Palawan, Philippines" },
-            { src: "images/crabs/crab-13.jpg", alt: "European brown crab with folded black-tipped claws on a slate-blue background", label: "Brown Crab", location: "English Channel" },
-            { src: "images/crabs/crab-14.jpg", alt: "Red-eyed velvet swimming crabs perched on pink barnacles in emerald Atlantic water", label: "Velvet Swimming Crab", location: "Brittany, France" },
-            { src: "images/crabs/crab-15.jpg", alt: "European blue lobster emerging from a rocky crevice with red antennae and large claws", label: "European Blue Lobster", location: "Normandy & Brittany" },
-            { src: "images/crabs/crab-16.jpg", alt: "Coconut crab standing on white coral sand with driftwood and coconuts behind it", label: "Coconut Crab", location: "Indo-Pacific Islands" },
-            { src: "images/crabs/crab-17.jpg", alt: "Crimson European spider crab perched on a dark mussel-covered reef", label: "European Spider Crab", location: "Atlantic Coast, France" },
-            { src: "images/crabs/crab-18.jpg", alt: "Dungeness crab facing forward with white-tipped claws beside a pink sea anemone", label: "Dungeness Crab", location: "Pacific Coast, North America" },
-            { src: "images/crabs/crab-19.jpg", alt: "Glossy Florida stone crab with marbled black-tipped claws resting on wet sand", label: "Florida Stone Crab", location: "Florida, USA" }
+            { src: "images/crabs/crab-01.jpg", lqip: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASogABIAPtVYpUwoJSOiMAgBABqJQAAEpWsvHueHS2NARzAAAP6UuTHuHNI7nnnULy02wlqz0V+GZyIQb41Es3YlHcB7jHzU2BhJ7Z4u+9n/XFnWJPLTCAHXB0rQgK9L1krM/Y4UTwLTQ44om9b7gwyYaZ/SZOn9zQfTLpbPgDYeTuc6PVfaAyApOvRxY0LQCd2LAAAA", alt: "Brown land crab raising its claws on asphalt", label: "Mangrove Land Crab", location: "Indo-Pacific" },
+            { src: "images/crabs/crab-02.jpg", lqip: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQBACdASogABIAPtVepk0oJSOiMBgIAQAaiWMAvkg0b7Ge602SoTn5/R8IlC61AAD+6sdn0BAdA5zyhGoznV9K/uwwcPGLOOMCyoWoXVWivH2q0kt1GXIAAAAAAA==", alt: "Golden horned ghost crab standing on a sandy beach", label: "Horned Ghost Crab", location: "Indo-Pacific" },
+            { src: "images/crabs/crab-03.jpg", lqip: "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASogABIAPtVYpUwoJSOiMAgBABqJYwCw7CHekzeA866VzCr6yx2AAP7nYZ5cmJeix0WOQjBHmiWi8vs5Lbxi7ustPgmJagkwTs3m9UupedToEatVLRXh05KCNT/+HevJr7lD1bpAt2RViySxNeIStrAA", alt: "Sand-dusted horned ghost crab facing the camera", label: "Horned Ghost Crab", location: "Indian Ocean" },
+            { src: "images/crabs/crab-04.jpg", lqip: "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBQCdASogABIAPtVapEwoJSOiMAgBABqJYgC7M0934CzXuTS7TiwHtW9iu9E2uwqkAAD+2+hCcCKjZtqf5v3fhVIU/v3a0T03CkD0MVRilcIrwY9k/DpivOE7F2OHL05LhcXOvAxv/LbmKlOXK9y2NMl7ElwdBLev19bOnfu6vHLiKbFQTTbJwysMbWPwO8Of77wd8BSLt4UX8803MyBoFAAAAA==", alt: "Sally Lightfoot crab on dark volcanic rock", label: "Sally Lightfoot Crab", location: "Galápagos Islands" },
+            { src: "images/crabs/crab-05.jpg", lqip: "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBQCdASogABIAPtFYpEwoJSOiMBgMAQAaCWQAnTKDOgBx0XApBeDFTdsyHVbY2KzvAAD+5zVQG4Fv7uHPAJnIg8kkL2KFEY7ZnlG6d/Ng4KjaV0eJauJvkvWHH+tybtipk7fIRvPIp+9s9ywJK/LDS8XIocgtun3gvy52aJScRJTpphzSDMhZUW863P4Mz0BsHv2/AAA=", alt: "Halloween moon crab with claws raised over reflective wet sand", label: "Halloween Moon Crab", location: "Pacific Coast, Costa Rica" },
+            { src: "images/crabs/crab-06.jpg", lqip: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAwBQCdASogABIAPtVgpU0oJaOiMBgIAQAaiWQAsR+OwZvZgmc5+RZCFdMpTHR0xjdHoAD+eP9pQkm25sfWfC/eBsCgVgppbJfPbijQUxyJIA7PA8xDulg5BltHP1XY+dBpb+9BpFtJIoZPSkBLssXO6X61LHJV86RKF0F1g9koBhMIr5XVdpA5do8/AAAA", alt: "Halloween moon crab raising purple-and-white claws on coastal rock", label: "Halloween Moon Crab", location: "Central America" },
+            { src: "images/crabs/crab-07.jpg", lqip: "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASogABIAPtVapU2oJKMiMBgIAQAaiWIAeP4F38OiFVskukJw6nDuyCS4iFBZ8aQA/lRmcqjJKaAMbPbcOssT2sqYRWROrig0Lhwf+jkEyjzMNpmJxfVlxZ+ZB8CkTaiEF+WWO5Iyq7ACiG3nSbFp7z3sXY40KepOmGAHjHnPNe3+ciU8zSxvFWKf7Z8LeOfKc9xjZXGezf3JAAAA", alt: "Fiddler crab with a large yellow-orange claw on wet sand", label: "Banana Fiddler Crab", location: "Northern Australia" },
+            { src: "images/crabs/crab-08.jpg", lqip: "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACQBACdASogABIAPtVepk0oJSOiMBgIAQAaiWcAygA0bSqp18gnXeI+Dn/dYAAA/urx32gHd7NUbH1q30NBB3bs1+GOD764mm5+FGkPUWOW2ozO54cruh3JB/iZjx4Q/6eHuSXRb4RYfL5Hw/tWmUBeZoxk1wMn959TwgAA", alt: "Horned ghost crab with white claws on black volcanic sand", label: "Horned Ghost Crab", location: "Hawaiian Islands" },
+            { src: "images/crabs/crab-09.jpg", lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBACdASogABIAPtVWo0woJKMiMAgBABqJYwCsACFTI32WtDMKJrVtMF3WCy4YAAD+7VjR8Up9/GNzHe60g41bC9/WguUujlppk9pXt4OVKpzO40pIKU6OCjDBPkPTE3K4GHgEyczOGETzrmM8pZ5VeUA3S1B+hQnSRK6xaqgbcGlbg0mgiDlwRv68i/EcjWTG0KSNrAAAAA==", alt: "Close-up of a wet stone crab with black-tipped claws on the shore", label: "Red Rock Crab", location: "Pacific Northwest" },
+            { src: "images/crabs/crab-10.jpg", lqip: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASogABIAPtVUokwoJKMiMAgBABqJZACxHyGBZ+XfLlUMxhomPDkGkB/FLJUwAPel4UGoKZj3IgRo4hDtECkx7/4ikapPCMpYvspYU4VwTxNmPFROSc8bxKUDBLGfPXefR49DH9icmi6laYVZXR7QUPs/mJivDmVGwuzqy094XgAAAA==", alt: "Backlit ghost crab glowing in golden-hour light on dark sand", label: "Atlantic Ghost Crab", location: "Western Atlantic" },
+            { src: "images/crabs/crab-11.jpg", lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBQCdASogABIAPtVYpEwoJSOiMAgBABqJZACxJUDf5w2OSobMiSmt9Ao2u7jZeTxgp6bQAPpm167mt84FCSq+ZqR9kP9BCrZ9r3ieTb6e03s5Zfc9gsGULNmWoiX6m/OBAhSDCFcM3eB7NVmfaqhdP9+OIGFaLZNCwFfiPuJ27fre0OOphfoUDsPWCAc8lYAAAA==", alt: "Beach crab raising a claw under a cloudy tropical sky", label: "Brown Land Crab", location: "Indo-Pacific Atolls" },
+            { src: "images/crabs/crab-12.jpg", lqip: "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPtVcpUwoJSOiMAgBABqJQBOmZfheyo2k8nzeRBx4yKqpxtkqwKGQgAD+7xi5/HJ8dDvqW1gZosC+a+K0MGE6buAg8qVTBJylYFcP5vvGq203n4IpHmdhLSYkKkCwA+UOCf5n87ATereeJP55zJHLGX/GPRxjM4x58FRMGVq65u5Ptm5ryAPNYJ+aGLpmcmiQRdL0KEOmYAA=", alt: "Purple-and-orange freshwater crab on mossy wet river stone", label: "Palawan Purple Crab", location: "Palawan, Philippines" },
+            { src: "images/crabs/crab-13.jpg", lqip: "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADQBACdASogABIAPtVaokwoJaMiMBgMAQAaiWoAtOgPOyg6Nj9pkLxiRvsxUNq7eAD8Wlr9BeGsfGR5jbtGJBCByRryvo/EbYbS8TyMD4/EhaQYjuHgg3b3/UEofAmpMwSOCgImHkI0uBr3IoQjnsGTEcQW2r8jsjEOKwJXy03HEBKpgCBxpKqls2AAAA==", alt: "European brown crab with folded black-tipped claws on a slate-blue background", label: "Brown Crab", location: "English Channel" },
+            { src: "images/crabs/crab-14.jpg", lqip: "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASogABIAPtVYpk2oJKOiMBgIAQAaiWwAnTKEfhBgACSKqWQOhQ3PTi45WojGy3pXux/DoAD2n1R5BSsopH5dGxdbc5E5ct/Bxfn2UBj5FklOg31s7iKfTIuGehAPLL3fmxa1sGansLSZhQ2nXqtZUjJ4iQYsJR0i65cti96o3dEsvLyPxt/GEj/n01X/MTfl6J1aADGzyXnhi77G4C4pxNEiaBQAAA==", alt: "Red-eyed velvet swimming crabs perched on pink barnacles in emerald Atlantic water", label: "Velvet Swimming Crab", location: "Brittany, France" },
+            { src: "images/crabs/crab-15.jpg", lqip: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQBACdASogABIAPtVeqk6oJSQiKAqpABqJQBjegewodhavi8iWg/t1+gp7WohAgAD+40pd1jq8zLKI0ZANS/qHniXcZP1eU35mupddMMg7RhHcAA7LfT2kn8fP5MxKo2eO67a1ZbP1wBrA9bfX0fZoVFp2z8sb1cUCocpkH+UOJ1CLHAAAAA==", alt: "European blue lobster emerging from a rocky crevice with red antennae and large claws", label: "European Blue Lobster", location: "Normandy & Brittany" },
+            { src: "images/crabs/crab-16.jpg", lqip: "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASogABIAPtVapUwoJSOiMAgBABqJZQDHJ2QBrMeGE2srMF7bXu4M/5zOAAD+QOhQ9m4UycqKnMf4LuC71+V1z08I5dso+kZSXSQmi9TQKe1qVSD96hU6AocKQlzWAMJUWpuSpyJuaShvlD+bppcGllQ87tsH2K3CrL9O8wlxFM+uwM2skEVMU11DjyTj4jXLPgw3gKCtRNazrIAA", alt: "Coconut crab standing on white coral sand with driftwood and coconuts behind it", label: "Coconut Crab", location: "Indo-Pacific Islands" },
+            { src: "images/crabs/crab-17.jpg", lqip: "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABIAPtVeqk6oJSQiKAqpABqJQBYj7IAsWxRcsDS/Ok8kJt4jetckrsXAAP7pGBo/isRIeJnMqd9SrYUUi5VnJLzQMjO7dqFvq1J6WVCKt3W1/zqLJfKM5DhMi4DSgBWFmaThYDzpsy/6wBwgYKQ/F4zqjU99kXhIM8zfDqUVndILvbHNzVLabj4swAAA", alt: "Crimson European spider crab perched on a dark mussel-covered reef", label: "European Spider Crab", location: "Atlantic Coast, France" },
+            { src: "images/crabs/crab-18.jpg", lqip: "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASogABIAPtVapEwoJSOiMAgBABqJZQDIn3ygUs5B75xGIsV9MveoMIVlVoXgAP7vnTBJ+206r3yVViV2lJN0vABt4qGwGbqJQju6y7VTAD7PasxWWCGK1pySSLWkMZ7nJK31A5W1UIQxL0rErgjYLEwOAPckSILlRSvvI3rJKfz4MMY1SAGZoAQG/cLp3z752e+wiQ6++AAAAA==", alt: "Dungeness crab facing forward with white-tipped claws beside a pink sea anemone", label: "Dungeness Crab", location: "Pacific Coast, North America" },
+            { src: "images/crabs/crab-19.jpg", lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASogABIAPs1SokwnpKMiMAwA8BmJZgCdMhWwRw9Xbf2tNHCEG2cwUfyYmzu8ubOsAP7LIhLP19u0kfn6l+YxZBF8vHFp5h2dK6gMA/epW27N6HQcXj/IGTXiphTUMiKLjQq5oeQw2PuAMcdb9VpFdWlwPfbajNO8ODBwHNiXV/XAF5TYIwJOZZ03PX4LfZ19XeoAAA==", alt: "Glossy Florida stone crab with marbled black-tipped claws resting on wet sand", label: "Florida Stone Crab", location: "Florida, USA" }
           ];
 
           const storageKey = "posts-last-banner";
           let currentSrc;
+
+          function clearPreview() {
+            if (banner.complete && banner.naturalWidth > 0) {
+              banner.style.backgroundImage = "";
+            }
+          }
 
           function showBanner() {
             let lastSrc = currentSrc;
@@ -98,9 +104,13 @@
             const choices = remaining.length ? remaining : variants;
             const choice = choices[Math.floor(Math.random() * choices.length)];
             currentSrc = choice.src;
+            banner.style.backgroundImage = choice.lqip ? `url("${choice.lqip}")` : "";
+            banner.fetchPriority = "high";
+            banner.decoding = "async";
             banner.src = choice.src;
             banner.alt = choice.alt;
             banner.loading = "eager";
+            clearPreview();
             bannerLabel.textContent = choice.label;
             bannerLocation.textContent = choice.location;
 
@@ -111,6 +121,7 @@
             }
           }
 
+          banner.addEventListener("load", clearPreview);
           showBanner();
           window.addEventListener("pageshow", (event) => {
             if (event.persisted) showBanner();

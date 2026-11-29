@@ -1215,6 +1215,9 @@ figure.archive-banner
     aspect-ratio: 1376 / 768;
     object-fit: cover;
     background-color: color-mix(in srgb, var(--text-color) 6%, transparent);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 figure.profile-figure
@@ -1231,6 +1234,9 @@ figure.profile-figure
     max-height: 60vh;
     object-fit: contain;
     object-position: left top;
+    background-size: contain;
+    background-position: left top;
+    background-repeat: no-repeat;
 }
 
 .profile-figure figcaption,

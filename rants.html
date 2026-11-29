@@ -44,8 +44,8 @@
     <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Rants</h1>
       <figure class="archive-banner fullwidth">
-        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Painting banner"/>
-        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/paintings/painting-01.jpg" width="1376" height="768" alt="John Martin, The Great Day of His Wrath — collapsing mountains illuminated by crimson fire and lightning"/></noscript>
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Painting banner" fetchpriority="high" decoding="async"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/paintings/painting-01.jpg" width="1376" height="768" alt="John Martin, The Great Day of His Wrath — collapsing mountains illuminated by crimson fire and lightning" fetchpriority="high" decoding="async" style="background-image:url('data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASogABIAPs1UoUwnpKMiMAwA8BmJYwC7ABR6w486LJIsXarc+DDipOAA/mWVOycBfwK4Qxz1aq0gScbWbzYIk+3VsK5SiKJkvWXe/3LrhUYcdQX+fKS5N3jUXtoTc1BMXTGXQAKQNeXOJuqh+VW2IkUSVtNj/tPWBKgAAA==')"/></noscript>
         <figcaption id="archive-banner-caption">
           <span id="archive-banner-label">The Great Day of His Wrath</span>
           <span class="banner-meta-separator">&middot;</span>
@@ -61,25 +61,31 @@
           if (!banner || !bannerLabel || !bannerLocation) return;
 
           const variants = [
-            { src: "images/paintings/painting-01.jpg", alt: "John Martin, The Great Day of His Wrath — collapsing mountains illuminated by crimson fire and lightning", label: "The Great Day of His Wrath", location: "John Martin, 1853" },
-            { src: "images/paintings/painting-02.jpg", alt: "René Magritte, The Treachery of Images — a painted tobacco pipe above the words Ceci n'est pas une pipe", label: "The Treachery of Images", location: "René Magritte, 1929" },
-            { src: "images/paintings/painting-03.jpg", alt: "René Magritte, Golconda — rows of identical men in bowler hats and dark overcoats suspended over rooftops", label: "Golconda", location: "René Magritte, 1953" },
-            { src: "images/paintings/painting-04.jpg", alt: "René Magritte, The Listening Room — an enormous green apple filling an entire room from floor to ceiling", label: "The Listening Room", location: "René Magritte, 1952" },
-            { src: "images/paintings/painting-05.jpg", alt: "René Magritte, The Threatened Assassin — surrealist interior with bowler-hatted onlookers and a gramophone", label: "The Threatened Assassin", location: "René Magritte, 1927" },
-            { src: "images/paintings/painting-06.jpg", alt: "René Magritte, Personal Values — oversized comb, wine glass, soap, and shaving brush in a cloud-walled bedroom", label: "Personal Values", location: "René Magritte, 1952" },
-            { src: "images/paintings/painting-07.jpg", alt: "Pieter Bruegel the Elder, The Tower of Babel — a colossal spiral tower rising into the clouds above a coastal city", label: "The Tower of Babel", location: "Pieter Bruegel the Elder, 1563" },
-            { src: "images/paintings/painting-08.jpg", alt: "Francisco Goya, Fight with Cudgels — two men knee-deep in mud striking at each other with heavy clubs", label: "Fight with Cudgels", location: "Francisco Goya, 1823" },
-            { src: "images/paintings/painting-09.jpg", alt: "Ivan Aivazovsky, The Ninth Wave — an immense emerald wave cresting beneath a blazing orange sunrise", label: "The Ninth Wave", location: "Ivan Aivazovsky, 1850" },
-            { src: "images/paintings/painting-10.jpg", alt: "J. M. W. Turner, Snow Storm: Hannibal and his Army Crossing the Alps — a towering dark vortex of storm clouds above tiny figures", label: "Snow Storm: Hannibal and his Army Crossing the Alps", location: "J. M. W. Turner, 1812" },
-            { src: "images/paintings/painting-11.jpg", alt: "Caspar David Friedrich, The Sea of Ice — jagged slabs of Arctic pack ice crushing a wooden ship", label: "The Sea of Ice", location: "Caspar David Friedrich, 1824" },
-            { src: "images/paintings/painting-12.jpg", alt: "Karl Bryullov, The Last Day of Pompeii — fleeing crowds under a glowing crimson volcanic sky and falling statues", label: "The Last Day of Pompeii", location: "Karl Bryullov, 1833" },
-            { src: "images/paintings/painting-13.jpg", alt: "Ilya Repin, Reply of the Zaporozhian Cossacks — a crowd of Cossacks laughing uproariously around a scribe writing a letter", label: "Reply of the Zaporozhian Cossacks", location: "Ilya Repin, 1891" },
-            { src: "images/paintings/painting-14.jpg", alt: "Pieter Bruegel the Elder, Netherlandish Proverbs — a crowded Flemish village enacting dozens of absurd proverbs", label: "Netherlandish Proverbs", location: "Pieter Bruegel the Elder, 1559" },
-            { src: "images/paintings/painting-15.jpg", alt: "Arnold Böcklin, Isle of the Dead — a small boat approaching a silent rocky island of tall dark cypresses", label: "Isle of the Dead", location: "Arnold Böcklin, 1883" }
+            { src: "images/paintings/painting-01.jpg", lqip: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASogABIAPs1UoUwnpKMiMAwA8BmJYwC7ABR6w486LJIsXarc+DDipOAA/mWVOycBfwK4Qxz1aq0gScbWbzYIk+3VsK5SiKJkvWXe/3LrhUYcdQX+fKS5N3jUXtoTc1BMXTGXQAKQNeXOJuqh+VW2IkUSVtNj/tPWBKgAAA==", alt: "John Martin, The Great Day of His Wrath — collapsing mountains illuminated by crimson fire and lightning", label: "The Great Day of His Wrath", location: "John Martin, 1853" },
+            { src: "images/paintings/painting-02.jpg", lqip: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBQCdASogABIAPtVcpk2oJSOiMBgIAQAaiWUAwNwPDVnWihKWGpH8Nbs9FwMOsrdAAP7tYRYyQAvOoKkllAC9vjACI3ERp+3Yu3fYuOtVSrsv9re6KQesnxG+tvUcXMj8ZNTeMytUCyeOTbC55MG51hTy054BVDGO0JcPi9NquZoAAAA=", alt: "René Magritte, The Treachery of Images — a painted tobacco pipe above the words Ceci n'est pas une pipe", label: "The Treachery of Images", location: "René Magritte, 1929" },
+            { src: "images/paintings/painting-03.jpg", lqip: "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASogABIAPtVao0woJSMiMAgBABqJZQDDNB4O0dPM23FUR/q/wRWtwDW9dZYAAP7JQY54WsbBPGTW+D1gPbVtA3zYWrZK4Y0crF6hidGRxHbRCpBHRrUgddGNjsmH5C14oeIW+YGeDpYpW3tfKilzTdblsdS2YueLa04yW0MbI6S114YmxwUMqCDe7apbFUK6Khi3NGs7AAAAAA==", alt: "René Magritte, Golconda — rows of identical men in bowler hats and dark overcoats suspended over rooftops", label: "Golconda", location: "René Magritte, 1953" },
+            { src: "images/paintings/painting-04.jpg", lqip: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwBQCdASogABIAPtVWp04oJCOiMBgIAQAaiWYArDlBUj4tgGaunpr4zfaGzXT4j5kWtr566IAA/rf6LJw4A+28ljhD+4CmGM3AZ9WveyyUJft5W6AscN00Vi/H26dhy6+7vhNwczOT5FmlCj10UACQq69LT9y9P3T+zZnCT9wypYJG6mh/cQXgIVAS05wA", alt: "René Magritte, The Listening Room — an enormous green apple filling an entire room from floor to ceiling", label: "The Listening Room", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-05.jpg", lqip: "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAQBQCdASogABIAPtVapUwoJSOiMAgBABqJYwC2yywBAcByDstXCXCVdr2429pxE3U4APaigSC9RSQS52sydu6miXmG3J8pS76GjHL4v+KdQ+86QvWy9Rhg941QzzFrfyt4b3O2Bkrx8Cb1GVQUCIt/VdF+iyqaQ548PEz1OTzfF/RmFYj8XP0JrAgwbXO6SMMhk06y3i3Y3plitlhscT6pN1h4Lk7X5B0mz1XWQnmGWm7vaYI5AYhR79kjFBmrh6GZLIAA", alt: "René Magritte, The Threatened Assassin — surrealist interior with bowler-hatted onlookers and a gramophone", label: "The Threatened Assassin", location: "René Magritte, 1927" },
+            { src: "images/paintings/painting-06.jpg", lqip: "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAADwBQCdASogABIAPtVapEwoJSOiMAgBABqJYgCsMuIpAEOVBO+JhwvmUU8JNnFb2mMXgwInZTygAAD+6KCw7MM82RgrEt2WSt3H0wPPLC00Mr1uvG0l8NsefNA5u7ochyRCRcydp0nyWfZ4X78vCy3DA6IICE3zob59bTVzJu63HXTz3sX7lj7tCHJ5tWRwJ/7VqZxqnKZNUrZ5nEyr8nlLccLDt3X81t8gageTw6NVP/4lx2FC9EEzqtT3++53qv3W0+WGox6fpaXqmKVs+KoDOo42t+VI0a8f73gA", alt: "René Magritte, Personal Values — oversized comb, wine glass, soap, and shaving brush in a cloud-walled bedroom", label: "Personal Values", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-07.jpg", lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPtVeqk4oJSQiKAqpABqJQBYj20iSS9RwrCUWeYHNV7gZPoUBkH+kIAD+9hOdFurhYwA+2eRE9GziXxmlW935dhKIN/gAbdpb+nJ/NZ+FU299EDIdJQ+6zqElhCKhR1pIssz9+GYCm+7konRMD7uMN3mwQ7pIwOBEklmuASi+3XS2I6X2Pb5dmBo1bghQAA==", alt: "Pieter Bruegel the Elder, The Tower of Babel — a colossal spiral tower rising into the clouds above a coastal city", label: "The Tower of Babel", location: "Pieter Bruegel the Elder, 1563" },
+            { src: "images/paintings/painting-08.jpg", lqip: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASogABIAPtVWo0woJKMiMAgBABqJZTcAA+IgbxQvVAbjnHTJPhkZUgAA/hP+0fonKwJengc2FyZDAs5ERAxh0FwSjdhZQqEMqxptv0TRieyGqR+G8h6YCUk20jlg99fMVd69uy76rMHjFQS6CgmH0+npHCTxGvLmIDDXGJkHAAA=", alt: "Francisco Goya, Fight with Cudgels — two men knee-deep in mud striking at each other with heavy clubs", label: "Fight with Cudgels", location: "Francisco Goya, 1823" },
+            { src: "images/paintings/painting-09.jpg", lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASogABIAPtVgpU0oJiOiMBgIAQAaiWYArC/UgOhLoO6hZfSgvg+VbKQfG9fUAP1AguaiM/6IV8r5Ayn/xrJPYfrCGakjS/Hx8tOw/cIQATISzYIuP3GZF+kPQTlDMxAEXSUSDuKFO56SvIABRbnFZ17e4ylDlA58Gz/KjTa0aED+vKKeZOr///NPBBJ4AA==", alt: "Ivan Aivazovsky, The Ninth Wave — an immense emerald wave cresting beneath a blazing orange sunrise", label: "The Ninth Wave", location: "Ivan Aivazovsky, 1850" },
+            { src: "images/paintings/painting-10.jpg", lqip: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBQCdASogABIAPtVYo0woJSMiMAgBABqJZQDG9CG8Qh8PMHunCYSwCeajokmpA+yu44AAy044rj8ghB2LiCSa9FwitAwEjEoLrieLhrGv/fkR1jNQ+/BZWGeePn9imQu0zwWfAj6oHXMoFrDtLD4ICXzsNvCeYLCxgTjkAAA=", alt: "J. M. W. Turner, Snow Storm: Hannibal and his Army Crossing the Alps — a towering dark vortex of storm clouds above tiny figures", label: "Snow Storm: Hannibal and his Army Crossing the Alps", location: "J. M. W. Turner, 1812" },
+            { src: "images/paintings/painting-11.jpg", lqip: "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBQCdASogABIAPs1YoEwnpSMiMAwA8BmJZACdMuI0bByVIQQGoE2fRItp2+b1hHggAPiyE1iz/sxVDdmtL4kdvbUXU4IaK3kq8JQpppryMLK+G5hHUxX3k3Pgu4gT6DbvwvEw0Ru0Y59/3DwhPZMy1vkSIsrFgjSmLDkwLhVjfB00sJbOAx4UxRB+q42rAAA=", alt: "Caspar David Friedrich, The Sea of Ice — jagged slabs of Arctic pack ice crushing a wooden ship", label: "The Sea of Ice", location: "Caspar David Friedrich, 1824" },
+            { src: "images/paintings/painting-12.jpg", lqip: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBQCdASogABIAPtVcoEwoJaMiMBgMAQAaiWIAnTKBr/4F/8FP0hMKCXFJZa3/qnBPNBOqhAAA/vRA0m7Zcd/r7vQF2YmCM0NZtq+lN1TwJ/NV1KG6NechDPQB5xNKPKGvAzCFU7V1Tk/bX/cDCD6iw0+WgsjMTo4aeM3I5XodbG6siUCr/aK0CpLeHqEXhEw0i2SVBGu5AAAA", alt: "Karl Bryullov, The Last Day of Pompeii — fleeing crowds under a glowing crimson volcanic sky and falling statues", label: "The Last Day of Pompeii", location: "Karl Bryullov, 1833" },
+            { src: "images/paintings/painting-13.jpg", lqip: "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASogABIAPtVYpEwoJSOiMAgBABqJQBOmcdhoPJK4UdLsSDxKE0tEun4C7TEYAAD+7bIoXQcj+ZX0Ceeq5mppJpnUH7CXOL6cylGmn1wQHgbOui9IVeds3nXZNjzv4upKoofm4ONzLdaTqswOVdjAnANdRChslpZcnHS6CKnYwPIsVuRWfnHkDNYY6m+yy8GHFTRUpFdaeYuq/TW/s16tErW63uts9EdCNAIOYAAA", alt: "Ilya Repin, Reply of the Zaporozhian Cossacks — a crowd of Cossacks laughing uproariously around a scribe writing a letter", label: "Reply of the Zaporozhian Cossacks", location: "Ilya Repin, 1891" },
+            { src: "images/paintings/painting-14.jpg", lqip: "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABIAPtVUokwoJKMiMAgBABqJYwCdABh11W+mTTW2oXL8H9+pAfGL3hHQAP14ZlOWC27WvomPy2XUEraJSYOPAeNxS7wiQc44AvHEKpRyevShc59TE4GVtja11CvZyW+ff+tN/TJ+YBP4L8WOyJROEm20ecigD60aW9SINK0JCiFiLNcLVgyQfwyRqnAA", alt: "Pieter Bruegel the Elder, Netherlandish Proverbs — a crowded Flemish village enacting dozens of absurd proverbs", label: "Netherlandish Proverbs", location: "Pieter Bruegel the Elder, 1559" },
+            { src: "images/paintings/painting-15.jpg", lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASogABIAPtVapUwoJSOiMAgBABqJZQC36gwAgNiJ9mZPVc7F23K3YtHq8IhAAP6yOqYBhizbpr4MS+BATa7knhlzOLheZE7F9uLZuWAULzZ34J36Zu9kbEmoK8exShPdvXZEYdThqKzCs+Zmo7tu4kDUY4C9pEX+Jvp/ixhOei6Eh0o3n0eNJiqx2cgAAA==", alt: "Arnold Böcklin, Isle of the Dead — a small boat approaching a silent rocky island of tall dark cypresses", label: "Isle of the Dead", location: "Arnold Böcklin, 1883" }
           ];
 
           const storageKey = "rants-last-banner";
           let currentSrc;
+
+          function clearPreview() {
+            if (banner.complete && banner.naturalWidth > 0) {
+              banner.style.backgroundImage = "";
+            }
+          }
 
           function showBanner() {
             let lastSrc = currentSrc;
@@ -93,9 +99,13 @@
             const choices = remaining.length ? remaining : variants;
             const choice = choices[Math.floor(Math.random() * choices.length)];
             currentSrc = choice.src;
+            banner.style.backgroundImage = choice.lqip ? `url("${choice.lqip}")` : "";
+            banner.fetchPriority = "high";
+            banner.decoding = "async";
             banner.src = choice.src;
             banner.alt = choice.alt;
             banner.loading = "eager";
+            clearPreview();
             bannerLabel.textContent = choice.label;
             bannerLocation.textContent = choice.location;
 
@@ -106,6 +116,7 @@
             }
           }
 
+          banner.addEventListener("load", clearPreview);
           showBanner();
           window.addEventListener("pageshow", (event) => {
             if (event.persisted) showBanner();

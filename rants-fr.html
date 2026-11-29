@@ -44,8 +44,8 @@
     <article class="page-top-spacing">
       <h1 id="title" class="archive-title">Humeurs</h1>
       <figure class="archive-banner fullwidth">
-        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Bannière picturale"/>
-        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/paintings/painting-01.jpg" width="1376" height="768" alt="John Martin, Le Grand Jour de sa colère — montagnes qui s'effondrent sous des éclairs et un ciel de feu cramoisi"/></noscript>
+        <img id="archive-banner" class="archive-banner-image" width="1376" height="768" alt="Bannière picturale" fetchpriority="high" decoding="async"/>
+        <noscript><style>#archive-banner{display:none}</style><img class="archive-banner-image" src="images/paintings/painting-01.jpg" width="1376" height="768" alt="John Martin, Le Grand Jour de sa colère — montagnes qui s'effondrent sous des éclairs et un ciel de feu cramoisi" fetchpriority="high" decoding="async" style="background-image:url('data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASogABIAPs1UoUwnpKMiMAwA8BmJYwC7ABR6w486LJIsXarc+DDipOAA/mWVOycBfwK4Qxz1aq0gScbWbzYIk+3VsK5SiKJkvWXe/3LrhUYcdQX+fKS5N3jUXtoTc1BMXTGXQAKQNeXOJuqh+VW2IkUSVtNj/tPWBKgAAA==')"/></noscript>
         <figcaption id="archive-banner-caption">
           <span id="archive-banner-label">Le Grand Jour de sa colère</span>
           <span class="banner-meta-separator">&middot;</span>
@@ -61,25 +61,31 @@
           if (!banner || !bannerLabel || !bannerLocation) return;
 
           const variants = [
-            { src: "images/paintings/painting-01.jpg", alt: "John Martin, Le Grand Jour de sa colère — montagnes qui s'effondrent sous des éclairs et un ciel de feu cramoisi", label: "Le Grand Jour de sa colère", location: "John Martin, 1853" },
-            { src: "images/paintings/painting-02.jpg", alt: "René Magritte, La Trahison des images — une pipe peinte au-dessus de l'inscription Ceci n'est pas une pipe", label: "La Trahison des images", location: "René Magritte, 1929" },
-            { src: "images/paintings/painting-03.jpg", alt: "René Magritte, Golconde — rangées d'hommes identiques en chapeau melon et pardessus sombre flottant au-dessus des toits", label: "Golconde", location: "René Magritte, 1953" },
-            { src: "images/paintings/painting-04.jpg", alt: "René Magritte, La Chambre d'écoute — une immense pomme verte remplissant toute une pièce du sol au plafond", label: "La Chambre d'écoute", location: "René Magritte, 1952" },
-            { src: "images/paintings/painting-05.jpg", alt: "René Magritte, L'Assassin menacé — intérieur surréaliste avec guetteurs en chapeau melon et gramophone", label: "L'Assassin menacé", location: "René Magritte, 1927" },
-            { src: "images/paintings/painting-06.jpg", alt: "René Magritte, Les Valeurs personnelles — peigne, verre, savon et blaireau géants dans une chambre aux murs de nuages", label: "Les Valeurs personnelles", location: "René Magritte, 1952" },
-            { src: "images/paintings/painting-07.jpg", alt: "Pieter Brueghel l'Ancien, La Tour de Babel — tour monumentale s'élevant jusque dans les nuages au-dessus d'un port", label: "La Tour de Babel", location: "Pieter Brueghel l'Ancien, 1563" },
-            { src: "images/paintings/painting-08.jpg", alt: "Francisco Goya, Duel au gourdin — deux hommes enlisés jusqu'aux genoux se battant à coups de bâton", label: "Duel au gourdin", location: "Francisco Goya, 1823" },
-            { src: "images/paintings/painting-09.jpg", alt: "Ivan Aïvazovski, La Neuvième Vague — immense vague émeraude se dressant sous un lever de soleil flamboyant", label: "La Neuvième Vague", location: "Ivan Aïvazovski, 1850" },
-            { src: "images/paintings/painting-10.jpg", alt: "William Turner, Tempête de neige : Hannibal et son armée traversant les Alpes — tourbillon sombre de nuages au-dessus de soldats", label: "Tempête de neige : Hannibal et son armée traversant les Alpes", location: "William Turner, 1812" },
-            { src: "images/paintings/painting-11.jpg", alt: "Caspar David Friedrich, La Mer de glace — blocs de banquise acérés broyant la coque d'un navire", label: "La Mer de glace", location: "Caspar David Friedrich, 1824" },
-            { src: "images/paintings/painting-12.jpg", alt: "Karl Brioullov, Le Dernier Jour de Pompéi — foule en fuite sous un ciel volcanique rougeoyant et des statues qui s'écroulent", label: "Le Dernier Jour de Pompéi", location: "Karl Brioullov, 1833" },
-            { src: "images/paintings/painting-13.jpg", alt: "Ilia Répine, Les Cosaques zaporogues écrivant une lettre au sultan de Turquie — assemblée hilare dictant une missive provocante", label: "Les Cosaques zaporogues écrivant une lettre au sultan de Turquie", location: "Ilia Répine, 1891" },
-            { src: "images/paintings/painting-14.jpg", alt: "Pieter Brueghel l'Ancien, Les Proverbes flamands — village animé mettant en scène une foule de proverbes absurdes", label: "Les Proverbes flamands", location: "Pieter Brueghel l'Ancien, 1559" },
-            { src: "images/paintings/painting-15.jpg", alt: "Arnold Böcklin, L'Île des morts — petite barque s'approchant d'une île rocheuse silencieuse plantée de cyprès sombres", label: "L'Île des morts", location: "Arnold Böcklin, 1883" }
+            { src: "images/paintings/painting-01.jpg", lqip: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQBACdASogABIAPs1UoUwnpKMiMAwA8BmJYwC7ABR6w486LJIsXarc+DDipOAA/mWVOycBfwK4Qxz1aq0gScbWbzYIk+3VsK5SiKJkvWXe/3LrhUYcdQX+fKS5N3jUXtoTc1BMXTGXQAKQNeXOJuqh+VW2IkUSVtNj/tPWBKgAAA==", alt: "John Martin, Le Grand Jour de sa colère — montagnes qui s'effondrent sous des éclairs et un ciel de feu cramoisi", label: "Le Grand Jour de sa colère", location: "John Martin, 1853" },
+            { src: "images/paintings/painting-02.jpg", lqip: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBQCdASogABIAPtVcpk2oJSOiMBgIAQAaiWUAwNwPDVnWihKWGpH8Nbs9FwMOsrdAAP7tYRYyQAvOoKkllAC9vjACI3ERp+3Yu3fYuOtVSrsv9re6KQesnxG+tvUcXMj8ZNTeMytUCyeOTbC55MG51hTy054BVDGO0JcPi9NquZoAAAA=", alt: "René Magritte, La Trahison des images — une pipe peinte au-dessus de l'inscription Ceci n'est pas une pipe", label: "La Trahison des images", location: "René Magritte, 1929" },
+            { src: "images/paintings/painting-03.jpg", lqip: "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAQBQCdASogABIAPtVao0woJSMiMAgBABqJZQDDNB4O0dPM23FUR/q/wRWtwDW9dZYAAP7JQY54WsbBPGTW+D1gPbVtA3zYWrZK4Y0crF6hidGRxHbRCpBHRrUgddGNjsmH5C14oeIW+YGeDpYpW3tfKilzTdblsdS2YueLa04yW0MbI6S114YmxwUMqCDe7apbFUK6Khi3NGs7AAAAAA==", alt: "René Magritte, Golconde — rangées d'hommes identiques en chapeau melon et pardessus sombre flottant au-dessus des toits", label: "Golconde", location: "René Magritte, 1953" },
+            { src: "images/paintings/painting-04.jpg", lqip: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwBQCdASogABIAPtVWp04oJCOiMBgIAQAaiWYArDlBUj4tgGaunpr4zfaGzXT4j5kWtr566IAA/rf6LJw4A+28ljhD+4CmGM3AZ9WveyyUJft5W6AscN00Vi/H26dhy6+7vhNwczOT5FmlCj10UACQq69LT9y9P3T+zZnCT9wypYJG6mh/cQXgIVAS05wA", alt: "René Magritte, La Chambre d'écoute — une immense pomme verte remplissant toute une pièce du sol au plafond", label: "La Chambre d'écoute", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-05.jpg", lqip: "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAQBQCdASogABIAPtVapUwoJSOiMAgBABqJYwC2yywBAcByDstXCXCVdr2429pxE3U4APaigSC9RSQS52sydu6miXmG3J8pS76GjHL4v+KdQ+86QvWy9Rhg941QzzFrfyt4b3O2Bkrx8Cb1GVQUCIt/VdF+iyqaQ548PEz1OTzfF/RmFYj8XP0JrAgwbXO6SMMhk06y3i3Y3plitlhscT6pN1h4Lk7X5B0mz1XWQnmGWm7vaYI5AYhR79kjFBmrh6GZLIAA", alt: "René Magritte, L'Assassin menacé — intérieur surréaliste avec guetteurs en chapeau melon et gramophone", label: "L'Assassin menacé", location: "René Magritte, 1927" },
+            { src: "images/paintings/painting-06.jpg", lqip: "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAADwBQCdASogABIAPtVapEwoJSOiMAgBABqJYgCsMuIpAEOVBO+JhwvmUU8JNnFb2mMXgwInZTygAAD+6KCw7MM82RgrEt2WSt3H0wPPLC00Mr1uvG0l8NsefNA5u7ochyRCRcydp0nyWfZ4X78vCy3DA6IICE3zob59bTVzJu63HXTz3sX7lj7tCHJ5tWRwJ/7VqZxqnKZNUrZ5nEyr8nlLccLDt3X81t8gageTw6NVP/4lx2FC9EEzqtT3++53qv3W0+WGox6fpaXqmKVs+KoDOo42t+VI0a8f73gA", alt: "René Magritte, Les Valeurs personnelles — peigne, verre, savon et blaireau géants dans une chambre aux murs de nuages", label: "Les Valeurs personnelles", location: "René Magritte, 1952" },
+            { src: "images/paintings/painting-07.jpg", lqip: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAwBQCdASogABIAPtVeqk4oJSQiKAqpABqJQBYj20iSS9RwrCUWeYHNV7gZPoUBkH+kIAD+9hOdFurhYwA+2eRE9GziXxmlW935dhKIN/gAbdpb+nJ/NZ+FU299EDIdJQ+6zqElhCKhR1pIssz9+GYCm+7konRMD7uMN3mwQ7pIwOBEklmuASi+3XS2I6X2Pb5dmBo1bghQAA==", alt: "Pieter Brueghel l'Ancien, La Tour de Babel — tour monumentale s'élevant jusque dans les nuages au-dessus d'un port", label: "La Tour de Babel", location: "Pieter Brueghel l'Ancien, 1563" },
+            { src: "images/paintings/painting-08.jpg", lqip: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASogABIAPtVWo0woJKMiMAgBABqJZTcAA+IgbxQvVAbjnHTJPhkZUgAA/hP+0fonKwJengc2FyZDAs5ERAxh0FwSjdhZQqEMqxptv0TRieyGqR+G8h6YCUk20jlg99fMVd69uy76rMHjFQS6CgmH0+npHCTxGvLmIDDXGJkHAAA=", alt: "Francisco Goya, Duel au gourdin — deux hommes enlisés jusqu'aux genoux se battant à coups de bâton", label: "Duel au gourdin", location: "Francisco Goya, 1823" },
+            { src: "images/paintings/painting-09.jpg", lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASogABIAPtVgpU0oJiOiMBgIAQAaiWYArC/UgOhLoO6hZfSgvg+VbKQfG9fUAP1AguaiM/6IV8r5Ayn/xrJPYfrCGakjS/Hx8tOw/cIQATISzYIuP3GZF+kPQTlDMxAEXSUSDuKFO56SvIABRbnFZ17e4ylDlA58Gz/KjTa0aED+vKKeZOr///NPBBJ4AA==", alt: "Ivan Aïvazovski, La Neuvième Vague — immense vague émeraude se dressant sous un lever de soleil flamboyant", label: "La Neuvième Vague", location: "Ivan Aïvazovski, 1850" },
+            { src: "images/paintings/painting-10.jpg", lqip: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBQCdASogABIAPtVYo0woJSMiMAgBABqJZQDG9CG8Qh8PMHunCYSwCeajokmpA+yu44AAy044rj8ghB2LiCSa9FwitAwEjEoLrieLhrGv/fkR1jNQ+/BZWGeePn9imQu0zwWfAj6oHXMoFrDtLD4ICXzsNvCeYLCxgTjkAAA=", alt: "William Turner, Tempête de neige : Hannibal et son armée traversant les Alpes — tourbillon sombre de nuages au-dessus de soldats", label: "Tempête de neige : Hannibal et son armée traversant les Alpes", location: "William Turner, 1812" },
+            { src: "images/paintings/painting-11.jpg", lqip: "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBQCdASogABIAPs1YoEwnpSMiMAwA8BmJZACdMuI0bByVIQQGoE2fRItp2+b1hHggAPiyE1iz/sxVDdmtL4kdvbUXU4IaK3kq8JQpppryMLK+G5hHUxX3k3Pgu4gT6DbvwvEw0Ru0Y59/3DwhPZMy1vkSIsrFgjSmLDkwLhVjfB00sJbOAx4UxRB+q42rAAA=", alt: "Caspar David Friedrich, La Mer de glace — blocs de banquise acérés broyant la coque d'un navire", label: "La Mer de glace", location: "Caspar David Friedrich, 1824" },
+            { src: "images/paintings/painting-12.jpg", lqip: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBQCdASogABIAPtVcoEwoJaMiMBgMAQAaiWIAnTKBr/4F/8FP0hMKCXFJZa3/qnBPNBOqhAAA/vRA0m7Zcd/r7vQF2YmCM0NZtq+lN1TwJ/NV1KG6NechDPQB5xNKPKGvAzCFU7V1Tk/bX/cDCD6iw0+WgsjMTo4aeM3I5XodbG6siUCr/aK0CpLeHqEXhEw0i2SVBGu5AAAA", alt: "Karl Brioullov, Le Dernier Jour de Pompéi — foule en fuite sous un ciel volcanique rougeoyant et des statues qui s'écroulent", label: "Le Dernier Jour de Pompéi", location: "Karl Brioullov, 1833" },
+            { src: "images/paintings/painting-13.jpg", lqip: "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBQCdASogABIAPtVYpEwoJSOiMAgBABqJQBOmcdhoPJK4UdLsSDxKE0tEun4C7TEYAAD+7bIoXQcj+ZX0Ceeq5mppJpnUH7CXOL6cylGmn1wQHgbOui9IVeds3nXZNjzv4upKoofm4ONzLdaTqswOVdjAnANdRChslpZcnHS6CKnYwPIsVuRWfnHkDNYY6m+yy8GHFTRUpFdaeYuq/TW/s16tErW63uts9EdCNAIOYAAA", alt: "Ilia Répine, Les Cosaques zaporogues écrivant une lettre au sultan de Turquie — assemblée hilare dictant une missive provocante", label: "Les Cosaques zaporogues écrivant une lettre au sultan de Turquie", location: "Ilia Répine, 1891" },
+            { src: "images/paintings/painting-14.jpg", lqip: "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAQBQCdASogABIAPtVUokwoJKMiMAgBABqJYwCdABh11W+mTTW2oXL8H9+pAfGL3hHQAP14ZlOWC27WvomPy2XUEraJSYOPAeNxS7wiQc44AvHEKpRyevShc59TE4GVtja11CvZyW+ff+tN/TJ+YBP4L8WOyJROEm20ecigD60aW9SINK0JCiFiLNcLVgyQfwyRqnAA", alt: "Pieter Brueghel l'Ancien, Les Proverbes flamands — village animé mettant en scène une foule de proverbes absurdes", label: "Les Proverbes flamands", location: "Pieter Brueghel l'Ancien, 1559" },
+            { src: "images/paintings/painting-15.jpg", lqip: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASogABIAPtVapUwoJSOiMAgBABqJZQC36gwAgNiJ9mZPVc7F23K3YtHq8IhAAP6yOqYBhizbpr4MS+BATa7knhlzOLheZE7F9uLZuWAULzZ34J36Zu9kbEmoK8exShPdvXZEYdThqKzCs+Zmo7tu4kDUY4C9pEX+Jvp/ixhOei6Eh0o3n0eNJiqx2cgAAA==", alt: "Arnold Böcklin, L'Île des morts — petite barque s'approchant d'une île rocheuse silencieuse plantée de cyprès sombres", label: "L'Île des morts", location: "Arnold Böcklin, 1883" }
           ];
 
           const storageKey = "rants-last-banner";
           let currentSrc;
+
+          function clearPreview() {
+            if (banner.complete && banner.naturalWidth > 0) {
+              banner.style.backgroundImage = "";
+            }
+          }
 
           function showBanner() {
             let lastSrc = currentSrc;
@@ -93,9 +99,13 @@
             const choices = remaining.length ? remaining : variants;
             const choice = choices[Math.floor(Math.random() * choices.length)];
             currentSrc = choice.src;
+            banner.style.backgroundImage = choice.lqip ? `url("${choice.lqip}")` : "";
+            banner.fetchPriority = "high";
+            banner.decoding = "async";
             banner.src = choice.src;
             banner.alt = choice.alt;
             banner.loading = "eager";
+            clearPreview();
             bannerLabel.textContent = choice.label;
             bannerLocation.textContent = choice.location;
 
@@ -106,6 +116,7 @@
             }
           }
 
+          banner.addEventListener("load", clearPreview);
           showBanner();
           window.addEventListener("pageshow", (event) => {
             if (event.persisted) showBanner();
