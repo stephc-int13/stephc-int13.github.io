@@ -68,15 +68,6 @@
         return "[" + "#".repeat(filled) + ".".repeat(slots - filled) + "]" + percent + "%";
     }
 
-    const errorPositions = [2, 5, 9];
-    function repair(progress) {
-        const repaired = Math.floor(progress * (errorPositions.length + 1));
-        return glyphs.map((glyph, index) => {
-            const error = errorPositions.indexOf(index);
-            return error >= repaired ? "!?#"[error] : glyph;
-        }).join("");
-    }
-
     function assemble(parity, progress) {
         const received = Math.floor(progress * Math.ceil(length / 2));
         return glyphs.map((glyph, index) => {
@@ -88,7 +79,6 @@
     const morse = { s: "...", t: "-", e: ".", p: ".--.", h: "....", c: "-.-.", ".": ".-.-.-", n: "-." };
     const signal = Array.from(hostname, (glyph) => morse[glyph.toLowerCase()] ?? "?").join(" ");
     const tape = hexBytes.map((byte) => Number.parseInt(byte, 16).toString(2).padStart(8, "0")).join("");
-    const rotor = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     // Rule 30 evolves one row of cells at a time from a single filled cell.
     let row = glyphs.map((_, index) => Number(index === Math.floor(length / 2)));
@@ -104,24 +94,30 @@
         return altitudeText + "M -" + speedText + "M/S";
     }
 
-    const spectrumScale = " .:-=+*#@";
-    const signalStrengths = [1, 2, 4, 7, 5, 2, 1, 3, 6, 4, 2, 1];
-    function spectrum(gain, sample) {
-        return glyphs.map((_, index) => {
-            const noise = (sample * (index % 3 + 1) + index * 7) % 3;
-            const signalLevel = signalStrengths[index % signalStrengths.length] * gain;
-            return spectrumScale[Math.round(signalLevel + noise / 2)];
-        }).join("");
+    function formatLocalTime() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        return "  " + hh + ":" + mm + ":" + ss + "  ";
     }
-    const lockedSpectrum = spectrum(1, 0);
+
+    function bracketPhase(depth) {
+        const inner = Array.from(hostname);
+        const clamped = Math.max(0, Math.min(depth, Math.floor(inner.length / 2) - 1));
+        const left = inner.slice(0, clamped).join("");
+        const middle = inner.slice(clamped, inner.length - clamped).join("");
+        const right = inner.slice(inner.length - clamped).join("");
+        return left + "[" + middle + "]" + right;
+    }
+
+    const grainGlyphs = ".:;*#";
     const cartoonSignOff = "   FOLKS!   ";
     const billboard = "ENJOY TODAY!";
     const hiddenBillboard = "DO NOT THINK";
     const broadcast = "KAB / ON AIR";
     const chevrons = "/\\".repeat(Math.ceil(length / 2)).slice(0, length);
     const reversedTitle = [...glyphs].reverse().join("");
-    const archonStars = ".  *  .    .";
-    const archonSky = "+  .  *   . ";
     const shadokDigits = ["GA", "BU", "ZO", "MEU"];
     const silencioPlayback = [
         [280, ">..:||:....."],
@@ -155,36 +151,29 @@
             [700, (p) => assemble(0, p)],
             [750, (p) => assemble(1, p)],
             [450, label]
+        ),
+        sequence("title-flicker",
+            [1250, (p) => {
+                const step = Math.floor(p * 14);
+                const targets = [2, 5, 9];
+                return glyphs.map((glyph, index) => {
+                    const slot = targets.indexOf(index);
+                    if (slot === -1) return glyph;
+                    return (step + slot * 3) % 5 === 0 ? " " : (step + slot) % 7 === 0 ? ":" : glyph;
+                }).join("");
+            }],
+            [450, label]
+        ),
+        sequence("title-bracket-blink",
+            [300, "<" + hostname + ">"],
+            [300, "{" + hostname + "}"],
+            [300, "(" + hostname + ")"],
+            [300, "{" + hostname + "}"],
+            [450, label]
         )
     ];
 
     const referenceEffects = [
-        // Cold boot with a memory count before the host name is printed.
-        sequence("cold-boot",
-            [650, "RESET 0000"],
-            [850, "ROM 064K OK"],
-            [1480, (p) => "RAM " + String(Math.floor(p * 64)).padStart(2, "0") + "K"],
-            [740, "RAM 64K OK"],
-            [650, "MOUNT /"],
-            [730, "FS CHECK OK"],
-            [840, "BOOT /HOST"],
-            [760, "SYSTEM READY"],
-            [1320, (p) => type(label, p)],
-            [620, label]
-        ),
-        // A shell prompt types the command and prints its result.
-        sequence("shell-hostname",
-            [620, "$ _"],
-            [1230, (p) => type("$ whoami", p)],
-            [820, "guest"],
-            [1100, (p) => type("$ pwd", p)],
-            [810, "/home/guest"],
-            [1380, (p) => type("$ hostname", p)],
-            [530, "$ hostname"],
-            [1230, (p) => type(hostname, p)],
-            [720, hostname],
-            [600, label]
-        ),
         // The modem retries a failed call, then decodes the incoming bit stream.
         sequence("dial-up",
             [600, "ATZ"],
@@ -214,91 +203,6 @@
             [1340, (p) => type(label, p)],
             [640, label]
         ),
-        // A damaged frame fails its checksum and gets repaired in place.
-        sequence("checksum-repair",
-            [660, "RECV FRAME"],
-            [780, repair(0)],
-            [850, "CRC ERROR"],
-            [760, "NACK / RETRY"],
-            [850, "RESEND OK"],
-            [730, "FIX 3 BYTES"],
-            [1960, repair],
-            [780, "CRC OK"],
-            [630, "ACK"],
-            [640, label]
-        ),
-        // A 32-bit register counts down to zero and releases the host name.
-        sequence("register-countdown",
-            [690, "REG32 ARM"],
-            [860, "0xFFFFFFFF"],
-            [740, "DECAY / 01"],
-            [2660, (p) => "0x" + Math.floor((1 - p) ** 2 * 0xffffffff).toString(16).toUpperCase().padStart(8, "0")],
-            [830, "0x00000000"],
-            [770, "ZERO SIGNAL"],
-            [1450, (p) => {
-                const done = Math.floor(p * Math.ceil(length / 2));
-                return glyphs.map((glyph, i) => Math.min(i, length - 1 - i) < done ? glyph : "0").join("");
-            }],
-            [650, label]
-        ),
-        // Each cipher rotor stops independently on its decoded character.
-        sequence("rotor-cipher",
-            [710, "KEY LOAD"],
-            [810, "ROTOR HOME"],
-            [1230, (p) => "SET KEY " + rotor[Math.floor(p * rotor.length)]],
-            [750, "KEY FOUND"],
-            [2580, (p) => {
-                const step = Math.floor(p * 22);
-                const locked = Math.floor(p * (length + 1));
-                return glyphs.map((glyph, i) => i === 0 || i === length - 1 || (i * 7) % length < locked
-                    ? glyph
-                    : rotor[(i * 11 + step * (i % 3 + 1)) % rotor.length]).join("");
-            }],
-            [810, "KEY OK"],
-            [730, "PLAIN TEXT"],
-            [640, label]
-        ),
-        // The scan writes marks on the outward pass and letters on the return.
-        sequence("two-pass-scan",
-            [680, "SCAN START"],
-            [750, "FIND EDGES"],
-            [1520, (p) => {
-                const head = Math.floor(p * length);
-                return glyphs.map((_, i) => i < head ? "=" : i === head ? ">" : ".").join("");
-            }],
-            [690, "=".repeat(length)],
-            [820, "PASS 2/2"],
-            [1620, (p) => {
-                const head = length - 1 - Math.floor(p * length);
-                return glyphs.map((glyph, i) => i > head ? glyph : i === head ? "<" : "=").join("");
-            }],
-            [810, length + " CELLS OK"],
-            [650, label]
-        ),
-        // A progress bar pauses for verification before opening the title.
-        sequence("file-loader",
-            [670, "LOAD /HOST"],
-            [740, "CACHE MISS"],
-            [650, "READ LOCAL"],
-            [2660, progressBar],
-            [810, progressBar(1)],
-            [900, "VERIFY..."],
-            [810, "OPEN OK"],
-            [1300, (p) => type(label, p)],
-            [650, label]
-        ),
-        // Two packets fill alternating cells before the frame is complete.
-        sequence("packet-assembly",
-            [700, "RX 1/2"],
-            [1440, (p) => assemble(0, p)],
-            [730, assemble(0, 1)],
-            [800, "PKT 2 LOST"],
-            [850, "RESEND 2"],
-            [680, "RX 2/2"],
-            [1530, (p) => assemble(1, p)],
-            [810, "FRAME OK"],
-            [650, label]
-        ),
         // Morse symbols fill successive rows, then the receiver prints the result.
         sequence("morse-code",
             [690, "MORSE TX"],
@@ -313,25 +217,6 @@
             [810, "DECODE CW"],
             [1350, (p) => type(hostname, p)],
             [730, hostname],
-            [650, label]
-        ),
-        // A paper tape moves beneath a fixed read head.
-        sequence("paper-tape",
-            [690, "INSERT TAPE"],
-            [750, "REEL 01"],
-            [780, "SET READHEAD"],
-            [2460, (p) => {
-                const offset = Math.floor(p * tape.length);
-                const readHead = Math.floor(length / 2);
-                return glyphs.map((_, i) => i === readHead ? "|" : tape[(offset + i) % tape.length] === "1" ? "o" : ".").join("");
-            }],
-            [790, "END OF TAPE"],
-            [790, "REWIND <<"],
-            [790, "PRINT BUFFER"],
-            [1390, (p) => {
-                const count = Math.floor(p * (length + 1));
-                return label.slice(length - count).padStart(length, " ");
-            }],
             [650, label]
         ),
         // A miniature text adventure ends at a sign bearing the title.
@@ -376,52 +261,6 @@
             [610, "BASE BEACON"],
             [1110, (p) => type(label, p)],
             [650, label]
-        ),
-        // A spectrum display picks out two peaks in a noisy signal.
-        slowSequence("spectrum-scanner",
-            [600, "SPECTRUM RX"],
-            [1280, (p) => spectrum(0, Math.floor(p * 11))],
-            [500, "NO CARRIER"],
-            [590, "GAIN UP"],
-            [1960, (p) => spectrum(p, Math.floor(p * 17))],
-            [610, lockedSpectrum],
-            [590, "CARRIER LOCK"],
-            [1580, (p) => {
-                const decoded = Math.floor(p * (length + 1));
-                return lockedSpectrum.slice(0, length - decoded) + label.slice(length - decoded);
-            }],
-            [630, label]
-        ),
-        // A tiny BASIC program prompts for the name, then echoes it back.
-        slowSequence("basic-program",
-            [510, "READY."],
-            [430, "NEW"],
-            [850, (p) => type("10 INPUT A$", p)],
-            [850, (p) => type("20 PRINT A$", p)],
-            [700, (p) => type("30 END", p)],
-            [620, (p) => type("RUN", p)],
-            [570, "? _"],
-            [1510, (p) => type("? " + hostname, p)],
-            [380, "? " + hostname],
-            [1140, (p) => type(hostname, p)],
-            [480, "READY."],
-            [650, label]
-        ),
-        // A test chamber promises dessert and delivers an empty tray.
-        slowSequence("portal-cake",
-            [750, "TEST ROOM 08"],
-            [800, "REWARD: CAKE"],
-            [530, "ORDER READY"],
-            [1090, (p) => type("> SCAN TRAY", p)],
-            [1450, (p) => {
-                const scanned = Math.floor(p * 5);
-                return "TRAY [" + " ".repeat(scanned) + "*" + ".".repeat(4 - scanned) + "]";
-            }],
-            [900, "TRAY [     ]"],
-            [1150, "CAKE: A LIE"],
-            [850, "EXIT OPEN"],
-            [1000, (p) => type(label, p)],
-            [550, label]
         ),
         // An action hero runs out of gum before running out of doors to kick.
         slowSequence("duke-nukem-door",
@@ -488,33 +327,84 @@
             [980, (p) => type(label, p)],
             [580, label]
         ),
-        // Deep Thought delivers an answer and leaves the question open.
-        slowSequence("hitchhikers-guide",
-            [1000, "DON'T PANIC!"],
-            [940, "DEEP THOUGHT"],
-            [540, "QUERY QUEUED"],
-            [2350, (p) => (p * 7.5).toFixed(1) + "M YEARS"],
-            [550, "7.5M YEARS"],
-            [720, "THE ANSWER"],
-            [1140, "     42     "],
-            [920, "QUESTION?"],
-            [740, "ASK EARTH"],
-            [680, label]
+        // Seymour Cray's 1976 vector supercomputer pipelines a vector add.
+        sequence("cray-1",
+            [950, "CRAY-1 / 76"],
+            [850, "80 MHz"],
+            [950, "V0 = V1 + V2"],
+            [1900, (p) => {
+                const pos = Math.floor(p * 7);
+                return "[" + ".".repeat(pos) + "===>" + ".".repeat(6 - pos) + "]";
+            }],
+            [1000, "160 MFLOPS"],
+            [950, "FREON: OK"],
+            [650, label]
         ),
-        // Vim refuses to quit until the buffer containing the hostname is saved.
-        slowSequence("vim",
-            [1000, (p) => type("$ vim notes", p)],
-            [690, "-- INSERT --"],
-            [1200, (p) => type(hostname, p)],
-            [380, "[Esc]"],
-            [680, (p) => type(":q", p)],
-            [1050, "E37: CHANGES"],
-            [880, (p) => type(":help quit", p)],
-            [630, "SAVE & QUIT"],
-            [710, (p) => type(":wq", p)],
-            [520, "WRITING..."],
-            [600, '"notes" 1L'],
-            [700, label]
+        // Quake III's infamous bit-level fast inverse square root.
+        sequence("fast-inv-sqrt",
+            [1150, (p) => type("float y = x;", p)],
+            [1350, (p) => type("i=0x5f3759df", p)],
+            [1250, (p) => type("i=i-(i>>1);", p)],
+            [1150, "// ...what?"],
+            [1100, "1/sqrt(x) OK"],
+            [650, label]
+        ),
+        // Two cores thrash a 64-byte cache line until alignas(64) separates them.
+        sequence("cache-line",
+            [900, "64B LINE"],
+            [550, "[C0>....<C1]"],
+            [450, "[C0..><..C1]"],
+            [450, "[C0>....<C1]"],
+            [450, "[C0..><..C1]"],
+            [950, "MESI: INV!"],
+            [950, "STALL 240 CY"],
+            [1200, (p) => type("alignas(64)", p)],
+            [950, "[C0..][..C1]"],
+            [1000, "120 FPS OK"],
+            [650, label]
+        ),
+        // DOOM's no-clip cheat lets the hostname drift straight through its own brackets.
+        sequence("idclip",
+            [950, (p) => type("IDCLIP", p)],
+            [850, "NO CLIP: ON"],
+            [320, bracketPhase(1)],
+            [320, bracketPhase(2)],
+            [520, bracketPhase(3)],
+            [320, bracketPhase(2)],
+            [320, bracketPhase(1)],
+            [800, "NO CLIP: OFF"],
+            [650, label]
+        ),
+        // Rangefinder focus, shutter flash, and pushed HP5 grain resolving into the title.
+        sequence("leica-darkroom",
+            [950, "ILFORD HP5"],
+            [950, "f/2  1/125s"],
+            [480, "[.|......|.]"],
+            [420, "[..|....|..]"],
+            [420, "[...|..|...]"],
+            [620, "[....||....]"],
+            [420, "* CLICK *"],
+            [240, "[##########]"],
+            [300, ""],
+            [1000, "PUSH +1 STOP"],
+            [1800, (p) => {
+                const resolved = Math.floor(p * (length + 1));
+                const step = Math.floor(p * 24);
+                return glyphs.map((glyph, index) => (index * 5 + 3) % length < resolved
+                    ? glyph
+                    : grainGlyphs[(step + index * 7) % grainGlyphs.length]).join("");
+            }],
+            [650, label]
+        ),
+        // Reads the visitor's real local clock and delivers a dry verdict.
+        sequence("local-clock",
+            [900, "LOCAL TIME"],
+            [3000, () => formatLocalTime()],
+            [1350, () => {
+                const hour = new Date().getHours();
+                return hour >= 23 || hour < 5 ? "GO TO SLEEP." : "CARRY ON.";
+            }],
+            [650, label]
         ),
         // They Live. The sunglasses decode a billboard one cell at a time.
         slowSequence("they-live",
@@ -740,26 +630,11 @@
             [850, "HAL 9000"],
             [820, "    (o)     "],
             [580, "DAVE >"],
-            scrollLine("OPEN THE POD BAY DOORS, HAL.", 125),
+            scrollLine("OPEN THE POD BAY DOORS, HAL.", 120),
             [580, "HAL  >"],
-            scrollLine("I'M SORRY, DAVE. I'M AFRAID I CAN'T DO THAT.", 125),
-            [580, "DAVE >"],
-            [780, "WHAT'S THE"],
-            [850, "PROBLEM?"],
-            [580, "HAL  >"],
-            [850, "THE MISSION"],
-            [950, "COMES FIRST."],
-            [790, "I READ"],
-            [990, "YOUR LIPS."],
-            [580, "DAVE >"],
-            [880, "I'LL USE THE"],
-            [1110, "AIRLOCK."],
-            [580, "HAL  >"],
-            [1070, "NO HELMET?"],
-            [580, "DAVE >"],
-            [1050, "OPEN THEM."],
-            [580, "HAL  >"],
-            [1210, "GOODBYE."],
+            scrollLine("I'M SORRY, DAVE. I'M AFRAID I CAN'T DO THAT.", 120),
+            [760, "I READ"],
+            [940, "YOUR LIPS."],
             [740, "[NO CARRIER]"],
             [850, "LOGIC CENTER"],
             [1030, "STOP, DAVE."],
@@ -835,28 +710,6 @@
             }],
             [650, label]
         ),
-        // Archon after repeated clicks. Leave a little quiet around the starfield.
-        sequence("archon-poet",
-            [1050, "ARCHON"],
-            [840, "DEEP FIELD"],
-            [1060, archonStars],
-            [1490, "* .  :  .  *"],
-            [2270, (p) => {
-                const focused = Math.floor(p * (length + 1));
-                return archonSky.slice(0, focused) + archonStars.slice(focused);
-            }],
-            [1490, "NO WORDS"],
-            [990, ""],
-            scrollLine("THEY SHOULD HAVE SENT A POET.", 170),
-            [1580, archonStars],
-            [2450, (p) => {
-                const remaining = length - Math.floor(p * (length + 1));
-                return archonStars.slice(0, remaining);
-            }],
-            [860, ""],
-            [1700, (p) => type(label, p)],
-            [650, label]
-        ),
         // Battlecruiser. A bridge console checks its indicators and reports in.
         sequence("battlecruiser",
             [1150, "BRIDGE BOOT"],
@@ -893,47 +746,6 @@
             [1280, "ME!"],
             [700, label]
         ),
-        // Dragoon. The signal returns before the speaker does.
-        slowSequence("dragoon",
-            [870, "DRAGOON / RX"],
-            [1080, "SIGNAL LOST"],
-            [550, "TRYING RX"],
-            [740, "[..........]"],
-            [480, "[.....+....]"],
-            [540, "[...::+::..]"],
-            [640, "[== LINK ==]"],
-            [960, "I HAVE"],
-            [1490, "RETURNED."],
-            [1140, (p) => type(label, p)],
-            [650, label]
-        ),
-        // Medic. An ASCII pager beeps twice before anyone answers.
-        slowSequence("medic",
-            [900, "MEDIC / PAGE"],
-            [480, "PAGE / 001"],
-            [730, "[   PAGER  ]"],
-            [500, "[   BEEP   ]"],
-            [430, "[          ]"],
-            [500, "[   BEEP   ]"],
-            [610, "[          ]"],
-            [1160, "DID SOMEONE"],
-            [1350, "PAGE ME?"],
-            [1020, (p) => type(label, p)],
-            [650, label]
-        ),
-        // Overmind. The first words of the Zerg campaign emerge from a dark row.
-        slowSequence("overmind",
-            [950, "OVERMIND"],
-            [550, "Z E R G"],
-            [1100, ""],
-            [880, "...::..::..."],
-            [1260, "AWAKEN,"],
-            [920, ""],
-            [1430, "MY CHILD."],
-            [730, "...::..::..."],
-            [900, (p) => type(label, p)],
-            [630, label]
-        ),
         // Ghost. A voice comes through the receiver and disappears into static.
         sequence("ghost-exterminator",
             [900, "GHOST / RX"],
@@ -947,17 +759,6 @@
                 return phrase.slice(0, visible).padEnd(length, ".");
             }],
             [660, label]
-        ),
-        // Ghost after repeated clicks. The silence between the two lines matters.
-        sequence("ghost-thunder",
-            [900, "GHOST / TX"],
-            [750, "OPEN CHANNEL"],
-            scrollLine("YOU CALLED DOWN THE THUNDER...", 155),
-            [830, "[....!!....]"],
-            scrollLine("NOW REAP THE WHIRLWIND!", 155),
-            [800, "CARRIER LOST"],
-            [440, ""],
-            [650, label]
         ),
         // Pinky and the Brain. Another night on the Acme Labs shift.
         sequence("pinky-and-the-brain",
@@ -1101,59 +902,6 @@
             [1660, (p) => type(label, p)],
             [650, label]
         ),
-        // Monty Python. The shopkeeper's diagnosis fails the tap test.
-        sequence("dead-parrot",
-            [1000, "PET SHOP"],
-            [900, "NORWEGIAN"],
-            [900, "BLUE"],
-            [700, "SHOP >"],
-            [1300, "RESTING"],
-            [740, "TEST >"],
-            [940, "* TAP TAP *"],
-            [1410, ""],
-            [1320, "NO RESPONSE"],
-            [720, "SHOP >"],
-            [1160, "IT'S FINE."],
-            [720, "TEST >"],
-            [1570, "EX-PARROT!"],
-            [940, "REFUND?"],
-            [660, label]
-        ),
-        // Alien. Ripley restores Ash's signal long enough to ask about Order 937.
-        sequence("alien-ash",
-            [940, "ASH / RELINK"],
-            [960, "NO RESPONSE"],
-            [620, "[..........]"],
-            [510, "[....:.....]"],
-            [680, "[...:|:....]"],
-            [790, "LINK UP"],
-            [670, "RIPLEY >"],
-            scrollLine("ASH, CAN YOU HEAR ME?", 130),
-            [670, "ASH    >"],
-            [900, "YES, I CAN"],
-            [1060, "HEAR YOU."],
-            [660, "RIPLEY >"],
-            [840, "WHAT WAS"],
-            [1060, "YOUR SPECIAL"],
-            [930, "ORDER?"],
-            [660, "ASH    >"],
-            [1020, "ORDER 937"],
-            [1010, "SPECIMEN"],
-            [1200, "CREW: --"],
-            [660, "RIPLEY >"],
-            [930, "CAN WE STOP"],
-            [730, "IT?"],
-            [660, "ASH    >"],
-            [1230, "YOU CAN'T."],
-            [1060, "THE PERFECT"],
-            [1320, "ORGANISM."],
-            [760, ""],
-            scrollLine("YOU HAVE MY SYMPATHIES.", 140),
-            [590, "[...:|:....]"],
-            [510, "[..........]"],
-            [890, "SIGNAL LOST"],
-            [660, label]
-        ),
         // The talking cat's growls get subtitles on the title display.
         sequence("oh-long-johnson",
             [650, "  /\\_/\\"],
@@ -1163,19 +911,6 @@
             scrollLine("OH LONG JOHNSON", 125),
             [1450, "OH DON PIANO"],
             scrollLine("WHY I EYES YA", 125),
-            [650, label]
-        ),
-        // The classic LOLcat has a two-part request.
-        sequence("i-can-has-cheezburger",
-            [1250, "I CAN HAS"],
-            [450, ""],
-            [1700, "CHEEZBURGER?"],
-            [650, label]
-        ),
-        // Longcat is too long to fit on the display.
-        sequence("longcat",
-            [1300, "LONGCAT IS"],
-            scrollLine("LOOOOOOOOOOOOOOONG", 145),
             [650, label]
         ),
         // Keyboard Cat plays a short sign-off on five ASCII keys.
@@ -1192,23 +927,17 @@
             [430, "[|*|.|.|.|*]"],
             [350, "[|.|.|.|.|.]"],
             [650, label]
-        ),
-        // The newspaper-reading cat arrives at a sudden decision.
-        sequence("i-should-buy-a-boat",
-            [1250, "I SHOULD"],
-            [1500, "    ..."],
-            [1650, "BUY A BOAT"],
-            [650, label]
         )
     ];
 
     // References go in layer two unless listed here as longer scenes or deep cuts.
     const elaborateReferences = new Set([
         "amstrad-cpc-6128", "int-13h", "hp-48-rpn", "saturn-assembly", "minitel", "amiga-guru",
+        "cray-1", "cache-line", "leica-darkroom",
         "the-fog", "mulholland-drive", "eraserhead", "blue-velvet", "lost-highway", "hal-9000",
-        "the-shining", "barry-lyndon", "brazil", "wargames", "alien-ash",
-        "archon-power", "archon-poet", "battlecruiser", "artanis", "dragoon", "medic", "overmind",
-        "ghost-exterminator", "ghost-thunder", "pinky-and-the-brain", "les-shadoks", "apollo-11"
+        "the-shining", "barry-lyndon", "brazil", "wargames",
+        "archon-power", "battlecruiser", "artanis", "ghost-exterminator",
+        "pinky-and-the-brain", "les-shadoks", "apollo-11"
     ]);
     const layers = [
         titleEffects,
