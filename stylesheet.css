@@ -1239,6 +1239,12 @@ figure.profile-figure
     background-repeat: no-repeat;
 }
 
+.is-lqip
+{
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
 .profile-figure figcaption,
 .archive-banner figcaption
 {
