@@ -74,20 +74,19 @@
   --background-color: #eeeee9;
   --highlight-color:#fffff8;
   --link-color:#000; 
-  --code-bg: #f2e5bc;
-  --code-border: #bdae93;
-  --code-text: #3c3836;
-  --code-dim: #7c6f64;
-  --code-red: #9d0006;
-  --code-green: #79740e;
-  --code-yellow: #9c620c;
-  --code-blue: #076678;
-  --code-purple: #8f3f71;
-  --code-aqua: #427b58;
-  --code-orange: #af3a03;
-  --code-lang-c: #d79921;
-  --code-lang-cpp: #458588;
-  --code-lang-asm: #98971a;
+  /* Syntax palette (light): cool green, violet, and slate tones inspired by the HP-48GX. */
+  --code-text: #292d30;
+  --code-dim: #666d73;
+  --code-keyword: #6c3d99;
+  --code-type: #285c7e;
+  --code-func: #146d51;
+  --code-string: #3d7042;
+  --code-number: #933b6c;
+  --code-operator: #51606e;
+  --code-directive: #7d4685;
+  --code-asm: #146d51;
+  --code-register: #6c3d99;
+  --code-label: #285c7e;
 }
 
 html 
@@ -129,20 +128,19 @@ body
         --background-color: #181818;
         --highlight-color:#000018;   
         --link-color:#fff;
-        --code-bg: #282828;
-        --code-border: #504945;
-        --code-text: #ebdbb2;
-        --code-dim: #928374;
-        --code-red: #fb4934;
-        --code-green: #b8bb26;
-        --code-yellow: #fabd2f;
-        --code-blue: #83a598;
-        --code-purple: #d3869b;
-        --code-aqua: #8ec07c;
-        --code-orange: #fe8019;
-        --code-lang-c: #fabd2f;
-        --code-lang-cpp: #83a598;
-        --code-lang-asm: #b8bb26;
+        /* Syntax palette (dark): warm ivory, shift-orange, slate-blue, and LCD sage inspired by the HP-48SX. */
+        --code-text: #e6dfd3;
+        --code-dim: #91877b;
+        --code-keyword: #e27256;
+        --code-type: #dbb86e;
+        --code-func: #a2b97e;
+        --code-string: #8eb897;
+        --code-number: #cc92ab;
+        --code-operator: #eb963e;
+        --code-directive: #eb963e;
+        --code-asm: #7ab8a8;
+        --code-register: #76b2d4;
+        --code-label: #dbb86e;
     }
 
     .figure-invert img,
@@ -968,52 +966,52 @@ pre.code-block > code
 
 .code-block code .tok-keyword
 {
-    color: var(--code-red);
+    color: var(--code-keyword);
 }
 
 .code-block code .tok-type
 {
-    color: var(--code-yellow);
+    color: var(--code-type);
 }
 
 .code-block code .tok-func
 {
-    color: var(--code-green);
+    color: var(--code-func);
 }
 
 .code-block code .tok-number
 {
-    color: var(--code-purple);
+    color: var(--code-number);
 }
 
 .code-block code .tok-string
 {
-    color: var(--code-green);
+    color: var(--code-string);
 }
 
 .code-block code .tok-operator
 {
-    color: var(--code-orange);
+    color: var(--code-operator);
 }
 
 .code-block code .tok-asm
 {
-    color: var(--code-aqua);
+    color: var(--code-asm);
 }
 
 .code-block code .tok-register
 {
-    color: var(--code-blue);
+    color: var(--code-register);
 }
 
 .code-block code .tok-label
 {
-    color: var(--code-yellow);
+    color: var(--code-label);
 }
 
 .code-block code .tok-directive
 {
-    color: var(--code-orange);
+    color: var(--code-directive);
 }
 
 .code-block code .tok-symbol
