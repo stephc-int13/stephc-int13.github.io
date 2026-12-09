@@ -70,6 +70,13 @@
 
 :root 
 {
+  --page-max-width: 1140px;
+  --page-gutter-left: clamp(2.2rem, 21vw - 8.5rem, 7.5rem);
+  --page-gutter-right: clamp(1.5rem, 4vw - 0.5rem, 2.5rem);
+  --col-width: 59%;
+  --sidenote-width: 56%;
+  --sidenote-offset: -65%;
+
   --text-color: #18180c;
   --background-color: #eeeee9;
   --highlight-color:#fffff8;
@@ -95,13 +102,14 @@ html
     scrollbar-gutter: stable;
 }
 
-/* Desktop content width and left gutter. The mobile gutters are set below. */
+/* Desktop content rail and fluid left gutter. The mobile gutters are set below. */
 body
 {
-    width: 87.5%;
+    box-sizing: border-box;
+    width: min(100%, var(--page-max-width));
     margin: 0 auto;
-    padding-left: 12.5%;
-    max-width: 1000px;
+    padding-left: var(--page-gutter-left);
+    padding-right: var(--page-gutter-right);
 
     font-family: "noto-serif", Georgia, serif; 
  
@@ -179,14 +187,15 @@ body
 
 :is(nav, :where(.site-header)) .nav-row
 {
+    box-sizing: border-box;
     display: grid;
     /* The columns hold the blog title, section links, and language link. */
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: baseline;
     column-gap: 1.25rem;
-    width: 87.5%;
-    max-width: 1000px;
-    padding-left: 12.5%;
+    width: min(100%, var(--page-max-width));
+    padding-left: var(--page-gutter-left);
+    padding-right: var(--page-gutter-right);
     /* Space above the row and between the row and the hairline. */
     margin: 12px auto 6px;
 }
@@ -261,12 +270,13 @@ nav ul li a:active,
 /* Hairline slightly wider than the header content rail rather than full-bleed. */
 :is(nav, :where(.site-header)) hr
 {
+    box-sizing: border-box;
     position: relative;
     display: block;
     height: 1px;
-    width: 87.5%;
-    max-width: 1000px;
-    padding-left: 12.5%;
+    width: min(100%, var(--page-max-width));
+    padding-left: var(--page-gutter-left);
+    padding-right: var(--page-gutter-right);
     border: 0;
     margin: 0 auto;
 }
@@ -276,8 +286,8 @@ nav ul li a:active,
     content: "";
     position: absolute;
     top: 0;
-    left: max(1.5rem, calc(12.5vw - 2.5rem));
-    right: clamp(2.25rem, 3.2vw, 3rem);
+    left: max(0.75rem, calc(var(--page-gutter-left) - 2rem));
+    right: max(0.75rem, calc(var(--page-gutter-right) - 0.75rem));
     height: 1px;
     background-color: color-mix(in srgb, var(--text-color) 15%, transparent);
 }
@@ -288,24 +298,24 @@ nav ul li a:active,
 {
     :is(nav, :where(.site-header)) .nav-row
     {
-        width: 80%;
+        width: 100%;
         max-width: none;
-        padding-left: 10%;
-        padding-right: 10%;
+        padding-left: 7%;
+        padding-right: 7%;
     }
 
     :is(nav, :where(.site-header)) hr
     {
-        width: 80%;
+        width: 100%;
         max-width: none;
-        padding-left: 10%;
-        padding-right: 10%;
+        padding-left: 7%;
+        padding-right: 7%;
     }
 
     :is(nav, :where(.site-header)) hr::after
     {
-        left: 5%;
-        right: 5%;
+        left: 3.5%;
+        right: 3.5%;
     }
 
     :is(nav, :where(.site-header)) .blog-title
@@ -348,8 +358,8 @@ nav ul li a:active,
 {
     .nav-row > a.language-link
     {
-        /* Keep the switcher inset so the header hairline always has a clean right margin. */
-        margin-inline-end: clamp(4.5rem, 6vw, 5.5rem);
+        /* Keep the switcher inset so the header hairline overhangs symmetrically on both sides. */
+        margin-inline-end: clamp(1rem, 1.5vw, 1.75rem);
     }
 }
 
@@ -410,7 +420,7 @@ nav ul li a:active,
     box-sizing: border-box;
     margin-top: 2.0rem;
     margin-bottom: 0;
-    width: 55%;
+    width: var(--col-width);
     padding:0;
     padding-left: 1.0rem;
     border-top: 2px solid var(--text-color);
@@ -495,7 +505,7 @@ nav ul li a:active,
 
 .head-dinkus
 {
-    width:55%;
+    width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
     margin-top: 6rem;
@@ -506,7 +516,7 @@ nav ul li a:active,
 
 .dinkus
 {
-    width:55%;
+    width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
     margin-top: 2rem;
@@ -517,7 +527,7 @@ nav ul li a:active,
 
 .finis-mark
 {
-    width:55%;
+    width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
     margin-top: 0;
@@ -598,7 +608,7 @@ hr
 {
     display: block;
     height: 1px;
-    width: 55%;
+    width: var(--col-width);
     border: 0;
     border-top: 1px solid #ccc;
     margin: 1em 0;
@@ -616,7 +626,7 @@ p.subtitle
     display: block;
     line-height: 1;
     /* Desktop subtitle width. The mobile rule below uses the full column. */
-    max-width: 55%;
+    max-width: var(--col-width);
     color: color-mix(in srgb, var(--text-color) 80%, transparent); 
 }
 
@@ -655,8 +665,8 @@ dl,
 ol,
 ul 
 {
-    font-size: 1.25rem;
-    line-height: 1.7rem;
+    font-size: clamp(1.05rem, 0.55vw + 0.77rem, 1.2rem);
+    line-height: 1.48;
 }
 
 p 
@@ -699,11 +709,11 @@ div.epigraph > blockquote > footer > cite
 blockquote 
 {
     box-sizing: border-box;
-    width: 55%;
+    width: var(--col-width);
     margin-left: 0;
     margin-right: 0;
     padding-left: 1.75rem;
-    font-size: 1.35rem;
+    font-size: clamp(1.12rem, 0.55vw + 0.84rem, 1.28rem);
 }
 
 blockquote p 
@@ -715,7 +725,7 @@ blockquote p
 blockquote footer 
 {
     width: auto;
-    font-size: 1.05rem;
+    font-size: 1.0rem;
     text-align: right;
 }
 
@@ -723,16 +733,16 @@ section > p,
 section > footer,
 section > table 
 {
-    width: 55%;
+    width: var(--col-width);
 }
 
-/* 50 + 5 == 55, to be the same width as paragraph */
 section > dl,
 section > ol,
 section > ul 
 {
-    width: 50%;
-    -webkit-padding-start: 5%;
+    box-sizing: border-box;
+    width: var(--col-width);
+    padding-inline-start: 2rem;
 }
 
 dt:not(:first-child),
@@ -749,7 +759,7 @@ figure
     font-size: 100%;
     font: inherit;
     vertical-align: baseline;
-    max-width: 55%;
+    max-width: var(--col-width);
     -webkit-margin-start: 0;
     -webkit-margin-end: 0;
     margin: 0 0 3em 0;
@@ -768,7 +778,7 @@ figcaption
 
 figure.fullwidth figcaption 
 {
-    max-width: 55%;
+    max-width: var(--col-width);
 }
 
 a:link,
@@ -804,12 +814,12 @@ img
 {
     float: right;
     clear: right;
-    margin-right: -60%;
-    width: 50%;
+    margin-right: var(--sidenote-offset);
+    width: var(--sidenote-width);
     margin-top: 0.3rem;
     margin-bottom: 0;
-    font-size: 1.1rem;
-    line-height: 1.3;
+    font-size: clamp(0.92rem, 0.42vw + 0.62rem, 1.05rem);
+    line-height: 1.38;
     vertical-align: baseline;
     position: relative;
 }
@@ -844,8 +854,8 @@ img
 blockquote .sidenote,
 blockquote .marginnote 
 {
-    margin-right: -82%;
-    min-width: 59%;
+    margin-right: -68%;
+    min-width: 58%;
     text-align: left;
 }
 
@@ -896,7 +906,7 @@ pre > code
 {
     font-size: 0.66rem;
     line-height: 1.55;
-    width: 55%;
+    width: var(--col-width);
     margin-left: 0;
     overflow-x: auto;
     display: block;
@@ -907,7 +917,7 @@ pre.code-block
     position: relative;
     box-sizing: border-box;
     clear: right;
-    width: 55%;
+    width: var(--col-width);
     margin: 2rem 0;
     padding: 0;
     background-color: color-mix(in srgb, var(--text-color) 3%, transparent);
@@ -1077,10 +1087,10 @@ label.margin-toggle:not(.sidenote-number)
 
 .page-intro
 {
-    width: 55%;
+    width: var(--col-width);
     margin-top: 2rem;
     margin-bottom: 2rem;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     line-height: 1.6;
     color: color-mix(in srgb, var(--text-color) 78%, transparent);
 }
@@ -1088,7 +1098,7 @@ label.margin-toggle:not(.sidenote-number)
 .disclaimer-box
 {
     box-sizing: border-box;
-    width: 55%;
+    width: var(--col-width);
     margin-top: 2rem;
     margin-bottom: 2.5rem;
     padding: 1rem 1.2rem 1.15rem;
@@ -1131,7 +1141,7 @@ label.margin-toggle:not(.sidenote-number)
 
 .entry-list
 {
-    width: 55%;
+    width: var(--col-width);
     list-style: none;
     padding: 0;
     margin: 2rem 0 0;
@@ -1281,11 +1291,26 @@ figure.profile-figure
 
 @media (max-width: 768px) 
 {
+    :root
+    {
+        --col-width: 100%;
+    }
+
     body
     {
-        width: 80%;  
-        padding-left: 10%;
-        padding-right: 10%;
+        width: 100%;
+        max-width: none;
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    p,
+    dl,
+    ol,
+    ul
+    {
+        font-size: 1.12rem;
+        line-height: 1.52;
     }
 
     nav:has(.language-link) + article,
@@ -1314,31 +1339,33 @@ figure.profile-figure
     hr,
     section > p,
     section > footer,
-    section > table 
+    section > table,
+    section > dl,
+    section > ol,
+    section > ul,
+    blockquote,
+    .cartouche,
+    .page-intro,
+    .disclaimer-box,
+    .entry-list,
+    .head-dinkus,
+    .dinkus,
+    .finis-mark
     {
         width: 100%;
+        max-width: 37rem;
     }
 
-    pre > code 
-    {
-        width: 100%;
-    }
-
+    pre > code,
     pre.code-block
     {
         width: 100%;
+        max-width: 37rem;
     }
 
     pre.code-block > code
     {
         padding: 1.45rem 0.9rem 0.95rem 0.9rem;
-    }
-
-    section > dl,
-    section > ol,
-    section > ul 
-    {
-        width: 90%;
     }
 
     figure 
@@ -1391,7 +1418,6 @@ figure.profile-figure
 
     blockquote 
     {
-        width: 100%;
         margin-left: 0;
         margin-right: 0;
         padding-left: 1.25rem;
@@ -1419,10 +1445,10 @@ figure.profile-figure
     {
         display: block;
         float: left;
-        left: 1rem;
+        left: 0;
         clear: both;
-        width: 95%;
-        margin: 1rem 2.5%;
+        width: 94%;
+        margin: 1rem 3%;
 
         position: relative;
     }
@@ -1442,27 +1468,20 @@ figure.profile-figure
         width: 100%;
     }
 
-    .cartouche 
-    {        
-        width: 100%;
-    }
-
     .site-footer ul 
     {
         margin:0;
         padding:1rem;  
     } 
 
-    .page-intro,
-    .entry-list
-    {
-        width: 100%;
-    }
-
     .disclaimer-box
     {
-        width: auto;
-        margin-right: 1rem;
+        margin-right: 0;
+    }
+
+    .disclaimer-box p
+    {
+        font-size: 1.05rem;
     }
 
     .entry-title
@@ -1474,22 +1493,6 @@ figure.profile-figure
     {
         max-width: 100%;
     }
-
-    .head-dinkus
-    {
-        width:100%;
-    }   
-
-    .dinkus
-    {
-        width:100%;
-    }  
-
-    .finis-mark
-    {
-        width:100%;
-    } 
-
 }
 
 @media (max-width: 480px)
