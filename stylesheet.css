@@ -170,19 +170,10 @@ body
     z-index: 100;
     width: 100%;
     padding: 0;
-    isolation: isolate;
-}
-
-:is(nav, :where(.site-header))::before
-{
-    content: "";
-    position: absolute;
-    inset: 0;
     background-color: color-mix(in srgb, var(--background-color) 85%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    pointer-events: none;
-    z-index: -1;
+    transform: translate3d(0, 0, 0);
 }
 
 :is(nav, :where(.site-header)) .nav-row
