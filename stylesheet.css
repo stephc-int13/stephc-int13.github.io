@@ -1155,88 +1155,61 @@ label.margin-toggle:not(.sidenote-number)
 }
 
 .entry-list li::before,
-.entry-list li::after,
-.entry-list li > a::before,
-.entry-list li > a::after
+.entry-list li::after
 {
     content: "";
     position: absolute;
-    width: 10px;
-    height: 10px;
-    border-color: color-mix(in srgb, var(--text-color) 55%, transparent);
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 9px;
+    border-color: color-mix(in srgb, var(--text-color) 32%, transparent);
     border-style: solid;
     border-width: 0;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms ease;
+    transition: opacity 200ms ease, transform 220ms ease-out, border-color 160ms ease;
 }
 
-/* Top-left corner bracket */
+/* Left square bracket [ */
 .entry-list li::before
 {
-    top: 0.55rem;
     left: -0.75rem;
     border-top-width: 1px;
     border-left-width: 1px;
-    transform: translate(-4px, -4px);
+    border-bottom-width: 1px;
+    transform: translateX(-2px);
 }
 
-/* Top-right corner bracket */
+/* Right square bracket ] */
 .entry-list li::after
 {
-    top: 0.55rem;
     right: -0.75rem;
     border-top-width: 1px;
     border-right-width: 1px;
-    transform: translate(4px, -4px);
-}
-
-/* Bottom-left corner bracket */
-.entry-list li > a::before
-{
-    bottom: 0.55rem;
-    left: -0.75rem;
     border-bottom-width: 1px;
-    border-left-width: 1px;
-    transform: translate(-4px, 4px);
-}
-
-/* Bottom-right corner bracket */
-.entry-list li > a::after
-{
-    bottom: 0.55rem;
-    right: -0.75rem;
-    border-bottom-width: 1px;
-    border-right-width: 1px;
-    transform: translate(4px, 4px);
+    transform: translateX(2px);
 }
 
 .entry-list li:has(> a:is(:hover, :focus-visible, :active))::before,
-.entry-list li:has(> a:is(:hover, :focus-visible, :active))::after,
-.entry-list li > a:is(:hover, :focus-visible, :active)::before,
-.entry-list li > a:is(:hover, :focus-visible, :active)::after
+.entry-list li:has(> a:is(:hover, :focus-visible, :active))::after
 {
     opacity: 1;
-    transform: translate(0, 0);
+    transform: translateX(0);
 }
 
 .entry-list li:has(> a:is(:focus-visible, :active))::before,
-.entry-list li:has(> a:is(:focus-visible, :active))::after,
-.entry-list li > a:is(:focus-visible, :active)::before,
-.entry-list li > a:is(:focus-visible, :active)::after
+.entry-list li:has(> a:is(:focus-visible, :active))::after
 {
-    border-color: color-mix(in srgb, var(--text-color) 85%, transparent);
+    border-color: color-mix(in srgb, var(--text-color) 58%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce)
 {
     .entry-list li::before,
-    .entry-list li::after,
-    .entry-list li > a::before,
-    .entry-list li > a::after
+    .entry-list li::after
     {
         transform: none;
-        transition: opacity 120ms ease;
+        transition: opacity 140ms ease;
     }
 }
 
