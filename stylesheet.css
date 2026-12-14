@@ -8,13 +8,22 @@
     src:url("/fonts/jetbrains-mono.woff2") format("woff2"); 
     font-display: swap;
 }
+
+@font-face
+{
+    font-family: "Iosevka";
+    font-style: normal;
+    font-weight: 400;
+    src: url("/fonts/iosevka-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+}
   
 @font-face
 {
     font-family: "Sofia Sans Extra Condensed";
     font-style: normal;
-    font-weight: 200;
-    src: url("/fonts/SofiaSansExtraCondensed-ExtraLight.woff2") format("woff2");
+    font-weight: 300;
+    src: url("/fonts/SofiaSansExtraCondensed-Light.woff2") format("woff2");
     font-display: swap;
 }
 
@@ -499,8 +508,8 @@ nav ul li a:active,
     width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
-    margin-top: 6rem;
-    margin-bottom: 6rem;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
     text-align: center;
     color: color-mix(in srgb, var(--text-color) 40%, transparent); 
 }
@@ -610,7 +619,7 @@ p.subtitle
 {
     font-family: "Sofia Sans Extra Condensed", Calibri, sans-serif;
     font-style: normal;
-    font-weight: 200;
+    font-weight: 300;
     margin-top: 1rem;
     margin-bottom: 4rem;
     font-size: clamp(2.0rem, 1.8vw + 1.0rem, 2.7rem);
@@ -860,8 +869,8 @@ blockquote .marginnote
 
 code, pre > code 
 {
-    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
-    font-size: 0.75rem;
+    font-family: "Iosevka", 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-size: 0.92rem;
     line-height: 1.5;
     -webkit-text-size-adjust: 100%; /* Prevent adjustments of font size after orientation changes in iOS. See https://github.com/edwardtufte/tufte-css/issues/81#issuecomment-261953409 */
 }
@@ -871,32 +880,32 @@ li > code,
 figcaption > code,
 blockquote code
 {
-    padding: 0.05rem 0.26rem;
+    padding: 0.05rem 0.28rem;
     background-color: color-mix(in srgb, var(--text-color) 5%, transparent);
 }
 
 .sans > code 
 {
-    font-size: 0.9rem;
+    font-size: 1.05rem;
 }
 
 h1 > code,
 h2 > code,
 h3 > code 
 {
-    font-size: 0.80em;
+    font-size: 0.85em;
 }
 
 .marginnote > code,
 .sidenote > code 
 {
-    font-size: 0.74rem;
+    font-size: 0.88rem;
 }
 
 pre > code 
 {
-    font-size: 0.66rem;
-    line-height: 1.55;
+    font-size: 0.84rem;
+    line-height: 1.5;
     width: var(--col-width);
     margin-left: 0;
     overflow-x: auto;
