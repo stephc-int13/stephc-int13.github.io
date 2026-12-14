@@ -523,17 +523,13 @@ nav ul li a:active,
 
 .head-dinkus
 {
-    box-sizing: border-box;
     width: var(--col-width);
-    font-size: clamp(1rem, 0.35vw + 0.9rem, 1.25rem);
+    font-size: 1.2rem;
     font-weight: 400;
-    line-height: 1;
-    letter-spacing: 0.45em;
-    padding-inline-start: 0.45em;
     margin-top: clamp(3rem, 11svh, 7.5rem);
     margin-bottom: clamp(2.25rem, 7.5svh, 5.25rem);
     text-align: center;
-    color: color-mix(in srgb, var(--text-color) 46%, transparent);
+    color: color-mix(in srgb, var(--text-color) 40%, transparent);
     user-select: none;
 }
 
@@ -544,31 +540,25 @@ nav ul li a:active,
 
 .dinkus
 {
-    box-sizing: border-box;
     width: var(--col-width);
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 400;
-    line-height: 1;
-    letter-spacing: 0.35em;
-    padding-inline-start: 0.35em;
-    margin-top: 2.5rem;
-    margin-bottom: 2.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
     text-align: center;
-    color: color-mix(in srgb, var(--text-color) 42%, transparent);
+    color: color-mix(in srgb, var(--text-color) 40%, transparent);
     user-select: none;
 }
 
 .finis-mark
 {
-    box-sizing: border-box;
     width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
-    line-height: 1;
-    margin-top: 1.5rem;
+    margin-top: 0;
     margin-bottom: 0;
     text-align: center;
-    color: color-mix(in srgb, var(--text-color) 42%, transparent);
+    color: color-mix(in srgb, var(--text-color) 40%, transparent);
     user-select: none;
 }
 
