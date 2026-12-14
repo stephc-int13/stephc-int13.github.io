@@ -523,35 +523,53 @@ nav ul li a:active,
 
 .head-dinkus
 {
+    box-sizing: border-box;
     width: var(--col-width);
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 0.35vw + 0.9rem, 1.25rem);
     font-weight: 400;
-    margin-top: 2rem;
-    margin-bottom: 3rem;
+    line-height: 1;
+    letter-spacing: 0.45em;
+    padding-inline-start: 0.45em;
+    margin-top: clamp(3rem, 11svh, 7.5rem);
+    margin-bottom: clamp(2.25rem, 7.5svh, 5.25rem);
     text-align: center;
-    color: color-mix(in srgb, var(--text-color) 40%, transparent); 
+    color: color-mix(in srgb, var(--text-color) 46%, transparent);
+    user-select: none;
+}
+
+.head-dinkus + h1
+{
+    margin-top: 0;
 }
 
 .dinkus
 {
+    box-sizing: border-box;
     width: var(--col-width);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 400;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+    line-height: 1;
+    letter-spacing: 0.35em;
+    padding-inline-start: 0.35em;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
     text-align: center;
-    color: color-mix(in srgb, var(--text-color) 40%, transparent); 
+    color: color-mix(in srgb, var(--text-color) 42%, transparent);
+    user-select: none;
 }
 
 .finis-mark
 {
+    box-sizing: border-box;
     width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
-    margin-top: 0;
+    line-height: 1;
+    margin-top: 1.5rem;
     margin-bottom: 0;
     text-align: center;
-    color: color-mix(in srgb, var(--text-color) 40%, transparent);    
+    color: color-mix(in srgb, var(--text-color) 42%, transparent);
+    user-select: none;
 }
 
 
@@ -638,8 +656,8 @@ p.subtitle
     font-family: "Sofia Sans Extra Condensed", Calibri, sans-serif;
     font-style: normal;
     font-weight: 300;
-    margin-top: 1rem;
-    margin-bottom: 4rem;
+    margin-top: clamp(0.85rem, 1.6svh, 1.35rem);
+    margin-bottom: clamp(2.25rem, 5svh, 4rem);
     font-size: clamp(2.0rem, 1.8vw + 1.0rem, 2.7rem);
     display: block;
     line-height: 1;
@@ -662,14 +680,18 @@ article
     --article-top-padding: calc(var(--nav-clearance) + 2rem);
 }
 
-.page-top-spacing--home
+/* Articles opening with a head-dinkus clear only the fixed nav so the dinkus owns the vertical cover rhythm. */
+article:has(> .head-dinkus),
+article.page-top-spacing--home
 {
-    padding-top: 11rem;
+    --article-top-padding: 3.1rem;
+    padding-top: calc(var(--article-top-padding) + var(--mobile-nav-offset, 0px));
 }
 
 .page-top-spacing--home > .head-dinkus
 {
-    margin-top: 0;
+    margin-top: clamp(3.25rem, 13svh, 8.75rem);
+    margin-bottom: clamp(2.5rem, 8.5svh, 5.75rem);
 }
 
 section 
@@ -1388,6 +1410,24 @@ figure.profile-figure
     .page-top-spacing
     {
         --nav-clearance: 4.75rem;
+    }
+
+    article:has(> .head-dinkus),
+    article.page-top-spacing--home
+    {
+        --article-top-padding: 5.25rem;
+    }
+
+    .head-dinkus
+    {
+        margin-top: clamp(2rem, 7.5svh, 4.25rem);
+        margin-bottom: clamp(1.75rem, 5.5svh, 3.25rem);
+    }
+
+    .page-top-spacing--home > .head-dinkus
+    {
+        margin-top: clamp(2.5rem, 9svh, 5rem);
+        margin-bottom: clamp(2rem, 6.5svh, 3.75rem);
     }
 
     h1
