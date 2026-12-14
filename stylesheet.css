@@ -17,6 +17,24 @@
     src: url("/fonts/iosevka-latin-400-normal.woff2") format("woff2");
     font-display: swap;
 }
+
+@font-face
+{
+    font-family: "Iosevka";
+    font-style: normal;
+    font-weight: 600;
+    src: url("/fonts/iosevka-latin-600-normal.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face
+{
+    font-family: "Iosevka";
+    font-style: italic;
+    font-weight: 400;
+    src: url("/fonts/iosevka-latin-400-italic.woff2") format("woff2");
+    font-display: swap;
+}
   
 @font-face
 {
@@ -90,19 +108,19 @@
   --background-color: #eeeee9;
   --highlight-color:#fffff8;
   --link-color:#000; 
-  /* Syntax palette (light): cool green, violet, and slate tones inspired by the HP-48GX. */
-  --code-text: #292d30;
-  --code-dim: #666d73;
-  --code-keyword: #6c3d99;
-  --code-type: #285c7e;
-  --code-func: #146d51;
-  --code-string: #3d7042;
-  --code-number: #933b6c;
-  --code-operator: #51606e;
-  --code-directive: #7d4685;
-  --code-asm: #146d51;
-  --code-register: #6c3d99;
-  --code-label: #285c7e;
+  /* Syntax palette (light): warm monochrome ink hierarchy (bold, italic, greyscale). */
+  --code-text: #383832;
+  --code-dim: #73736a;
+  --code-keyword: #12120c;
+  --code-type: #262620;
+  --code-func: #2c2c26;
+  --code-string: #52524a;
+  --code-number: #181812;
+  --code-operator: #696960;
+  --code-directive: #12120c;
+  --code-asm: #2c2c26;
+  --code-register: #181812;
+  --code-label: #262620;
 }
 
 html 
@@ -145,19 +163,19 @@ body
         --background-color: #181818;
         --highlight-color:#000018;   
         --link-color:#fff;
-        /* Syntax palette (dark): warm ivory, shift-orange, slate-blue, and LCD sage inspired by the HP-48SX. */
-        --code-text: #e6dfd3;
-        --code-dim: #91877b;
-        --code-keyword: #e27256;
-        --code-type: #dbb86e;
-        --code-func: #a2b97e;
-        --code-string: #8eb897;
-        --code-number: #cc92ab;
-        --code-operator: #eb963e;
-        --code-directive: #eb963e;
-        --code-asm: #7ab8a8;
-        --code-register: #76b2d4;
-        --code-label: #dbb86e;
+        /* Syntax palette (dark): warm monochrome silver-gelatin hierarchy (bold, italic, greyscale). */
+        --code-text: #cfcbc2;
+        --code-dim: #858077;
+        --code-keyword: #f2efe8;
+        --code-type: #e4e0d6;
+        --code-func: #dedad0;
+        --code-string: #aba69c;
+        --code-number: #eae6dc;
+        --code-operator: #948f86;
+        --code-directive: #f2efe8;
+        --code-asm: #dedad0;
+        --code-register: #eae6dc;
+        --code-label: #e4e0d6;
     }
 
     .figure-invert img,
@@ -508,7 +526,7 @@ nav ul li a:active,
     width: var(--col-width);
     font-size: 1.2rem;
     font-weight: 400;
-    margin-top: 3rem;
+    margin-top: 2rem;
     margin-bottom: 3rem;
     text-align: center;
     color: color-mix(in srgb, var(--text-color) 40%, transparent); 
@@ -972,21 +990,25 @@ pre.code-block > code
 .code-block code .tok-meta
 {
     color: var(--code-dim);
+    font-style: italic;
 }
 
 .code-block code .tok-keyword
 {
     color: var(--code-keyword);
+    font-weight: 600;
 }
 
 .code-block code .tok-type
 {
     color: var(--code-type);
+    font-style: italic;
 }
 
 .code-block code .tok-func
 {
     color: var(--code-func);
+    font-weight: 600;
 }
 
 .code-block code .tok-number
@@ -997,6 +1019,7 @@ pre.code-block > code
 .code-block code .tok-string
 {
     color: var(--code-string);
+    font-style: italic;
 }
 
 .code-block code .tok-operator
@@ -1007,6 +1030,7 @@ pre.code-block > code
 .code-block code .tok-asm
 {
     color: var(--code-asm);
+    font-weight: 600;
 }
 
 .code-block code .tok-register
@@ -1017,11 +1041,13 @@ pre.code-block > code
 .code-block code .tok-label
 {
     color: var(--code-label);
+    font-style: italic;
 }
 
 .code-block code .tok-directive
 {
     color: var(--code-directive);
+    font-weight: 600;
 }
 
 .code-block code .tok-symbol
