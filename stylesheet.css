@@ -1678,6 +1678,32 @@ figure.archive-banner
     background-repeat: no-repeat;
 }
 
+/* Film grain laid over a photograph by the page, so that the file stays light.
+   The tile is 256px for a 1376px wide picture: it scales with the picture.
+   For photographs only, not for paintings. */
+.film-grain
+{
+    position: relative;
+    isolation: isolate;
+}
+
+.film-grain::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("images/film-grain.png");
+    background-size: calc(100% * 256 / 1376) auto;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+/* No grain over the pixelated preview. */
+.film-grain:has(.is-lqip)::after
+{
+    content: none;
+}
+
 figure.profile-figure
 {
     margin-top: 0;
@@ -1713,6 +1739,17 @@ figure.profile-figure
     font-style: normal;
     color: color-mix(in srgb, var(--text-color) 72%, transparent);
     line-height: 1.45;
+}
+
+/* The photographer and the licence, linked to the original picture. */
+#archive-banner-credit a
+{
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+#archive-banner-credit[hidden]
+{
+    display: none;
 }
 
 .portrait-meta-separator,
@@ -1846,6 +1883,17 @@ figure.profile-figure
     .archive-banner figcaption
     {
         font-size: 0.65rem;
+    }
+
+    /* The credit of a banner has its own line on phones. */
+    #archive-banner-credit:not([hidden])
+    {
+        display: block;
+    }
+
+    #archive-banner-credit .banner-meta-separator
+    {
+        display: none;
     }
 
     /* Put the credit on its own line unless the full caption fits inline. */
