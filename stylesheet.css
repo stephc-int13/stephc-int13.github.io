@@ -1246,6 +1246,11 @@ label.margin-toggle:not(.sidenote-number)
 {
     position: relative;
     margin: 0;
+}
+
+/* The padding is on the link, so there is no dead gap between two rows. */
+.entry-list a
+{
     padding: 1.4rem 0;
 }
 
@@ -1254,9 +1259,10 @@ label.margin-toggle:not(.sidenote-number)
 {
     content: "";
     position: absolute;
-    top: 0.55rem;
-    bottom: 0.55rem;
-    width: 9px;
+    /* Same distance to the title's capitals and to the last baseline (13px). */
+    top: 0.45rem;
+    bottom: 0.9rem;
+    width: 6px;
     border-color: color-mix(in srgb, var(--text-color) 32%, transparent);
     border-style: solid;
     border-width: 0;
@@ -1268,7 +1274,7 @@ label.margin-toggle:not(.sidenote-number)
 /* Left square bracket [ */
 :is(.entry-list, .read-next-list) li::before
 {
-    left: -0.75rem;
+    left: -14px;
     border-top-width: 1px;
     border-left-width: 1px;
     border-bottom-width: 1px;
@@ -1278,7 +1284,7 @@ label.margin-toggle:not(.sidenote-number)
 /* Right square bracket ] */
 :is(.entry-list, .read-next-list) li::after
 {
-    right: -0.75rem;
+    right: -14px;
     border-top-width: 1px;
     border-right-width: 1px;
     border-bottom-width: 1px;
@@ -1355,6 +1361,13 @@ label.margin-toggle:not(.sidenote-number)
     font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
     font-size: 0.8rem;
     color: color-mix(in srgb, var(--text-color) 65%, transparent);
+    transition: color 200ms ease;
+}
+
+/* The small details of the selected row go from grey to full ink. */
+:is(.entry-list, .read-next-list) a:is(:hover, :focus-visible, :active) :is(.entry-meta, .read-next-meta)
+{
+    color: var(--text-color);
 }
 
 .entry-tag
@@ -1379,6 +1392,10 @@ label.margin-toggle:not(.sidenote-number)
 
 .read-next-list
 {
+    /* From the row's bottom edge to the bracket's: about 9px under the baseline. */
+    --bracket-bottom: 0.5rem;
+
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -1388,14 +1405,90 @@ label.margin-toggle:not(.sidenote-number)
 {
     position: relative;
     margin: 0;
-    padding: 0.6rem 0;
 }
 
 .read-next-list li::before,
 .read-next-list li::after
 {
-    top: 0.2rem;
-    bottom: 0.2rem;
+    top: 0;
+    bottom: var(--bracket-bottom);
+}
+
+/* A single bracket for the whole menu, which glides to the selected row.
+   Browsers without anchor positioning keep one bracket per row, as in the archives. */
+@supports (anchor-name: --row) and (anchor-scope: --row)
+{
+    .read-next-list
+    {
+        anchor-scope: --row;
+    }
+
+    .read-next-list li:has(> a:is(:hover, :focus-visible, :active))
+    {
+        anchor-name: --row;
+    }
+
+    .read-next-list li::before,
+    .read-next-list li::after
+    {
+        content: none;
+    }
+
+    .read-next-list::before,
+    .read-next-list::after
+    {
+        content: "";
+        position: absolute;
+        position-anchor: --row;
+        top: anchor(top, 0px);
+        bottom: calc(anchor(bottom, 0px) + var(--bracket-bottom));
+        display: none;
+        width: 6px;
+        border: solid color-mix(in srgb, var(--text-color) 45%, transparent);
+        opacity: 0;
+        pointer-events: none;
+        /* Leaving the menu: fade out in place. */
+        transition: opacity 120ms ease, display 120ms allow-discrete, top 0s 120ms, bottom 0s 120ms;
+    }
+
+    .read-next-list::before
+    {
+        left: -14px;
+        border-width: 1px 0 1px 1px;
+    }
+
+    .read-next-list::after
+    {
+        right: -14px;
+        border-width: 1px 1px 1px 0;
+    }
+
+    .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
+    .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
+    {
+        display: block;
+        opacity: 1;
+        transition: opacity 120ms ease, top 170ms cubic-bezier(0.3, 0.7, 0.2, 1), bottom 170ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
+
+    /* Entering the menu: fade in on the row, without travelling to it. */
+    @starting-style
+    {
+        .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
+        .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
+        {
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce)
+    {
+        .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
+        .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
+        {
+            transition: opacity 120ms ease;
+        }
+    }
 }
 
 .read-next-list a
@@ -1404,13 +1497,14 @@ label.margin-toggle:not(.sidenote-number)
     justify-content: space-between;
     align-items: baseline;
     gap: 0.2rem 1.5rem;
+    padding: 0.6rem 0;
 }
 
 .read-next-title
 {
     font-family: LastikRegular, "Lastik Fallback", Georgia, serif;
     font-size: 1.6rem;
-    line-height: 1.1;
+    line-height: 1.125; /* whole pixels, so every bracket lands the same way */
     letter-spacing: -0.015em;
     text-wrap: balance;
 }
@@ -1421,6 +1515,16 @@ label.margin-toggle:not(.sidenote-number)
     font-size: 0.8rem;
     white-space: nowrap;
     color: color-mix(in srgb, var(--text-color) 65%, transparent);
+    transition: color 200ms ease;
+}
+
+/* Fixed width, so that the sections line up whatever the duration. */
+.read-next-time
+{
+    display: inline-block;
+    margin-left: 1ch;
+    min-width: 6ch;
+    text-align: right;
 }
 
 figure.archive-banner
@@ -1775,6 +1879,16 @@ figure.profile-figure
     .read-next-list a
     {
         flex-direction: column;
+    }
+
+    .read-next-list
+    {
+        --bracket-bottom: 0.35rem;
+    }
+
+    .read-next-time
+    {
+        min-width: 0;
     }
 }
 
