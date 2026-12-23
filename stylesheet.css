@@ -1742,6 +1742,12 @@ figure.profile-figure
     line-height: 1.45;
 }
 
+/* The caption of a banner may run as wide as the picture. */
+figure.archive-banner figcaption
+{
+    max-width: 100%;
+}
+
 /* The photographer and the licence, linked to the original picture. */
 #archive-banner-credit a
 {
