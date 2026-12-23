@@ -625,21 +625,20 @@ nav ul li a:active,
 
 .site-footer ul 
 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 2ch;
     margin:0;
     padding: 1.5rem 0 2rem;
+    font-size: 0.8rem;
 } 
 
 .site-footer li 
 {
-    font-size: 0.8rem;
-    display: inline-block;
+    display: block;
     padding:0;
     margin:0;
-}
-
-.site-footer li + li
-{
-    margin-left: 1ch;
 }
 
 .head-dinkus
@@ -1623,6 +1622,8 @@ label.margin-toggle:not(.sidenote-number)
    As a mask, it takes the colour of the text. */
 .archive-arrow
 {
+    position: relative;
+    top: -0.13rem;
     width: 1.15rem;
     height: 1.15rem;
     color: color-mix(in srgb, var(--text-color) 65%, transparent);
@@ -2012,11 +2013,6 @@ figure.profile-figure
         margin:0;
         padding: 1rem 0;
     } 
-
-    .site-footer li + li
-    {
-        margin-left: 0;
-    }
 
     .entry-title
     {
