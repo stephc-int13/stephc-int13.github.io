@@ -1443,8 +1443,10 @@ label.margin-toggle:not(.sidenote-number)
 
 .read-next-list
 {
-    /* From the row's bottom edge to the bracket's: about 9px under the baseline. */
-    --bracket-bottom: 0.5rem;
+    /* From the row's edges to the bracket's. Centred on the ink of the titles, mostly
+       lowercase, which sits lower than the middle of the capitals. */
+    --bracket-top: 0.2rem;
+    --bracket-bottom: 0.4rem;
 
     position: relative;
     list-style: none;
@@ -1461,7 +1463,7 @@ label.margin-toggle:not(.sidenote-number)
 .read-next-list li::before,
 .read-next-list li::after
 {
-    top: 0;
+    top: var(--bracket-top);
     bottom: var(--bracket-bottom);
 }
 
@@ -1494,7 +1496,7 @@ label.margin-toggle:not(.sidenote-number)
             content: "";
             position: absolute;
             position-anchor: --row;
-            top: anchor(top, 0px);
+            top: calc(anchor(top, 0px) + var(--bracket-top));
             bottom: calc(anchor(bottom, 0px) + var(--bracket-bottom));
             display: none;
             width: 6px;
@@ -1639,13 +1641,20 @@ label.margin-toggle:not(.sidenote-number)
 
 .archive-all a
 {
-    gap: 0.6rem;
+    gap: 0.45rem;
 }
 
-.archive-all .read-next-meta
+/* The arrow of the language link, with the same size relative to the letters.
+   As a mask, it takes the colour of the text. */
+.archive-arrow
 {
-    font-size: 1.2rem;
-    line-height: 1;
+    flex: none;
+    align-self: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    background-color: currentColor;
+    -webkit-mask: url("images/language-arrow.svg") center / contain no-repeat;
+    mask: url("images/language-arrow.svg") center / contain no-repeat;
 }
 
 /* One year of a complete list. */
@@ -2017,6 +2026,11 @@ figure.profile-figure
         line-height: 1.6667rem;
     }
 
+    .read-next-list
+    {
+        --bracket-bottom: 0.3333rem;
+    }
+
     .read-next-list a
     {
         gap: 1rem;
@@ -2024,7 +2038,7 @@ figure.profile-figure
 
     .archive-all a
     {
-        gap: 0.6rem;
+        gap: 0.45rem;
     }
 
     .read-next-time
