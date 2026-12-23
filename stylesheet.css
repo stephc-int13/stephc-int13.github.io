@@ -406,18 +406,69 @@ nav ul li a:active,
     {
         font-size: 0.75rem;
     }
+}
 
-    /* Larger touch areas, no visual change. */
-    nav ul.nav-links a
+/* Touch zones of the header, at least 44px high and without gaps. They are invisible:
+   the links keep their size and place. */
+@media (hover: none), (pointer: coarse)
+{
+    :is(nav, :where(.site-header)) a
     {
         position: relative;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    :is(nav, :where(.site-header)) a::before
+    {
+        content: "";
+        position: absolute;
+        inset: -22px -2px -14px;
+    }
+
+    :is(nav, :where(.site-header)) .blog-title::before
+    {
+        inset: -20px -10px -10px -30px;
+    }
+
+    .nav-row > a.language-link::before
+    {
+        inset: -22px -30px -14px -10px;
+    }
+
+    /* The end links reach further, there is nothing beyond them. */
+    nav ul.nav-links li:last-child a::before
+    {
+        right: -24px;
+    }
+}
+
+/* Two rows: the first takes the top of the header, the second the bottom and a little below. */
+@media (hover: none) and (max-width: 768px), (pointer: coarse) and (max-width: 768px)
+{
+    :is(nav, :where(.site-header)) .blog-title::before
+    {
+        inset: -20px -10px -7px -30px;
+    }
+
+    .nav-row > a.language-link::before
+    {
+        inset: -12px -30px 0 -16px;
+    }
+
+    nav ul.nav-links a
+    {
+        z-index: 1;
     }
 
     nav ul.nav-links a::before
     {
-        content: "";
-        position: absolute;
-        inset: -10px -2px;
+        inset: -7px -2px -20px;
+    }
+
+    nav ul.nav-links li:first-child a::before
+    {
+        left: -30px;
     }
 }
 
@@ -1414,80 +1465,120 @@ label.margin-toggle:not(.sidenote-number)
     bottom: var(--bracket-bottom);
 }
 
-/* A single bracket for the whole menu, which glides to the selected row.
+/* A single bracket for the whole menu, which glides to the selected row. For a mouse or
+   a trackpad only: there is nothing to glide between under a finger.
    Browsers without anchor positioning keep one bracket per row, as in the archives. */
-@supports (anchor-name: --row) and (anchor-scope: --row)
+@media (hover: hover) and (pointer: fine)
 {
-    .read-next-list
+    @supports (anchor-name: --row) and (anchor-scope: --row)
     {
-        anchor-scope: --row;
-    }
-
-    .read-next-list li:has(> a:is(:hover, :focus-visible, :active))
-    {
-        anchor-name: --row;
-    }
-
-    .read-next-list li::before,
-    .read-next-list li::after
-    {
-        content: none;
-    }
-
-    .read-next-list::before,
-    .read-next-list::after
-    {
-        content: "";
-        position: absolute;
-        position-anchor: --row;
-        top: anchor(top, 0px);
-        bottom: calc(anchor(bottom, 0px) + var(--bracket-bottom));
-        display: none;
-        width: 6px;
-        border: solid color-mix(in srgb, var(--text-color) 45%, transparent);
-        opacity: 0;
-        pointer-events: none;
-        /* Leaving the menu: fade out in place. */
-        transition: opacity 120ms ease, display 120ms allow-discrete, top 0s 120ms, bottom 0s 120ms;
-    }
-
-    .read-next-list::before
-    {
-        left: -14px;
-        border-width: 1px 0 1px 1px;
-    }
-
-    .read-next-list::after
-    {
-        right: -14px;
-        border-width: 1px 1px 1px 0;
-    }
-
-    .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
-    .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
-    {
-        display: block;
-        opacity: 1;
-        transition: opacity 120ms ease, top 170ms cubic-bezier(0.3, 0.7, 0.2, 1), bottom 170ms cubic-bezier(0.3, 0.7, 0.2, 1);
-    }
-
-    /* Entering the menu: fade in on the row, without travelling to it. */
-    @starting-style
-    {
-        .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
-        .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
+        .read-next-list
         {
+            anchor-scope: --row;
+        }
+
+        .read-next-list li:has(> a:is(:hover, :focus-visible, :active))
+        {
+            anchor-name: --row;
+        }
+
+        .read-next-list li::before,
+        .read-next-list li::after
+        {
+            content: none;
+        }
+
+        .read-next-list::before,
+        .read-next-list::after
+        {
+            content: "";
+            position: absolute;
+            position-anchor: --row;
+            top: anchor(top, 0px);
+            bottom: calc(anchor(bottom, 0px) + var(--bracket-bottom));
+            display: none;
+            width: 6px;
+            border: solid color-mix(in srgb, var(--text-color) 45%, transparent);
             opacity: 0;
+            pointer-events: none;
+            /* Leaving the menu: fade out in place. */
+            transition: opacity 120ms ease, display 120ms allow-discrete, top 0s 120ms, bottom 0s 120ms;
         }
-    }
 
-    @media (prefers-reduced-motion: reduce)
-    {
+        .read-next-list::before
+        {
+            left: -14px;
+            border-width: 1px 0 1px 1px;
+        }
+
+        .read-next-list::after
+        {
+            right: -14px;
+            border-width: 1px 1px 1px 0;
+        }
+
         .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
         .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
         {
-            transition: opacity 120ms ease;
+            display: block;
+            opacity: 1;
+            transition: opacity 120ms ease, top 170ms cubic-bezier(0.3, 0.7, 0.2, 1), bottom 170ms cubic-bezier(0.3, 0.7, 0.2, 1);
         }
+
+        /* Entering the menu: fade in on the row, without travelling to it. */
+        @starting-style
+        {
+            .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
+            .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
+            {
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce)
+        {
+            .read-next-list:has(a:is(:hover, :focus-visible, :active))::before,
+            .read-next-list:has(a:is(:hover, :focus-visible, :active))::after
+            {
+                transition: opacity 120ms ease;
+            }
+        }
+    }
+}
+
+/* Under a finger: one steady bracket on the tapped row. A tap goes through :active, then
+   nothing, then :hover, so the bracket holds for a moment instead of blinking in between.
+   The short delay before it appears keeps it quiet while scrolling. */
+@media (hover: none), (pointer: coarse)
+{
+    :is(.entry-list, .read-next-list) li::before,
+    :is(.entry-list, .read-next-list) li::after
+    {
+        transform: none;
+        transition: opacity 160ms ease 120ms;
+    }
+
+    :is(.entry-list, .read-next-list) li:has(> a:is(:hover, :focus-visible, :active))::before,
+    :is(.entry-list, .read-next-list) li:has(> a:is(:hover, :focus-visible, :active))::after
+    {
+        transition: opacity 80ms ease 50ms;
+    }
+
+    :is(.entry-list, .read-next-list) :is(.entry-meta, .read-next-meta)
+    {
+        transition: color 160ms ease 120ms;
+    }
+
+    :is(.entry-list, .read-next-list) a:is(:hover, :focus-visible, :active) :is(.entry-meta, .read-next-meta)
+    {
+        transition: color 80ms ease 50ms;
+    }
+
+    /* The bracket is the feedback, no need for the grey flash of iOS. */
+    :is(.entry-list, .read-next-list) a
+    {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
     }
 }
 
