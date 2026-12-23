@@ -1542,8 +1542,19 @@ label.margin-toggle:not(.sidenote-number)
 /* Link to the complete list, under the latest entries of an archive. */
 .archive-all
 {
-    width: var(--col-width);
+    width: fit-content; /* the bracket holds the words and their arrow */
     margin: 1.4rem 0;
+}
+
+.archive-all a
+{
+    gap: 0.6rem;
+}
+
+.archive-all .read-next-meta
+{
+    font-size: 1.2rem;
+    line-height: 1;
 }
 
 /* One year of a complete list. */
@@ -1699,7 +1710,6 @@ figure.profile-figure
     .disclaimer-box,
     .entry-list,
     .read-next,
-    .archive-all,
     .archive-year,
     .head-dinkus,
     .dinkus,
@@ -1904,31 +1914,31 @@ figure.profile-figure
 
 @media (max-width: 480px)
 {
+    /* One line per entry. The section or the date stays, the duration goes,
+       which leaves room for most titles. The others end with an ellipsis. */
+    .read-next-title
+    {
+        min-width: 0;
+        overflow-x: clip;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 1.4667rem;
+        line-height: 1.6667rem;
+    }
+
     .read-next-list a
     {
-        flex-direction: column;
-    }
-
-    .read-next-list
-    {
-        --bracket-bottom: 0.35rem;
-    }
-
-    /* The arrow stays on the title's line. */
-    .archive-all
-    {
-        --bracket-bottom: 0.5rem;
+        gap: 1rem;
     }
 
     .archive-all a
     {
-        flex-direction: row;
+        gap: 0.6rem;
     }
 
-    .read-next-date,
     .read-next-time
     {
-        min-width: 0;
+        display: none;
     }
 }
 
