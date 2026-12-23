@@ -1527,6 +1527,32 @@ label.margin-toggle:not(.sidenote-number)
     text-align: right;
 }
 
+/* Same alignment for the dates of the complete lists. */
+.read-next-date
+{
+    display: inline-block;
+    min-width: 6ch;
+}
+
+.read-next-date:lang(fr)
+{
+    min-width: 8ch;
+}
+
+/* Link to the complete list, under the latest entries of an archive. */
+.archive-all
+{
+    width: var(--col-width);
+    margin: 1.4rem 0;
+}
+
+/* One year of a complete list. */
+.archive-year
+{
+    width: var(--col-width);
+    margin: 3.5rem 0 3rem;
+}
+
 figure.archive-banner
 {
     margin-top: 0;
@@ -1673,6 +1699,8 @@ figure.profile-figure
     .disclaimer-box,
     .entry-list,
     .read-next,
+    .archive-all,
+    .archive-year,
     .head-dinkus,
     .dinkus,
     .finis-mark
@@ -1886,6 +1914,18 @@ figure.profile-figure
         --bracket-bottom: 0.35rem;
     }
 
+    /* The arrow stays on the title's line. */
+    .archive-all
+    {
+        --bracket-bottom: 0.5rem;
+    }
+
+    .archive-all a
+    {
+        flex-direction: row;
+    }
+
+    .read-next-date,
     .read-next-time
     {
         min-width: 0;
