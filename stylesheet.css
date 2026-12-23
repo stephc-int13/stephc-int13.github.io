@@ -1561,7 +1561,7 @@ label.margin-toggle:not(.sidenote-number)
 .archive-year
 {
     width: var(--col-width);
-    margin: 3.5rem 0 3rem;
+    margin: 3.5rem 0 1.4rem;
 }
 
 figure.archive-banner
