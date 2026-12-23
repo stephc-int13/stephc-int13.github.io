@@ -90,6 +90,53 @@
     font-display: swap;
 }
 
+/* Symbols the text fonts do not have. Only downloaded by pages that use one. */
+@font-face
+{
+    font-family: "Symbols";
+    src: url("/fonts/symbols.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+2190-2193, U+221E, U+2248, U+2260, U+2264-2265, U+2295, U+271A;
+}
+
+/* Box drawing, blocks and maths on the Iosevka grid. Declared upright and italic
+   so that a diagram inside an italic comment is not slanted. */
+@font-face
+{
+    font-family: "Iosevka Symbols";
+    font-style: normal;
+    src: url("/fonts/iosevka-symbols-400.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+2039-203A, U+0394, U+03A3, U+03A9, U+03B8, U+03BB, U+03C0, U+2200, U+2203, U+2208, U+2227-2228, U+2248, U+2260, U+2264-2265, U+2295, U+2500-259F;
+}
+
+@font-face
+{
+    font-family: "Iosevka Symbols";
+    font-style: italic;
+    src: url("/fonts/iosevka-symbols-400.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+    unicode-range: U+2039-203A, U+0394, U+03A3, U+03A9, U+03B8, U+03BB, U+03C0, U+2200, U+2203, U+2208, U+2227-2228, U+2248, U+2260, U+2264-2265, U+2295, U+2500-259F;
+}
+
+/* Georgia scaled to the width of the real fonts, so nothing re-wraps on swap. */
+@font-face
+{
+    font-family: "Lastik Fallback";
+    src: local("Georgia");
+    size-adjust: 90.8%;
+}
+
+@font-face
+{
+    font-family: "Noto Fallback";
+    src: local("Georgia");
+    size-adjust: 108.2%;
+}
+
 *, *::before, *::after 
 {
     box-sizing: content-box;
@@ -97,6 +144,8 @@
 
 :root 
 {
+  color-scheme: light dark;
+
   --page-max-width: 1140px;
   --page-gutter-left: clamp(2.2rem, 21vw - 8.5rem, 7.5rem);
   --page-gutter-right: clamp(1.5rem, 4vw - 0.5rem, 2.5rem);
@@ -110,13 +159,13 @@
   --link-color:#000; 
   /* Syntax palette (light): warm monochrome ink hierarchy (bold, italic, greyscale). */
   --code-text: #383832;
-  --code-dim: #73736a;
+  --code-dim: #66665d;
   --code-keyword: #12120c;
   --code-type: #262620;
   --code-func: #2c2c26;
   --code-string: #52524a;
   --code-number: #181812;
-  --code-operator: #696960;
+  --code-operator: #62625a;
   --code-directive: #12120c;
   --code-asm: #2c2c26;
   --code-register: #181812;
@@ -125,7 +174,7 @@
 
 html 
 {
-    font-size: 15px;
+    font-size: 93.75%; /* 15px, following the reader's own font size setting */
     scrollbar-gutter: stable;
 }
 
@@ -138,7 +187,7 @@ body
     padding-left: var(--page-gutter-left);
     padding-right: var(--page-gutter-right);
 
-    font-family: "noto-serif", Georgia, serif; 
+    font-family: "noto-serif", "Symbols", "Noto Fallback", Georgia, serif; 
  
     background-color: var(--background-color);
     color: var(--text-color);
@@ -161,11 +210,11 @@ body
     {
         --text-color: #ddddd4; 
         --background-color: #181818;
-        --highlight-color:#000018;   
+        --highlight-color:#11110c;
         --link-color:#fff;
         /* Syntax palette (dark): warm monochrome silver-gelatin hierarchy (bold, italic, greyscale). */
         --code-text: #cfcbc2;
-        --code-dim: #858077;
+        --code-dim: #928d84;
         --code-keyword: #f2efe8;
         --code-type: #e4e0d6;
         --code-func: #dedad0;
@@ -189,7 +238,7 @@ body
 /* Fixed header shared by the main navigation and the title-only 404 page. */
 :is(nav, :where(.site-header))
 {
-    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
     position: fixed;
     top: 0;
     left: 0;
@@ -225,6 +274,8 @@ body
     letter-spacing: -0.05em;
     white-space: nowrap;   
     width: fit-content; 
+    /* Puts the bracket on the text column, cancelling the hover padding. */
+    margin-left: -6px;
 }
 
 :is(nav, :where(.site-header)) .blog-title:hover,
@@ -347,11 +398,26 @@ nav ul li a:active,
         grid-column: 1;
         grid-row: 2;
         gap: 0.25rem;
+        margin-left: -4px;
+        padding-left: 0;
     }
 
     nav li 
     {
         font-size: 0.75rem;
+    }
+
+    /* Larger touch areas, no visual change. */
+    nav ul.nav-links a
+    {
+        position: relative;
+    }
+
+    nav ul.nav-links a::before
+    {
+        content: "";
+        position: absolute;
+        inset: -10px -2px;
     }
 }
 
@@ -482,7 +548,6 @@ nav ul li a:active,
 .cartouche-reading-time
 {
     font-size: 1rem;
-    font-style: italic;
     line-height: 1.7rem;
 }
 
@@ -499,9 +564,9 @@ nav ul li a:active,
 
 .site-footer 
 {
-    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; 
-    color: color-mix(in srgb, var(--text-color) 60%, transparent); 
-    width:fit-content;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace; 
+    color: color-mix(in srgb, var(--text-color) 65%, transparent); 
+    width: var(--col-width);
     margin:0;
     padding:0;
     border-top: 1px solid color-mix(in srgb, var(--text-color) 15%, transparent); 
@@ -510,7 +575,7 @@ nav ul li a:active,
 .site-footer ul 
 {
     margin:0;
-    padding:2rem;  
+    padding: 1.5rem 0 2rem;
 } 
 
 .site-footer li 
@@ -521,6 +586,11 @@ nav ul li a:active,
     margin:0;
 }
 
+.site-footer li + li
+{
+    margin-left: 1ch;
+}
+
 .head-dinkus
 {
     width: var(--col-width);
@@ -529,6 +599,7 @@ nav ul li a:active,
     margin-top: clamp(3rem, 11svh, 7.5rem);
     margin-bottom: clamp(2.25rem, 7.5svh, 5.25rem);
     text-align: center;
+    word-spacing: 0.2em;
     color: color-mix(in srgb, var(--text-color) 40%, transparent);
     user-select: none;
 }
@@ -565,7 +636,7 @@ nav ul li a:active,
 
 h1 
 {
-    font-family: LastikRegular, Georgia, serif; 
+    font-family: LastikRegular, "Lastik Fallback", Georgia, serif; 
     font-weight: 400;
     margin-top: 1rem;
     margin-bottom: 1rem;
@@ -575,13 +646,14 @@ h1
     
     font-size: clamp(3.4rem, 6.8vw + 2.5rem, 7.5rem);
 
-    line-height: 1.0;
+    line-height: 1.04;
     letter-spacing: -0.025em;
+    text-wrap: balance;
 }
 
 h2 
 {
-    font-family: LastikRegular, Georgia, serif; 
+    font-family: LastikRegular, "Lastik Fallback", Georgia, serif; 
     font-weight: 400;
     margin-top: 2.1rem;
     margin-bottom: 1.4rem;
@@ -594,6 +666,7 @@ h2
     text-decoration-thickness: 0.1em;
     text-underline-offset: 0.1em;
     text-decoration-inset: -4px;
+    text-decoration-skip-ink: none;
 }
 
 h2[id],
@@ -653,6 +726,7 @@ p.subtitle
     line-height: 1;
     /* Desktop subtitle width. The mobile rule below uses the full column. */
     max-width: var(--col-width);
+    text-wrap: balance;
     color: color-mix(in srgb, var(--text-color) 80%, transparent); 
 }
 
@@ -695,7 +769,7 @@ dl,
 ol,
 ul 
 {
-    font-size: clamp(1.05rem, 0.55vw + 0.77rem, 1.2rem);
+    font-size: clamp(1.12rem, 0.55vw + 0.77rem, 1.2rem);
     line-height: 1.48;
 }
 
@@ -705,6 +779,7 @@ p
     margin-bottom: 1.4rem;
     padding-right: 0;
     vertical-align: baseline;
+    text-wrap: pretty;
 }
 
 /* Chapter Epigraphs */
@@ -750,11 +825,13 @@ blockquote p
 {
     width: auto;
     margin-right: 0;
+    font-size: inherit;
 }
 
 blockquote footer 
 {
     width: auto;
+    margin-top: 0.75rem;
     font-size: 1.0rem;
     text-align: right;
 }
@@ -847,7 +924,7 @@ img
     margin-right: var(--sidenote-offset);
     width: var(--sidenote-width);
     margin-top: 0.3rem;
-    margin-bottom: 0;
+    margin-bottom: 1rem;
     font-size: clamp(0.92rem, 0.42vw + 0.62rem, 1.05rem);
     line-height: 1.38;
     vertical-align: baseline;
@@ -869,16 +946,16 @@ img
 .sidenote-number:after 
 {
     content: counter(sidenote-counter);
-    font-size: 1rem;
-    top: -0.5rem;
+    font-size: 0.75rem;
+    top: -0.45em;
     left: 0.1rem;
 }
 
 .sidenote:before 
 {
     content: counter(sidenote-counter) " ";
-    font-size: 1rem;
-    top: -0.5rem;
+    font-size: 0.75rem;
+    top: -0.45em;
 }
 
 blockquote .sidenote,
@@ -899,42 +976,21 @@ blockquote .marginnote
 
 code, pre > code 
 {
-    font-family: "Iosevka", 'JetBrains Mono', 'Courier New', Courier, monospace;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-family: "Iosevka", "Iosevka Symbols", 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
+    font-size: 0.86em;
+    line-height: 1;
     -webkit-text-size-adjust: 100%; /* Prevent adjustments of font size after orientation changes in iOS. See https://github.com/edwardtufte/tufte-css/issues/81#issuecomment-261953409 */
 }
 
-p > code,
-li > code,
-figcaption > code,
-blockquote code
+:not(pre) > code
 {
-    padding: 0.05rem 0.28rem;
-    background-color: color-mix(in srgb, var(--text-color) 5%, transparent);
-}
-
-.sans > code 
-{
-    font-size: 1.05rem;
-}
-
-h1 > code,
-h2 > code,
-h3 > code 
-{
-    font-size: 0.85em;
-}
-
-.marginnote > code,
-.sidenote > code 
-{
-    font-size: 0.88rem;
+    padding: 0.08em 0.22em;
+    background-color: color-mix(in srgb, var(--text-color) 6%, transparent);
 }
 
 pre > code 
 {
-    font-size: 0.84rem;
+    font-size: 0.92rem; /* 80 characters in the desktop column */
     line-height: 1.5;
     width: var(--col-width);
     margin-left: 0;
@@ -961,7 +1017,7 @@ pre.code-block::before
     position: absolute;
     top: 0.45rem;
     right: 0.75rem;
-    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
     font-size: 0.6rem;
     letter-spacing: 0.04em;
     line-height: 1;
@@ -1069,7 +1125,8 @@ pre.code-block > code
 
 .fullwidth 
 {
-    max-width: 90%;
+    /* Ends where the sidenotes end: 59% column + 65% of it. */
+    max-width: 97.35%;
     clear:both;
 }
 
@@ -1160,7 +1217,7 @@ label.margin-toggle:not(.sidenote-number)
 
 .disclaimer-box strong
 {
-    font-family: JetBrains Mono, 'Courier New', Courier, monospace;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
     font-size: 0.8rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1192,8 +1249,8 @@ label.margin-toggle:not(.sidenote-number)
     padding: 1.4rem 0;
 }
 
-.entry-list li::before,
-.entry-list li::after
+:is(.entry-list, .read-next-list) li::before,
+:is(.entry-list, .read-next-list) li::after
 {
     content: "";
     position: absolute;
@@ -1209,7 +1266,7 @@ label.margin-toggle:not(.sidenote-number)
 }
 
 /* Left square bracket [ */
-.entry-list li::before
+:is(.entry-list, .read-next-list) li::before
 {
     left: -0.75rem;
     border-top-width: 1px;
@@ -1219,7 +1276,7 @@ label.margin-toggle:not(.sidenote-number)
 }
 
 /* Right square bracket ] */
-.entry-list li::after
+:is(.entry-list, .read-next-list) li::after
 {
     right: -0.75rem;
     border-top-width: 1px;
@@ -1228,42 +1285,44 @@ label.margin-toggle:not(.sidenote-number)
     transform: translateX(2px);
 }
 
-.entry-list li:has(> a:is(:hover, :focus-visible, :active))::before,
-.entry-list li:has(> a:is(:hover, :focus-visible, :active))::after
+:is(.entry-list, .read-next-list) li:has(> a:is(:hover, :focus-visible, :active))::before,
+:is(.entry-list, .read-next-list) li:has(> a:is(:hover, :focus-visible, :active))::after
 {
     opacity: 1;
     transform: translateX(0);
 }
 
-.entry-list li:has(> a:is(:focus-visible, :active))::before,
-.entry-list li:has(> a:is(:focus-visible, :active))::after
+:is(.entry-list, .read-next-list) li:has(> a:is(:focus-visible, :active))::before,
+:is(.entry-list, .read-next-list) li:has(> a:is(:focus-visible, :active))::after
 {
     border-color: color-mix(in srgb, var(--text-color) 58%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce)
 {
-    .entry-list li::before,
-    .entry-list li::after
+    :is(.entry-list, .read-next-list) li::before,
+    :is(.entry-list, .read-next-list) li::after
     {
         transform: none;
         transition: opacity 140ms ease;
     }
 }
 
-.entry-list a
+.entry-list a,
+.read-next-list a
 {
     display: block;
     text-decoration: none;
 }
 
-.entry-list a:focus-visible
+.entry-list a:focus-visible,
+.read-next-list a:focus-visible
 {
     outline: none;
 }
 
-.entry-list a:hover,
-.entry-list a:active
+:is(.entry-list, .read-next-list) a:hover,
+:is(.entry-list, .read-next-list) a:active
 {
     color: inherit;
 }
@@ -1271,10 +1330,11 @@ label.margin-toggle:not(.sidenote-number)
 .entry-title
 {
     display: block;
-    font-family: LastikRegular, Georgia, serif;
+    font-family: LastikRegular, "Lastik Fallback", Georgia, serif;
     font-size: 2.6rem;
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
 .entry-summary
@@ -1283,6 +1343,7 @@ label.margin-toggle:not(.sidenote-number)
     margin-top: 0.6rem;
     font-size: 1.15rem;
     line-height: 1.6;
+    text-wrap: pretty;
 }
 
 .entry-meta
@@ -1291,14 +1352,75 @@ label.margin-toggle:not(.sidenote-number)
     flex-wrap: wrap;
     gap: 0.15rem 0.65rem;
     margin-top: 0.75rem;
-    font-family: JetBrains Mono, 'Courier New', Courier, monospace;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
     font-size: 0.8rem;
-    color: color-mix(in srgb, var(--text-color) 60%, transparent);
+    color: color-mix(in srgb, var(--text-color) 65%, transparent);
 }
 
 .entry-tag
 {
     overflow-wrap: anywhere;
+}
+
+/* Short menu after the end mark: chosen by the author, or filled by read-next.js. */
+.read-next
+{
+    width: var(--col-width);
+    margin-bottom: 3rem;
+}
+
+.read-next-label
+{
+    margin: 0 0 0.6rem;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--text-color) 65%, transparent);
+}
+
+.read-next-list
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.read-next-list li
+{
+    position: relative;
+    margin: 0;
+    padding: 0.6rem 0;
+}
+
+.read-next-list li::before,
+.read-next-list li::after
+{
+    top: 0.2rem;
+    bottom: 0.2rem;
+}
+
+.read-next-list a
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1.5rem;
+}
+
+.read-next-title
+{
+    font-family: LastikRegular, "Lastik Fallback", Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.read-next-meta
+{
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--text-color) 65%, transparent);
 }
 
 figure.archive-banner
@@ -1423,6 +1545,9 @@ figure.profile-figure
     h1
     {
         margin-right: 0;
+        /* Words of up to about 13 letters fit. Longer ones need a &shy; in the title. */
+        font-size: clamp(2.6rem, 14vw, 6rem);
+        overflow-wrap: break-word;
     }
 
     h2[id],
@@ -1443,6 +1568,7 @@ figure.profile-figure
     .page-intro,
     .disclaimer-box,
     .entry-list,
+    .read-next,
     .head-dinkus,
     .dinkus,
     .finis-mark
@@ -1553,6 +1679,40 @@ figure.profile-figure
         cursor: pointer;
     }
 
+    label.margin-toggle
+    {
+        position: relative;
+    }
+
+    label.margin-toggle::before
+    {
+        content: "";
+        position: absolute;
+        inset: -8px -14px;
+    }
+
+    /* A figure's note becomes a plain caption under the image. */
+    figure:has(> .marginnote)
+    {
+        display: flex;
+        flex-direction: column;
+    }
+
+    figure > label.margin-toggle:not(.sidenote-number)
+    {
+        display: none;
+    }
+
+    figure > .marginnote,
+    figure > .margin-toggle:checked + .marginnote
+    {
+        display: block;
+        order: 1;
+        float: none;
+        width: auto;
+        margin: 0.6rem 0 0;
+    }
+
     table 
     {
         width: 85%;
@@ -1566,8 +1726,13 @@ figure.profile-figure
     .site-footer ul 
     {
         margin:0;
-        padding:1rem;  
+        padding: 1rem 0;
     } 
+
+    .site-footer li + li
+    {
+        margin-left: 0;
+    }
 
     .disclaimer-box
     {
@@ -1602,5 +1767,53 @@ figure.profile-figure
     .cartouche-reading-time
     {
         font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px)
+{
+    .read-next-list a
+    {
+        flex-direction: column;
+    }
+}
+
+@media print
+{
+    :root
+    {
+        color-scheme: light;
+        --text-color: #000;
+        --background-color: #fff;
+    }
+
+    nav,
+    .site-header,
+    .site-footer,
+    .read-next,
+    .iframe-wrapper
+    {
+        display: none;
+    }
+
+    pre.code-block,
+    pre > code,
+    pre.code-block > code
+    {
+        overflow: visible;
+        white-space: pre-wrap;
+    }
+
+    h1,
+    h2,
+    h3
+    {
+        break-after: avoid;
+    }
+
+    figure,
+    blockquote
+    {
+        break-inside: avoid;
     }
 }
