@@ -1241,39 +1241,6 @@ label.margin-toggle:not(.sidenote-number)
     color: color-mix(in srgb, var(--text-color) 78%, transparent);
 }
 
-.disclaimer-box
-{
-    box-sizing: border-box;
-    width: var(--col-width);
-    margin-top: 2rem;
-    margin-bottom: 2.5rem;
-    padding: 1rem 1.2rem 1.15rem;
-    border-left: 0.4rem solid color-mix(in srgb, var(--text-color) 35%, transparent);
-    background-color: color-mix(in srgb, var(--text-color) 4%, transparent);
-}
-
-.disclaimer-box p
-{
-    width: auto;
-    margin: 0;
-    font-size: 1.18rem;
-    line-height: 1.6;
-    color: color-mix(in srgb, var(--text-color) 82%, transparent);
-}
-
-.disclaimer-box p + p
-{
-    margin-top: 0.6rem;
-}
-
-.disclaimer-box strong
-{
-    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
 .archive-title
 {
     position: absolute;
@@ -1443,10 +1410,9 @@ label.margin-toggle:not(.sidenote-number)
 
 .read-next-list
 {
-    /* From the row's edges to the bracket's. Centred on the ink of the titles, mostly
-       lowercase, which sits lower than the middle of the capitals. */
-    --bracket-top: 0.2rem;
-    --bracket-bottom: 0.4rem;
+    /* From the row's edges to the bracket's, centred on the capitals of the titles. */
+    --bracket-top: 0.1rem;
+    --bracket-bottom: 0.5rem;
 
     position: relative;
     list-style: none;
@@ -1635,26 +1601,55 @@ label.margin-toggle:not(.sidenote-number)
 /* Link to the complete list, under the latest entries of an archive. */
 .archive-all
 {
-    width: fit-content; /* the bracket holds the words and their arrow */
     margin: 1.4rem 0;
 }
 
 .archive-all a
 {
+    display: inline-flex;
+    align-items: center;
     gap: 0.45rem;
+    padding: 0.6rem 0;
+    font-family: LastikRegular, "Lastik Fallback", Georgia, serif;
+    font-size: 1.6rem;
+    line-height: 1.125;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* The arrow of the language link, with the same size relative to the letters.
    As a mask, it takes the colour of the text. */
 .archive-arrow
 {
-    flex: none;
-    align-self: center;
     width: 1.15rem;
     height: 1.15rem;
+    color: color-mix(in srgb, var(--text-color) 65%, transparent);
     background-color: currentColor;
     -webkit-mask: url("images/language-arrow.svg") center / contain no-repeat;
     mask: url("images/language-arrow.svg") center / contain no-repeat;
+    transition: color 200ms ease, transform 200ms ease-out;
+}
+
+.archive-all a:is(:hover, :focus-visible, :active) .archive-arrow
+{
+    color: var(--text-color);
+    transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .archive-all a .archive-arrow
+    {
+        transform: none;
+    }
+}
+
+/* Introduction of an archive when it carries a label, such as [disclaimer]. */
+.read-next-label + .subtitle
+{
+    margin-top: 0;
 }
 
 /* One year of a complete list. */
@@ -1807,7 +1802,6 @@ figure.profile-figure
     blockquote,
     .cartouche,
     .page-intro,
-    .disclaimer-box,
     .entry-list,
     .read-next,
     .archive-year,
@@ -1976,16 +1970,6 @@ figure.profile-figure
         margin-left: 0;
     }
 
-    .disclaimer-box
-    {
-        margin-right: 0;
-    }
-
-    .disclaimer-box p
-    {
-        font-size: 1.05rem;
-    }
-
     .entry-title
     {
         font-size: 2rem;
@@ -2026,19 +2010,16 @@ figure.profile-figure
         line-height: 1.6667rem;
     }
 
+    /* Slightly lower than on desktop, where the smaller titles look centred. */
     .read-next-list
     {
+        --bracket-top: 0.2rem;
         --bracket-bottom: 0.3333rem;
     }
 
     .read-next-list a
     {
         gap: 1rem;
-    }
-
-    .archive-all a
-    {
-        gap: 0.45rem;
     }
 
     .read-next-time
