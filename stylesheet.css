@@ -602,6 +602,83 @@ nav ul li a:active,
     line-height: 1.7rem;
 }
 
+/* Link to the PDF of the page, across from the reading time. Same letters and grey as the details of
+   the lists, with the arrow of "All posts" pointing down. */
+.cartouche-header:has(> .cartouche-pdf)
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.cartouche-pdf
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    /* A comfortable target that leaves the box as it was. The arrow, not its empty side, meets the margin. */
+    margin: -0.95rem -0.75rem -0.95rem -0.6rem;
+    padding: 0.95rem 0.6rem;
+    font-family: 'JetBrains Mono', "Symbols", 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    line-height: 1rem;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 200ms ease;
+}
+
+.cartouche-pdf:is(:link, :visited)
+{
+    color: color-mix(in srgb, var(--text-color) 65%, transparent);
+    text-decoration: none;
+}
+
+.cartouche-pdf-arrow
+{
+    position: relative;
+    top: -0.05rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: currentColor;
+    -webkit-mask: url("images/language-arrow.svg") center / contain no-repeat;
+    mask: url("images/language-arrow.svg") center / contain no-repeat;
+    transform: rotate(90deg);
+    transition: transform 200ms ease-out;
+}
+
+.cartouche-pdf:is(:hover, :focus-visible, :active)
+{
+    color: var(--text-color);
+}
+
+.cartouche-pdf:focus-visible
+{
+    outline-offset: -0.4rem;
+}
+
+.cartouche-pdf:is(:hover, :focus-visible, :active) .cartouche-pdf-arrow
+{
+    transform: translateY(2px) rotate(90deg);
+}
+
+@media print
+{
+    .cartouche-pdf
+    {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .cartouche-pdf:is(:hover, :focus-visible, :active) .cartouche-pdf-arrow
+    {
+        transform: rotate(90deg);
+    }
+}
+
 .cartouche-header + ul
 {
     margin-top: 0;
@@ -2115,5 +2192,435 @@ figure.archive-banner figcaption
     blockquote
     {
         break-inside: avoid;
+    }
+}
+
+/* Tables, as in the PDFs. A wide one uses the margin of the page, and scrolls in its frame on a phone. */
+.table-frame
+{
+    clear: both;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.75rem 0;
+    overflow-x: auto;
+}
+
+.table-frame:focus-visible
+{
+    outline: 2px solid var(--text-color);
+    outline-offset: 4px;
+}
+
+.table-frame > table
+{
+    width: auto;
+    margin: 0;
+    border-collapse: collapse;
+    border-top: 1.5px solid var(--text-color);
+    border-bottom: 1.5px solid var(--text-color);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.table-frame :is(th, td)
+{
+    padding: 0.4rem 0;
+    padding-left: 1.5rem;
+    vertical-align: top;
+}
+
+.table-frame :is(th, td):first-child
+{
+    padding-left: 0;
+}
+
+.table-frame th:not([align])
+{
+    text-align: left;
+}
+
+/* Numbers stay with their units. */
+.table-frame td[align="right"]
+{
+    white-space: nowrap;
+}
+
+.table-frame thead
+{
+    border-bottom: 1px solid var(--text-color);
+}
+
+.table-frame tbody tr + tr > td
+{
+    border-top: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+}
+
+/* Empty cells at the start of a row continue those above, so groups of rows show as groups. */
+.table-frame tbody tr + tr > td:empty:first-child,
+.table-frame tbody tr + tr > td:empty:first-child + td:empty
+{
+    border-top-color: transparent;
+}
+
+.table-frame tbody tr:has(+ tr > td:empty:first-child):not(:has(> td:empty:first-child)) > td
+{
+    border-top-color: color-mix(in srgb, var(--text-color) 45%, transparent);
+}
+
+.table-frame code
+{
+    padding: 0;
+    background: none;
+}
+
+@media (max-width: 768px)
+{
+    .table-frame > table
+    {
+        font-size: 0.8rem;
+    }
+
+    .table-frame td:not([align], :empty)
+    {
+        min-width: 8.5rem;
+    }
+
+    .table-frame :is(th, td)
+    {
+        padding-left: 1rem;
+    }
+}
+
+/* Charts. Carnet prints places as numbers from zero to one, and sizes are chosen here. */
+.chart-figure
+{
+    --step: 6.5px;              /* Half the distance between two marks above each other. */
+    --mark: 12px;               /* A whole number of pixels at the usual scales, so that circles stay round. */
+    --chart-light: color-mix(in srgb, var(--text-color) 48%, var(--background-color));
+    --chart-line: color-mix(in srgb, var(--text-color) 14%, var(--background-color));
+    max-width: 100%;
+    margin: 1.75rem 0 2.25rem;
+}
+
+.chart-figure > .table-frame
+{
+    margin: 0;
+}
+
+.chart-figure > .chart,
+.chart-figure > figcaption
+{
+    max-width: var(--col-width);
+}
+
+.chart-figure > .table-frame + .chart
+{
+    margin-top: 1.5rem;
+}
+
+.chart-figure:has([value="chart"]:checked) > .chart
+{
+    margin-top: 0;
+}
+
+.chart
+{
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+.chart code
+{
+    padding: 0;
+    background: none;
+}
+
+/* The view that the reader chooses, written like the main menu. */
+.chart-choice
+{
+    display: flex;
+    gap: 0.25rem;
+    margin: 0 0 0.6rem -0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.chart-choice label
+{
+    padding: 2px 0.35rem;
+    cursor: pointer;
+}
+
+.chart-choice input
+{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chart-choice label:has(:checked)
+{
+    background-color: color-mix(in srgb, var(--text-color) 12%, var(--background-color));
+}
+
+.chart-choice label:hover
+{
+    color: var(--highlight-color);
+    background-color: var(--text-color);
+}
+
+.chart-choice label:has(:focus-visible)
+{
+    outline: 2px solid var(--text-color);
+    outline-offset: 2px;
+}
+
+.chart-figure:has([value="chart"]:checked) > .table-frame,
+.chart-figure:has([value="table"]:checked) > .chart
+{
+    display: none;
+}
+
+.chart-names
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.4rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: inherit;
+    color: color-mix(in srgb, var(--text-color) 72%, transparent);
+}
+
+.chart-names li
+{
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+}
+
+.chart-names li > .chart-mark
+{
+    flex: none;
+    align-self: center;
+}
+
+.chart-group
+{
+    margin-top: 0.7rem;
+    font-weight: bold;
+}
+
+.chart-row,
+.chart-axis
+{
+    display: grid;
+    grid-template-columns: 33% 1fr;
+    column-gap: 1.25rem;
+    align-items: center;
+}
+
+.chart-plot
+{
+    position: relative;
+    align-self: stretch;
+    min-height: 43px;
+    margin-right: 1.1rem;
+}
+
+/* One line for each number on the axis. */
+.chart-dots .chart-row > .chart-plot
+{
+    border-right: 1px solid var(--chart-line);
+    background: repeating-linear-gradient(to right, var(--chart-line) 0 1px, transparent 1px calc(100% / var(--steps)));
+}
+
+.chart-axis,
+.chart-axis > .chart-plot
+{
+    min-height: 1.3rem;
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--text-color) 72%, transparent);
+}
+
+.chart-axis
+{
+    align-items: start;
+}
+
+.chart-axis > .chart-plot > span
+{
+    position: absolute;
+    top: 0;
+    left: calc(100% * var(--at));
+    translate: -50% 0;
+}
+
+.chart-range
+{
+    position: absolute;
+    top: 50%;
+    left: calc(100% * var(--at));
+    width: calc(100% * var(--length));
+    border-top: 1px solid var(--chart-light);
+}
+
+.chart-mark
+{
+    --ink: var(--text-color);
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--mark);
+    height: var(--mark);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.chart-mark.light
+{
+    --ink: var(--chart-light);
+}
+
+.chart-mark.open
+{
+    background: var(--background-color);
+}
+
+.chart-plot > .chart-mark
+{
+    position: absolute;
+    top: calc(50% + var(--lane) * var(--step));
+    left: calc(100% * var(--at));
+    translate: -50% -50%;
+    box-shadow: 0 0 0 1.5px var(--background-color);
+}
+
+/* The value of a mark shows under the pointer, and is always there for a screen reader. */
+.chart-plot > .chart-mark > span
+{
+    position: absolute;
+    bottom: calc(100% + 0.3rem);
+    left: 50%;
+    translate: calc(-100% * var(--at)) 0;
+    z-index: 2;
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    color: var(--highlight-color);
+    background: var(--text-color);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chart-plot > .chart-mark::after
+{
+    content: "";
+    position: absolute;
+    inset: -0.35rem;
+}
+
+.chart-plot > .chart-mark:hover
+{
+    z-index: 1;
+}
+
+.chart-plot > .chart-mark:hover > span
+{
+    opacity: 1;
+}
+
+.chart-bars .chart-plot
+{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 1.9rem;
+    margin-right: 0;
+    border-left: 1px solid var(--text-color);
+}
+
+.chart-bar
+{
+    flex: none;
+    width: calc((100% - 5.5rem) * var(--length));
+    height: 1.1rem;
+    background: color-mix(in srgb, var(--text-color) 30%, var(--background-color));
+}
+
+.chart-value
+{
+    white-space: nowrap;
+}
+
+.chart-row.strong
+{
+    font-weight: bold;
+}
+
+.chart-row.strong .chart-bar
+{
+    background: var(--text-color);
+}
+
+@media (max-width: 768px)
+{
+    .chart-figure
+    {
+        --mark: 10px;
+        --step: 5.5px;
+    }
+
+    .chart
+    {
+        font-size: 0.85rem;
+    }
+
+    /* Labels go above their marks. */
+    .chart-row
+    {
+        grid-template-columns: 1fr;
+        margin-top: 0.45rem;
+    }
+
+    .chart-axis
+    {
+        position: relative;
+        grid-template-columns: 1fr;
+    }
+
+    .chart-axis > .chart-label
+    {
+        order: 1;
+    }
+
+    .chart-plot
+    {
+        min-height: 2.2rem;
+        margin-inline: 0.5rem 1.1rem;
+    }
+
+    .chart-bars .chart-plot
+    {
+        min-height: 1.5rem;
+        margin-inline: 0;
+    }
+}
+
+@media print
+{
+    .chart-choice
+    {
+        display: none;
+    }
+
+    .chart-bar,
+    .chart-mark
+    {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 }
