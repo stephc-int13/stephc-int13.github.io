@@ -718,6 +718,25 @@ nav ul li a:active,
     margin:0;
 }
 
+/* Each project shows the colour of its logo. */
+.site-footer a[href$="/carnet"]:is(:hover, :active)
+{
+    color: #0b7f4e;
+}
+
+.site-footer a[href*="crayfish.dev"]:is(:hover, :active)
+{
+    color: #f12857;
+}
+
+@media (prefers-color-scheme: dark)
+{
+    .site-footer a[href$="/carnet"]:is(:hover, :active)
+    {
+        color: #12a065;
+    }
+}
+
 .head-dinkus
 {
     width: var(--col-width);
